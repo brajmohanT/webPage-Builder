@@ -1,0 +1,137 @@
+import React, { useEffect, useState } from "react";
+import { useEditor } from "@grapesjs/react";
+import {
+  mdiArrowULeftTop,
+  mdiArrowURightTop,
+  mdiBorderRadius,
+  mdiFullscreen,
+  mdiXml,
+  mdiCodeJson,
+  mdiTransfer,
+} from "@mdi/js";
+import Icon from "@mdi/react";
+import { BTN_CLS, MAIN_BORDER_COLOR, cx } from "./common";
+
+export default function TopbarButtons({ className }) {
+  const editor = useEditor();
+  const [, setUpdateCounter] = useState(0);
+  const { UndoManager, Commands } = editor;
+
+  const [selectedDMode, setSelectedDMode] = useState(
+    editor.getModel().get("dmode")
+  );
+
+  const setDMode = (editor) => {
+    const currentDMode = editor.getModel().get("dmode");
+    let newDMode;
+    switch (currentDMode) {
+      case "translate":
+        newDMode = "absolute";
+        break;
+      case "absolute":
+        newDMode = "default";
+        break;
+      case "default":
+        newDMode = "translate";
+        break;
+      default:
+        newDMode = "translate";
+    }
+    editor.getModel().set("dmode", newDMode);
+    editor.trigger("update");
+  };
+
+  Commands.add("show-json", {
+    run(editor) {
+      editor.Modal.setTitle("Components JSON")
+        .setContent(` ${JSON.stringify(editor.getComponents())}`)
+        .open();
+    },
+  });
+
+  Commands.add("set-dmode", {
+    run: setDMode,
+  });
+
+  const cmdButtons = [
+    { id: "core:component-outline", iconPath: mdiBorderRadius },
+    {
+      id: "core:fullscreen",
+      iconPath: mdiFullscreen,
+      options: { target: "#root" },
+    },
+    { id: "core:open-code", iconPath: mdiXml },
+    {
+      id: "show-json",
+      iconPath: mdiCodeJson,
+      label: "JSON",
+      context: "show-json",
+    },
+    {
+      id: "core:undo",
+      iconPath: mdiArrowULeftTop,
+      disabled: () => !UndoManager.hasUndo(),
+    },
+    {
+      id: "core:redo",
+      iconPath: mdiArrowURightTop,
+      disabled: () => !UndoManager.hasRedo(),
+    },
+    {
+      id: "set-dmode",
+      iconPath: mdiTransfer,
+      label: "Set dmode",
+      context: "set-dmode",
+    },
+  ];
+
+  useEffect(() => {
+    const cmdEvent = "run stop";
+    const updateEvent = "update";
+    const updateCounter = () => setUpdateCounter((value) => value + 1);
+    const onCommand = (id) => {
+      const button = cmdButtons.find((btn) => btn.id === id);
+      if (button) {
+        updateCounter();
+      }
+    };
+
+    editor.on(cmdEvent, onCommand);
+    editor.on(updateEvent, updateCounter);
+
+    return () => {
+      editor.off(cmdEvent, onCommand);
+      editor.off(updateEvent, updateCounter);
+    };
+  }, []);
+
+  return (
+    <div className={cx("flex gap-3", className)}>
+      {cmdButtons.map(({ id, iconPath, disabled, options = {} }) => (
+        <button
+          key={id}
+          type="button"
+          className={cx(
+            BTN_CLS,
+            MAIN_BORDER_COLOR,
+            Commands.isActive(id) && "text-sky-300",
+            disabled?.() && "opacity-50"
+          )}
+          onClick={() =>
+            Commands.isActive(id)
+              ? Commands.stop(id)
+              : Commands.run(id, options)
+          }
+          disabled={disabled?.()}
+        >
+          <Icon path={iconPath} size={1} />
+          {id === "set-dmode" && (
+            <span className="ml-2">
+              {editor.getModel().get("dmode") }
+            </span>
+          )}
+        </button>
+      ))}
+    </div>
+  );
+}
