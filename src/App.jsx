@@ -22,24 +22,14 @@ import "grapesjs/dist/css/grapes.min.css";
 import saveComponent from "grapesjs-user-blocks";
 import indexeddb from "grapesjs-indexeddb";
 
+import projectManager from "grapesjs-project-manager";
 
-import projectManager from 'grapesjs-project-manager';
-import 'grapesjs/dist/css/grapes.min.css';
-import 'grapesjs-project-manager/dist/grapesjs-project-manager.min.css';
-
-import { useEditor } from "@grapesjs/react";
-import {
-  mdiArrowULeftTop,
-  mdiArrowURightTop,
-  mdiBorderRadius,
-  mdiFullscreen,
-  mdiXml,
-  mdiCodeJson,
-} from "@mdi/js";
-import Icon from "@mdi/react";
-import Button from "./blockComponents/Button";
 import { gjsOptions } from "./utils/gjsOptions";
-import { addBorderProp, addButtonComponentType, addHamburgerComponentType } from "./blockComponents/EditorComponents";
+import {
+  addBorderProp,
+  addButtonComponentType,
+  addHamburgerComponentType,
+} from "./blockComponents/EditorComponents";
 
 const theme = createTheme({
   palette: {
@@ -47,18 +37,15 @@ const theme = createTheme({
   },
 });
 
-
-
 export default function App() {
   const onEditor = (editor) => {
     console.log("Editor loaded");
 
     window.editor = editor;
 
-    addHamburgerComponentType(editor)
-    addButtonComponentType(editor)
-    addBorderProp(editor)
-
+    addHamburgerComponentType(editor);
+    addButtonComponentType(editor);
+    addBorderProp(editor);
   };
 
   return (
@@ -78,7 +65,6 @@ export default function App() {
           parserPostCSS,
 
           indexeddb,
-          
 
           //you can edit the code of any componet ()
           // componentCodeEditor,
