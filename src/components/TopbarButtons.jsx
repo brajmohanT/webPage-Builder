@@ -11,6 +11,8 @@ import {
 } from "@mdi/js";
 import Icon from "@mdi/react";
 import { BTN_CLS, MAIN_BORDER_COLOR, cx } from "./common";
+import { addStylestoJSON } from "../utils/injectCss";
+import { flattenAttributes } from "../utils/formateJson";
 
 export default function TopbarButtons({ className }) {
   const editor = useEditor();
@@ -20,6 +22,24 @@ export default function TopbarButtons({ className }) {
   const [selectedDMode, setSelectedDMode] = useState(
     editor.getModel().get("dmode")
   );
+
+  function changeJSON(html) {
+    
+    console.log("CSS::",editor.getCss());
+    console.log("html::", html);
+    // addStylestoJSON(html,editor.getCss())
+
+    const jsonData = JSON.parse(html);
+    const modifiedJSON = addStylestoJSON(jsonData, editor.getCss());
+
+    const flattenedJSON = flattenAttributes(modifiedJSON);
+
+
+    console.log("ModifiedJSON:: ",modifiedJSON);
+    console.log("flattenJSON:: ",flattenedJSON);
+    return JSON.stringify(flattenedJSON);
+
+  }
 
   const setDMode = (editor) => {
     const currentDMode = editor.getModel().get("dmode");
@@ -44,7 +64,7 @@ export default function TopbarButtons({ className }) {
   Commands.add("show-json", {
     run(editor) {
       editor.Modal.setTitle("Components JSON")
-        .setContent(` ${JSON.stringify(editor.getComponents())}`)
+        .setContent(changeJSON(JSON.stringify(editor.getComponents()))/* ` ${JSON.stringify(editor.getComponents())}` */)
         .open();
     },
   });

@@ -10,7 +10,6 @@ import CustomModal from "./components/CustomModal";
 import CustomAssetManager from "./components/CustomAssetManager";
 import Topbar from "./components/Topbar";
 import RightSidebar from "./components/RightSidebar";
-import { ShowJSON } from "./commands/ShowJSON";
 import "./style.css";
 import ProgressBarPlugin from "./blockComponents/ProgressBarPlugin";
 import ButtonPlugin from "./blockComponents/ButtonPlugin";
@@ -21,8 +20,12 @@ import parserPostCSS from "grapesjs-parser-postcss";
 import componentCodeEditor from "grapesjs-component-code-editor";
 import "grapesjs/dist/css/grapes.min.css";
 import saveComponent from "grapesjs-user-blocks";
-import projectManager from "grapesjs-project-manager";
 import indexeddb from "grapesjs-indexeddb";
+
+
+import projectManager from 'grapesjs-project-manager';
+import 'grapesjs/dist/css/grapes.min.css';
+import 'grapesjs-project-manager/dist/grapesjs-project-manager.min.css';
 
 import { useEditor } from "@grapesjs/react";
 import {
@@ -34,6 +37,9 @@ import {
   mdiCodeJson,
 } from "@mdi/js";
 import Icon from "@mdi/react";
+import Button from "./blockComponents/Button";
+import { gjsOptions } from "./utils/gjsOptions";
+import { addBorderProp, addButtonComponentType, addHamburgerComponentType } from "./blockComponents/EditorComponents";
 
 const theme = createTheme({
   palette: {
@@ -41,65 +47,18 @@ const theme = createTheme({
   },
 });
 
-const gjsOptions = {
-  height: "100vh",
-  fromElement: true,
-  pageManager: true,
-  storageManager: {
-    type: "local", // Storage type. Available: local | remote
-    autosave: true, // Store data automatically
-    autoload: true, // Autoload stored data on init
-    stepsBeforeSave: 1, // If autosave is enabled, indicates how many changes are necessary before the store method is triggered
-    storeComponents: true,
-    storeStyles: true,
-    storeHtml: true,
-    storeCss: true,
-    options: {
-      local: { key: "gjsProject-localhost:5173" },
-    },
-  },
-  deviceManager: {
-    devices: [
-      {
-        id: "mobilePortrait",
-        name: "Mobile portrait",
-        width: "320px",
-        widthMedia: "575px",
-      },
-    ],
-  },
-  undoManager: {
-    trackSelection: false,
-  },
-  selectorManager: {
-    componentFirst: true,
-  },
-  projectData: null/* {
-    assets: [
-      "https://via.placeholder.com/350x250/78c5d6/fff",
-      "https://via.placeholder.com/350x250/459ba8/fff",
-      "https://via.placeholder.com/350x250/79c267/fff",
-      "https://via.placeholder.com/350x250/c5d647/fff",
-      "https://via.placeholder.com/350x250/f28c33/fff",
-    ],
-    pages: [
-      {
-        name: "Home page",
-        component: "<h1>IndiaMART SDUI</h1>",
-      },
-    ],
 
-    [customCodePlugin]: {
-      blockCustomCode: { label: "Custom Code", category: "Extra" },
-    },
-  }, */
-};
 
 export default function App() {
   const onEditor = (editor) => {
     console.log("Editor loaded");
 
     window.editor = editor;
+
+    addHamburgerComponentType(editor)
+    addButtonComponentType(editor)
+    addBorderProp(editor)
+
   };
 
   return (
@@ -117,8 +76,9 @@ export default function App() {
           gjsForms,
           customCodePlugin,
           parserPostCSS,
-          projectManager,
+
           indexeddb,
+          
 
           //you can edit the code of any componet ()
           // componentCodeEditor,
