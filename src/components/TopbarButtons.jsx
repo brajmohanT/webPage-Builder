@@ -11,8 +11,8 @@ import {
 } from "@mdi/js";
 import Icon from "@mdi/react";
 import { BTN_CLS, MAIN_BORDER_COLOR, cx } from "./common";
-import { addStylestoJSON } from "../utils/injectCss";
-import { flattenAttributes } from "../utils/formateJson";
+import { addStylestoJSON } from "../utils/parsers/injectCss";
+import { flattenAttributes, processProducedJSON } from "../utils/parsers/formateJson";
 
 export default function TopbarButtons({ className }) {
   const editor = useEditor();
@@ -33,6 +33,8 @@ export default function TopbarButtons({ className }) {
     const modifiedJSON = addStylestoJSON(jsonData, editor.getCss());
 
     const flattenedJSON = flattenAttributes(modifiedJSON);
+
+    processProducedJSON(flattenedJSON)
 
 
     console.log("ModifiedJSON:: ",modifiedJSON);
