@@ -212,5 +212,5 @@ export function processProducedJSON(producedJSON) {
     }
   });
   console.log("pageNew JSON", JSON.stringify(page));
-  return page;
+  return  JSON.stringify(page);
 }

@@ -26,8 +26,8 @@ export default function TopbarButtons({ className }) {
 
   function changeJSON(html) {
     
-    console.log("CSS::",editor.getCss());
-    console.log("html::", html);
+    // console.log("CSS::",editor.getCss());
+    // console.log("html::", html);
     // addStylestoJSON(html,editor.getCss())
 
     const jsonData = JSON.parse(html);
@@ -35,18 +35,17 @@ export default function TopbarButtons({ className }) {
 
     const flattenedJSON = flattenAttributes(modifiedJSON);
 
-    processProducedJSON(flattenedJSON)
 
 
-    console.log("ModifiedJSON:: ",modifiedJSON);
-    console.log("flattenJSON:: ",flattenedJSON);
+    /* console.log("ModifiedJSON:: ",modifiedJSON);
+    console.log("flattenJSON:: ",flattenedJSON); */
 
 
 
 
     /* Make API calls */
     fetchData()
-    postData()
+    postData(processProducedJSON(flattenedJSON))
 
     return JSON.stringify(flattenedJSON);
 
