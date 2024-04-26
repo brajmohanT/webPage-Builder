@@ -13,6 +13,7 @@ import Icon from "@mdi/react";
 import { BTN_CLS, MAIN_BORDER_COLOR, cx } from "./common";
 import { addStylestoJSON } from "../utils/parsers/injectCss";
 import { flattenAttributes, processProducedJSON } from "../utils/parsers/formateJson";
+import { fetchData, postData } from "../utils/APIs";
 
 export default function TopbarButtons({ className }) {
   const editor = useEditor();
@@ -39,6 +40,14 @@ export default function TopbarButtons({ className }) {
 
     console.log("ModifiedJSON:: ",modifiedJSON);
     console.log("flattenJSON:: ",flattenedJSON);
+
+
+
+
+    /* Make API calls */
+    fetchData()
+    postData()
+
     return JSON.stringify(flattenedJSON);
 
   }

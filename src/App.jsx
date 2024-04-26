@@ -26,9 +26,10 @@ import projectManager from "grapesjs-project-manager";
 
 import { gjsOptions } from "./utils/gjsOptions";
 import {
+  SOIProgressBar,
   addBorderProp,
   addButtonComponentType,
-  addHamburgerComponentType,
+  addSolidBlock,
 } from "./blockComponents/EditorComponents";
 
 const theme = createTheme({
@@ -43,8 +44,9 @@ export default function App() {
 
     window.editor = editor;
 
-    addHamburgerComponentType(editor);
+    addSolidBlock(editor);
     addButtonComponentType(editor);
+    SOIProgressBar(editor);
     addBorderProp(editor);
   };
 
@@ -59,6 +61,10 @@ export default function App() {
           {
             id: "gjs-blocks-basic",
             src: "https://unpkg.com/grapesjs-blocks-basic",
+            options: {
+              stylePrefix: "", // no gjs- prefix
+              // flexGrid: 1, // use flexbox instead of tables
+            },
           },
           gjsForms,
           customCodePlugin,

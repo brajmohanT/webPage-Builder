@@ -42,19 +42,13 @@ export const addButtonComponentType = (editor) => {
   });
 };
 
-export const addHamburgerComponentType = (editor) => {
-  editor.Components.addType("solidblock", {
-    // isComponent: (el) => el.classList.contains('solidblock'),
-    isComponent: (el) => {
-      // Check if the element is a valid DOM element
-      if (el && el.classList) {
-        return el.classList.contains("solidblock");
-      }
-      return false;
-    },
+// Add the custom type
+export const addSolidBlock = (editor) => {
+  editor.Components.addType('solidblock', {
+    isComponent: (el) => el.classList.contains('solidblock'),
     model: {
       defaults: {
-        /*  styles: `.block{
+        styles: `.solidblock {
           width: 30px;
           height: 20px;
           background-color: #333;
@@ -63,20 +57,7 @@ export const addHamburgerComponentType = (editor) => {
           display: flex;
           align-items: center;
           justify-content: center;
-        }`, */
-        traits: [
-          {
-            type: "select",
-            name: "category",
-            label: "Category",
-            options: [
-              { id: "food", label: "Food" },
-              { id: "drinks", label: "Drinks" },
-              { id: "desserts", label: "Desserts" },
-            ],
-            changeProp: 1, // This ensures that the trait changes are reflected in the component
-          },
-        ],
+        }`,
       },
     },
   });
@@ -84,13 +65,13 @@ export const addHamburgerComponentType = (editor) => {
 
 export const addBorderProp = (editor) => {
   const sm = editor.StyleManager;
-  console.log("styleManger sections", sm.getSectors());
+//   console.log("styleManger sections", sm.getSectors());
 
-  console.log(
-    "propertyoes",
-    sm.getProperty("decorations", "border")
-  );
-  console.log("builtIn", JSON.stringify(sm.getBuiltIn("border")));
+//   console.log(
+//     "propertyoes",
+//     sm.getProperty("decorations", "border")
+//   );
+//   console.log("builtIn", JSON.stringify(sm.getBuiltIn("border")));
 
  /*  sm.addBuiltIn("border", {
     property: "border",
@@ -223,4 +204,49 @@ export const addBorderProp = (editor) => {
     ],
   });
 
+};
+
+
+export const SOIProgressBar = (editor) => {
+  editor.Components.addType('soiprogressbar', {
+    isComponent: (el) => el.classList.contains('soiprogressbar'),
+    model: {
+      defaults: {
+        styles: `.progress-step {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          background-color: #ccc;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          color: #fff;
+          font-weight: bold;
+        }
+
+        .progress-step.completed {
+          background-color: #4CAF50;
+        }
+
+        .progress-step.current {
+          background-color: #2196F3;
+        }
+
+        .progress-line {
+          height: 4px;
+          flex-grow: 1;
+          background-color: #ccc;
+          margin: 0 10px;
+        }
+
+        .progress-line.completed {
+          background-color: #4CAF50;
+        }
+
+        .step-number {
+          font-size: 16px;
+        }`,
+      },
+    },
+  });
 };

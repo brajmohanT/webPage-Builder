@@ -40,17 +40,40 @@ export const gjsOptions = {
         id: "solidblock",
         label: "Block",
         category: "Custom",
-        content: '<div class="solidblock">Hello</div>',
-       /*  styles: `.block{
-          width: 30px;
-          height: 20px;
-          background-color: #333;
-          color: white;
-          padding: 5px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }`, */
+        content: `<div class="solidblock">Hello</div>`,
+        traits: [
+          {
+            type: "select",
+            name: "category",
+            label: "Category",
+            options: [
+              { id: "food", label: "Food" },
+              { id: "drinks", label: "Drinks" },
+              { id: "desserts", label: "Desserts" },
+            ],
+          },
+        ],
+      },
+
+      {
+        id: "soiprogressbar",
+        label: "SOI Progress Bar",
+        category: "Custom",
+        content: `
+        <div class="soiprogressbar">
+            <div class="progress-step completed">
+            <span class="step-number">1</span>
+            </div>
+            <div class="progress-line completed"></div>
+            <div class="progress-step current">
+            <span class="step-number">2</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step">
+            <span class="step-number">3</span>
+            </div>
+        </div>
+        `,
         traits: [
           {
             type: "select",
@@ -68,24 +91,28 @@ export const gjsOptions = {
   },
 
   pageManager: {
-    pages: [{
-      id: 'page-1',
-      name: 'Page 1',
-      component: '<div id="comp1">Page 1</div>',
-      styles: '#comp1 { color: red }',
-    }, {
-      id: 'page-2',
-      name: 'Page 2',
-      component: '<div id="comp2">Page 2</div>',
-      styles: '#comp2 { color: green }',
-    }, {
-      id: 'page-3',
-      name: 'Page 3',
-      component: '<div id="comp3">Page 3</div>',
-      styles: '#comp3 { color: blue }',
-    }]
+    pages: [
+      {
+        id: "page-1",
+        name: "Page 1",
+        component: '<div id="comp1">Page 1</div>',
+        styles: "#comp1 { color: red }",
+      },
+      {
+        id: "page-2",
+        name: "Page 2",
+        component: '<div id="comp2">Page 2</div>',
+        styles: "#comp2 { color: green }",
+      },
+      {
+        id: "page-3",
+        name: "Page 3",
+        component: '<div id="comp3">Page 3</div>',
+        styles: "#comp3 { color: blue }",
+      },
+    ],
   },
-  
+
   assetManager: {
     assets: [
       "https://via.placeholder.com/350x250/78c5d6/fff",
@@ -96,9 +123,9 @@ export const gjsOptions = {
     ],
   },
   projectData: null,
-//   blocksBasicOpts: { stylePrefix: 'ch-' },
+  //   blocksBasicOpts: { stylePrefix: 'ch-' },
 
-/*   styleManager: {
+  /*   styleManager: {
     sectors: [
       {
         name: 'First sector',
