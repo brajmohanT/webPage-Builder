@@ -11,9 +11,6 @@ import CustomAssetManager from "./components/CustomAssetManager";
 import Topbar from "./components/Topbar";
 import RightSidebar from "./components/RightSidebar";
 import "./style.css";
-import ProgressBarPlugin from "./blockComponents/ProgressBarPlugin";
-import ButtonPlugin from "./blockComponents/ButtonPlugin";
-import InputPlugin from "./blockComponents/InputPlugin";
 import gjsForms from "grapesjs-plugin-forms";
 import customCodePlugin from "grapesjs-custom-code";
 import parserPostCSS from "grapesjs-parser-postcss";
@@ -21,6 +18,7 @@ import componentCodeEditor from "grapesjs-component-code-editor";
 import "grapesjs/dist/css/grapes.min.css";
 import saveComponent from "grapesjs-user-blocks";
 import indexeddb from "grapesjs-indexeddb";
+import gjsReact from "@grapesjs/react";
 
 import projectManager from "grapesjs-project-manager";
 
@@ -31,6 +29,7 @@ import {
   addButtonComponentType,
   addSolidBlock,
 } from "./blockComponents/EditorComponents";
+import ProgressBar from "./blockComponents/ProgressBar";
 
 const theme = createTheme({
   palette: {
@@ -66,17 +65,13 @@ export default function App() {
               // flexGrid: 1, // use flexbox instead of tables
             },
           },
+
           gjsForms,
           customCodePlugin,
           parserPostCSS,
 
           indexeddb,
-
-          //you can edit the code of any componet ()
-          // componentCodeEditor,
-
-          // this plugin saves the code as componet to be reused later
-          // saveComponent,
+         
         ]}
         onEditor={onEditor}
       >

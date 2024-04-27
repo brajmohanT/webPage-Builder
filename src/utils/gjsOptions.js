@@ -1,5 +1,6 @@
 // src/utils/gjsOptions.js
 import customCodePlugin from "grapesjs-custom-code";
+import ProgressBar from "../blockComponents/ProgressBar";
 
 export const gjsOptions = {
   height: "100vh",
@@ -59,21 +60,8 @@ export const gjsOptions = {
         id: "soiprogressbar",
         label: "SOI Progress Bar",
         category: "Custom",
-        content: `
-        <div class="soiprogressbar">
-            <div class="progress-step completed">
-            <span class="step-number">1</span>
-            </div>
-            <div class="progress-line completed"></div>
-            <div class="progress-step current">
-            <span class="step-number">2</span>
-            </div>
-            <div class="progress-line"></div>
-            <div class="progress-step">
-            <span class="step-number">3</span>
-            </div>
-        </div>
-        `,
+        type: "soiprogressbar",
+        content: ProgressBar,
         traits: [
           {
             type: "select",
@@ -123,19 +111,6 @@ export const gjsOptions = {
     ],
   },
   projectData: null,
-  //   blocksBasicOpts: { stylePrefix: 'ch-' },
 
-  /*   styleManager: {
-    sectors: [
-      {
-        name: 'First sector',
-        properties: [],
-        // id: 'first-sector', // Id generated from the name
-        // open: true, // The sector is open by default
-      }
-    ],
-  }, */
-  /* [customCodePlugin]: {
-    blockCustomCode: { label: "Custom Code", category: "Extra" },
-  }, */
+ 
 };

@@ -9,7 +9,7 @@ export const addButtonComponentType = (editor) => {
       }
       return false;
     },
-    extend:'button',
+    extend: "button",
     model: {
       defaults: {
         type: "button",
@@ -32,20 +32,26 @@ export const addButtonComponentType = (editor) => {
             type: "text",
             name: "text",
             label: "Button Text",
-            changeProp:1
+            changeProp: 1,
           },
         ],
-        attributes: { type: "button"},
+        attributes: { type: "button" },
       },
     },
-    extendView: 'button'
+    extendView: "button",
   });
 };
 
 // Add the custom type
 export const addSolidBlock = (editor) => {
-  editor.Components.addType('solidblock', {
-    isComponent: (el) => el.classList.contains('solidblock'),
+  editor.Components.addType("solidblock", {
+    isComponent: (el) => {
+      // Check if the element is a valid DOM element
+      if (el && el.classList) {
+        return el.classList.contains("solidblock");
+      }
+      return false;
+    },
     model: {
       defaults: {
         styles: `.solidblock {
@@ -65,15 +71,15 @@ export const addSolidBlock = (editor) => {
 
 export const addBorderProp = (editor) => {
   const sm = editor.StyleManager;
-//   console.log("styleManger sections", sm.getSectors());
+  //   console.log("styleManger sections", sm.getSectors());
 
-//   console.log(
-//     "propertyoes",
-//     sm.getProperty("decorations", "border")
-//   );
-//   console.log("builtIn", JSON.stringify(sm.getBuiltIn("border")));
+  //   console.log(
+  //     "propertyoes",
+  //     sm.getProperty("decorations", "border")
+  //   );
+  //   console.log("builtIn", JSON.stringify(sm.getBuiltIn("border")));
 
- /*  sm.addBuiltIn("border", {
+  /*  sm.addBuiltIn("border", {
     property: "border",
     type: "composite",
     id: "border",
@@ -163,53 +169,57 @@ export const addBorderProp = (editor) => {
     ],
   });  */
 
-    // Add new property to the sector
+  // Add new property to the sector
   sm.addProperty("decorations", {
-    type: 'composite',
-    property: 'border-width',
-    label: 'Border Width',
+    type: "composite",
+    property: "border-width",
+    label: "Border Width",
     properties: [
       {
-        type: 'number',
-        units: ['px'],
-        default: '0',
-        property: 'border-top-width',
-        name: 'Top',
-        label: 'Top',
+        type: "number",
+        units: ["px"],
+        default: "0",
+        property: "border-top-width",
+        name: "Top",
+        label: "Top",
       },
       {
-        type: 'number',
-        units: ['px'],
-        default: '0',
-        property: 'border-right-width',
-        name: 'Right',
-        label: 'Right',
+        type: "number",
+        units: ["px"],
+        default: "0",
+        property: "border-right-width",
+        name: "Right",
+        label: "Right",
       },
       {
-        type: 'number',
-        units: ['px'],
-        default: '0',
-        property: 'border-bottom-width',
-        name: 'Bottom',
-        label: 'Bottom',
+        type: "number",
+        units: ["px"],
+        default: "0",
+        property: "border-bottom-width",
+        name: "Bottom",
+        label: "Bottom",
       },
       {
-        type: 'number',
-        units: ['px'],
-        default: '0',
-        property: 'border-left-width',
-        name: 'Left',
-        label: 'Left',
+        type: "number",
+        units: ["px"],
+        default: "0",
+        property: "border-left-width",
+        name: "Left",
+        label: "Left",
       },
     ],
   });
-
 };
 
-
 export const SOIProgressBar = (editor) => {
-  editor.Components.addType('soiprogressbar', {
-    isComponent: (el) => el.classList.contains('soiprogressbar'),
+  editor.Components.addType("soiprogressbar", {
+    isComponent: (el) => {
+      // Check if the element is a valid DOM element
+      if (el && el.classList) {
+        return el.classList.contains("soiprogressbar");
+      }
+      return false;
+    },
     model: {
       defaults: {
         styles: `.progress-step {

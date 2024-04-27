@@ -1,30 +1,18 @@
-import { css } from "@emotion/react";
+import "../css/ProgressBar.css";
 
 const ProgressBar = () => {
-  const type = "progressBar";
-  const label = "Next";
-  const inputShape = "circle";
-  const currentScreen = 2;
-  const identifier = "primary_list_item_0";
-  const screenTexts = [
-    { label: "BUSINESS NAME" },
-    { label: "ADD PRODCUTS" },
-    { label: "GST" },
-  ];
-  const vPadding = 0;
-
   return (
-    <div >
-      <div >{label}</div>
-      <div >
-        {screenTexts.map((screen, index) => (
-          <div
-            key={index}
-            
-          >
-            {screen.label}
-          </div>
-        ))}
+    <div className="soiprogressbar" type="soiprogressbar">
+      <div className="progress-step completed">
+        <span className="step-number">1</span>
+      </div>
+      <div className="progress-line completed"></div>
+      <div className="progress-step current">
+        <span className="step-number">2</span>
+      </div>
+      <div className="progress-line"></div>
+      <div className="progress-step">
+        <span className="step-number">3</span>
       </div>
     </div>
   );

@@ -22,41 +22,42 @@ export const postData = async (UIObject) => {
     }); */
 
     const requestHeaders = {
-      "x-forwarded-for": "12345",
+      //   "x-forwarded-for": "12345",
+      //   "access-allow-origin": "http://localhost:51"
+      "content-type": "application/json",
     };
 
     // Axios request configuration
     const axiosConfig = {
       method: "post",
-      url: "http://dev-service.intermesh.net/apps/sdui_write/", 
+      url: "/apps/sdui_write/",
       headers: requestHeaders,
-      data: JSON.stringify(body(UIObject)),
+      data: body(UIObject),
     };
 
-    const response = await await axios(axiosConfig);
+    const response = await axios(axiosConfig);
 
-    console.log("Post created:", response.data);
+    console.log("Post request Response:", response.data);
   } catch (error) {
-    console.error("Error creating post:", error);
+    console.error("Error creating post request:", error);
   }
 };
 
 function body(UIObject) {
   return {
-    AK: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4NDg1NiIsImZ1biI6IjAiLCJleHAiOjE3MTQxMjQ4NDUsImlhdCI6MTcxNDAzODQ0NSwiaXNzIjoiRU1QTE9ZRUUifQ.4qFZEs4j0s1o8fGVFPlxUv_ZzAAVnt2Wb3StVP3C1F8",
+    AK: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4NDg1NiIsImZ1biI6IjAiLCJleHAiOjE3MTQyNDAzMDYsImlhdCI6MTcxNDE1MzkwNiwiaXNzIjoiRU1QTE9ZRUUifQ.bYGfP8v--M4PG4cb31LE5rNNDhcJswZjkRQhKFotJzg",
     emp_id: "84856",
     modid: "gladmin",
     flag: "template_addition",
     application_id: "1",
     screen_id: "6",
     app_version: "12.3.3",
-    lwst_sup_vrsn: "501",
-    hgst_sup_vrsn: "502",
-    user_type: "free-seller",
-
+    lwst_sup_vrsn: "401",
+    hgst_sup_vrsn: "402",
     default_ui: JSON.stringify(JSON.parse(UIObject)).replace(
       /[\u007F-\uFFFF]/g,
       (c) => "\\u" + ("0000" + c.charCodeAt(0).toString(16)).slice(-4)
     ),
+    user_type: "free-seller",
   };
 }

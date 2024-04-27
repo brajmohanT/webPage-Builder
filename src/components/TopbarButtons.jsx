@@ -12,7 +12,10 @@ import {
 import Icon from "@mdi/react";
 import { BTN_CLS, MAIN_BORDER_COLOR, cx } from "./common";
 import { addStylestoJSON } from "../utils/parsers/injectCss";
-import { flattenAttributes, processProducedJSON } from "../utils/parsers/formateJson";
+import {
+  flattenAttributes,
+  processProducedJSON,
+} from "../utils/parsers/formateJson";
 import { fetchData, postData } from "../utils/APIs";
 
 export default function TopbarButtons({ className }) {
@@ -25,7 +28,6 @@ export default function TopbarButtons({ className }) {
   );
 
   function changeJSON(html) {
-    
     // console.log("CSS::",editor.getCss());
     // console.log("html::", html);
     // addStylestoJSON(html,editor.getCss())
@@ -35,20 +37,14 @@ export default function TopbarButtons({ className }) {
 
     const flattenedJSON = flattenAttributes(modifiedJSON);
 
-
-
     /* console.log("ModifiedJSON:: ",modifiedJSON);
     console.log("flattenJSON:: ",flattenedJSON); */
 
-
-
-
     /* Make API calls */
-    fetchData()
-    postData(processProducedJSON(flattenedJSON))
+    fetchData();
+    postData(processProducedJSON(flattenedJSON));
 
     return JSON.stringify(flattenedJSON);
-
   }
 
   const setDMode = (editor) => {
@@ -74,7 +70,11 @@ export default function TopbarButtons({ className }) {
   Commands.add("show-json", {
     run(editor) {
       editor.Modal.setTitle("Components JSON")
-        .setContent(changeJSON(JSON.stringify(editor.getComponents()))/* ` ${JSON.stringify(editor.getComponents())}` */)
+        .setContent(
+          changeJSON(
+            JSON.stringify(editor.getComponents())
+          ) /* ` ${JSON.stringify(editor.getComponents())}` */
+        )
         .open();
     },
   });
@@ -157,7 +157,9 @@ export default function TopbarButtons({ className }) {
           <Icon path={iconPath} size={1} />
           {id === "set-dmode" && (
             <span className="ml-2">
-              {editor.getModel().get("dmode") }
+              {editor.getModel().get("dmode") === undefined
+                ? "default"
+                : editor.getModel().get("dmode")}
             </span>
           )}
         </button>
