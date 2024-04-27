@@ -36,10 +36,11 @@ export const postData = async (UIObject) => {
     };
 
     const response = await axios(axiosConfig);
-
     console.log("Post request Response:", response.data);
+    return response
   } catch (error) {
     console.error("Error creating post request:", error);
+    return false
   }
 };
 

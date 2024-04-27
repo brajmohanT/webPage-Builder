@@ -23,6 +23,10 @@ import gjsReact from "@grapesjs/react";
 import projectManager from "grapesjs-project-manager";
 
 import { gjsOptions } from "./utils/gjsOptions";
+
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+
 import {
   SOIProgressBar,
   addBorderProp,
@@ -106,6 +110,7 @@ export default function App() {
           )}
         </AssetsProvider>
       </GjsEditor>
+      <ToastContainer />
     </ThemeProvider>
   );
 }

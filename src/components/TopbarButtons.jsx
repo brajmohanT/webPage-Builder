@@ -8,6 +8,7 @@ import {
   mdiXml,
   mdiCodeJson,
   mdiTransfer,
+  mdiTrayArrowUp,
 } from "@mdi/js";
 import Icon from "@mdi/react";
 import { BTN_CLS, MAIN_BORDER_COLOR, cx } from "./common";
@@ -17,6 +18,7 @@ import {
   processProducedJSON,
 } from "../utils/parsers/formateJson";
 import { fetchData, postData } from "../utils/APIs";
+import { ToastContainer, toast } from "react-toastify";
 
 export default function TopbarButtons({ className }) {
   const editor = useEditor();
@@ -40,11 +42,24 @@ export default function TopbarButtons({ className }) {
     /* console.log("ModifiedJSON:: ",modifiedJSON);
     console.log("flattenJSON:: ",flattenedJSON); */
 
-    /* Make API calls */
-    fetchData();
-    postData(processProducedJSON(flattenedJSON));
-
     return JSON.stringify(flattenedJSON);
+  }
+
+  async function uploadJSON(html) {
+    const jsonData = JSON.parse(html);
+    const modifiedJSON = addStylestoJSON(jsonData, editor.getCss());
+
+    const flattenedJSON = flattenAttributes(modifiedJSON);
+
+    /* Make API calls */
+    const ApiResponse = await postData(processProducedJSON(flattenedJSON));
+
+    if (ApiResponse) {
+      console.log("ApiResponse", ApiResponse);
+      toast(ApiResponse.data.MESSAGE);
+    } else {
+      toast("Failed");
+    }
   }
 
   const setDMode = (editor) => {
@@ -83,6 +98,14 @@ export default function TopbarButtons({ className }) {
     run: setDMode,
   });
 
+  Commands.add("upload-json", {
+    run(editor) {
+      uploadJSON(
+        JSON.stringify(editor.getComponents())
+      ); /* ` ${JSON.stringify(editor.getComponents())}` */
+    },
+  });
+
   const cmdButtons = [
     { id: "core:component-outline", iconPath: mdiBorderRadius },
     {
@@ -112,6 +135,14 @@ export default function TopbarButtons({ className }) {
       iconPath: mdiTransfer,
       label: "Set dmode",
       context: "set-dmode",
+    },
+
+    {
+      id: "upload-json",
+      iconPath: mdiTrayArrowUp,
+      label: "API Call",
+      context: "upload-json",
+      title: "API Call",
     },
   ];
 
