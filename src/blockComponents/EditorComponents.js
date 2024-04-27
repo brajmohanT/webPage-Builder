@@ -1,3 +1,5 @@
+import ProgressBar from "./ProgressBar";
+
 // src/components/EditorComponents.js
 export const addButtonComponentType = (editor) => {
   editor.Components.addType("button", {
@@ -64,6 +66,19 @@ export const addSolidBlock = (editor) => {
           align-items: center;
           justify-content: center;
         }`,
+
+        traits: [
+          {
+            type: "select",
+            name: "category",
+            label: "Category",
+            options: [
+              { id: "food", label: "Food" },
+              { id: "drinks", label: "Drinks" },
+              { id: "desserts", label: "Desserts" },
+            ],
+          },
+        ],
       },
     },
   });
@@ -211,51 +226,103 @@ export const addBorderProp = (editor) => {
   });
 };
 
+function consolea(params) {
+  console.log("el.goig inside");
+}
+
 export const SOIProgressBar = (editor) => {
   editor.Components.addType("soiprogressbar", {
+    model: {
+      defaults: {
+        attributes: { class: "soiprogressbar" },
+        styles: `.progress-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70%
+}
+
+.progress-step {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #ccc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-weight: bold;
+}
+
+.progress-step.completed {
+  background-color: #4CAF50;
+}
+
+.progress-step.current {
+  background-color: #2196F3;
+}
+
+.progress-line {
+  height: 4px;
+  flex-grow: 1;
+  background-color: #ccc;
+  margin: 0 10px;
+}
+
+.progress-line.completed {
+  background-color: #4CAF50;
+}
+
+.step-number {
+  font-size: 16px;
+}`,
+      },
+    },
+
     isComponent: (el) => {
+      console.log("el.classList", el);
       // Check if the element is a valid DOM element
       if (el && el.classList) {
+        console.log("el.classList", el.classList);
         return el.classList.contains("soiprogressbar");
       }
       return false;
     },
+  });
+};
+
+export const addHorizontalList = (editor) => {
+  editor.Components.addType("hlist", {
     model: {
       defaults: {
-        styles: `.progress-step {
-          width: 40px;
-          height: 40px;
-          border-radius: 50%;
-          background-color: #ccc;
+        styles: `.hlist {
+          width:200px;
+          height:100px;
           display: flex;
-          justify-content: center;
-          align-items: center;
-          color: #fff;
-          font-weight: bold;
-        }
-
-        .progress-step.completed {
-          background-color: #4CAF50;
-        }
-
-        .progress-step.current {
-          background-color: #2196F3;
-        }
-
-        .progress-line {
-          height: 4px;
-          flex-grow: 1;
-          background-color: #ccc;
-          margin: 0 10px;
-        }
-
-        .progress-line.completed {
-          background-color: #4CAF50;
-        }
-
-        .step-number {
-          font-size: 16px;
+          border:2px solid black;
         }`,
+
+        traits: [
+          {
+            type: "select",
+            name: "category",
+            label: "Category",
+            options: [
+              { id: "food", label: "Food" },
+              { id: "drinks", label: "Drinks" },
+              { id: "desserts", label: "Desserts" },
+            ],
+          },
+        ],
+      },
+
+      isComponent: (el) => {
+        // Check if the element is a valid DOM element
+        console.log("ed", el.classList);
+        if (el && el.classList) {
+          return el.classList.contains("hlist");
+        }
+        return false;
       },
     },
   });

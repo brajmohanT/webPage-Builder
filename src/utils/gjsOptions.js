@@ -42,6 +42,27 @@ export const gjsOptions = {
         label: "Block",
         category: "Custom",
         content: `<div class="solidblock">Hello</div>`,
+      },
+
+      {
+        id: "soiprogressbar",
+        label: "SOI Progress Bar",
+        category: "Custom",
+        type: "soiprogressbar",
+        class: "soiprogressbar",
+        content: `<div class="progress-container soiprogressbar">
+  <div class="progress-step completed">
+    <span class="step-number">1</span>
+  </div>
+  <div class="progress-line completed"></div>
+  <div class="progress-step current">
+    <span class="step-number">2</span>
+  </div>
+  <div class="progress-line"></div>
+  <div class="progress-step">
+    <span class="step-number">3</span>
+  </div>
+</div>`,
         traits: [
           {
             type: "select",
@@ -57,23 +78,10 @@ export const gjsOptions = {
       },
 
       {
-        id: "soiprogressbar",
-        label: "SOI Progress Bar",
+        id: "hlist",
+        label: "Horizontal List",
         category: "Custom",
-        type: "soiprogressbar",
-        content: ProgressBar,
-        traits: [
-          {
-            type: "select",
-            name: "category",
-            label: "Category",
-            options: [
-              { id: "food", label: "Food" },
-              { id: "drinks", label: "Drinks" },
-              { id: "desserts", label: "Desserts" },
-            ],
-          },
-        ],
+        content: `<div class="hlist"></div>`,
       },
     ],
   },
@@ -111,6 +119,4 @@ export const gjsOptions = {
     ],
   },
   projectData: null,
-
- 
 };

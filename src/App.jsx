@@ -13,7 +13,7 @@ import RightSidebar from "./components/RightSidebar";
 import "./style.css";
 import gjsForms from "grapesjs-plugin-forms";
 import customCodePlugin from "grapesjs-custom-code";
-import parserPostCSS from "grapesjs-parser-postcss";
+import parserPostCSS from 'grapesjs-parser-postcss';
 import componentCodeEditor from "grapesjs-component-code-editor";
 import "grapesjs/dist/css/grapes.min.css";
 import saveComponent from "grapesjs-user-blocks";
@@ -24,13 +24,14 @@ import projectManager from "grapesjs-project-manager";
 
 import { gjsOptions } from "./utils/gjsOptions";
 
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 import {
   SOIProgressBar,
   addBorderProp,
   addButtonComponentType,
+  addHorizontalList,
   addSolidBlock,
 } from "./blockComponents/EditorComponents";
 import ProgressBar from "./blockComponents/ProgressBar";
@@ -47,6 +48,7 @@ export default function App() {
 
     window.editor = editor;
 
+    addHorizontalList(editor);
     addSolidBlock(editor);
     addButtonComponentType(editor);
     SOIProgressBar(editor);
@@ -75,7 +77,6 @@ export default function App() {
           parserPostCSS,
 
           indexeddb,
-         
         ]}
         onEditor={onEditor}
       >

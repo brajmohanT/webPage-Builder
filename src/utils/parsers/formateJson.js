@@ -122,7 +122,7 @@ console.log(flattenedJSON);
 
 // Function to process producedJSON and populate page.contents
 export function processProducedJSON(producedJSON) {
-  const page = new Page("page2", "list", []);
+  const page = new Page("primary_list_item_51", "list", []);
   producedJSON.forEach((item) => {
     let mappedProps;
     let cleanMappedProps;
@@ -144,7 +144,6 @@ export function processProducedJSON(producedJSON) {
         page.data.contents.push(itemobj);
         break;
       case "image":
-
         mappedProps = {
           type: item.type,
           imageSource: "1",
@@ -173,14 +172,20 @@ export function processProducedJSON(producedJSON) {
           //input filed
           //consider it IMSuggestionInput field
 
-          extractedCssProp = extractBorderProps(item.border)
+          extractedCssProp = extractBorderProps(item.border);
           mappedProps = {
             label: item.placeholder,
             height: item.height,
             width: item.height,
-            borderWidth: extractedCssProp?extractedCssProp.borderWidth:undefined,
-            borderColor: extractedCssProp?extractedCssProp.borderColor:undefined,
-            borderStyle: extractedCssProp?extractedCssProp.borderStyle:undefined,
+            borderWidth: extractedCssProp
+              ? extractedCssProp.borderWidth
+              : undefined,
+            borderColor: extractedCssProp
+              ? extractedCssProp.borderColor
+              : undefined,
+            borderStyle: extractedCssProp
+              ? extractedCssProp.borderStyle
+              : undefined,
             identifier: item.id,
           };
           // Remove undefined properties
@@ -189,11 +194,10 @@ export function processProducedJSON(producedJSON) {
           );
           itemobj = new IMSuggestionInput(cleanMappedProps);
           page.data.contents.push(itemobj);
-
         } else {
           //txt field
           mappedProps = {
-            text: findValueByKey(item,"content"),
+            text: findValueByKey(item, "content"),
             align: item["text-align"],
             color: item.color,
             identifier: item.id,
@@ -206,11 +210,28 @@ export function processProducedJSON(producedJSON) {
           page.data.contents.push(itemobj);
         }
         break;
+
+      case "soiprogressbar":
+        mappedProps = {
+          type: "IMSOIProgressBar",
+          currentScreen: 2,
+          action: [{}],
+          identifier: item.id,
+        };
+        // Remove undefined properties
+        cleanMappedProps = Object.fromEntries(
+          Object.entries(mappedProps).filter(([_, v]) => v !== undefined)
+        );
+        itemobj = new IMImage(cleanMappedProps);
+        page.data.contents.push(itemobj);
+
+        break;
+
       default:
         // Handle unsupported types
         break;
     }
   });
   console.log("pageNew JSON", JSON.stringify(page));
-  return  JSON.stringify(page);
+  return JSON.stringify(page);
 }
