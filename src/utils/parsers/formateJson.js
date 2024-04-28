@@ -122,7 +122,7 @@ console.log(flattenedJSON);
 
 // Function to process producedJSON and populate page.contents
 export function processProducedJSON(producedJSON) {
-  const page = new Page("primary_list_item_51", "list", []);
+  const page = new Page("primary_list_item_51", "list", [],"product");
   producedJSON.forEach((item) => {
     let mappedProps;
     let cleanMappedProps;

@@ -81,7 +81,11 @@ export const gjsOptions = {
         id: "hlist",
         label: "Horizontal List",
         category: "Custom",
-        content: `<div class="hlist"></div>`,
+
+        // content: `<div class="hlist"></div>`,
+        content: {
+          type: "hlist",
+        },
       },
     ],
   },

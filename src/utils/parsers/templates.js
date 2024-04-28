@@ -16,12 +16,12 @@ export class TextLayer {
         maxline = 4,
         color = "#000000",
         fontGlyphs = 400,
-        borderShape = { type: "circle", size: 0 },
+        // borderShape = { type: "circle", size: 0 },
         padding = 0,
         shadowPadding = 0,
         borderWidth = 0,
         borderColour = "#FFFFFF",
-        shadowShape = { type: "circle", size: 0 },
+        // shadowShape = { type: "circle", size: 0 },
         bgColour = "#FFFFFF",
         identifier = "",
         hPadding = 0,
@@ -36,12 +36,12 @@ export class TextLayer {
         this.maxline = maxline;
         this.color = color;
         this.fontGlyphs = fontGlyphs;
-        this.borderShape = borderShape;
+        // this.borderShape = borderShape;
         this.padding = padding;
         this.shadowPadding = shadowPadding;
         this.borderWidth = borderWidth;
         this.borderColour = borderColour;
-        this.shadowShape = shadowShape;
+        // this.shadowShape = shadowShape;
         this.bgColour = bgColour;
         this.identifier = identifier;
         this.hPadding = hPadding;
@@ -75,8 +75,8 @@ export class IMButton {
         shadowPadding = 0,
         borderWidth = 0,
         borderColour = "#FFFFFF",
-        borderShape = { type: "circle", size: 0 },
-        shadowShape = { type: "circle", size: 0 },
+        // borderShape = { type: "circle", size: 0 },
+        // shadowShape = { type: "circle", size: 0 },
         bgColour = "#00A699",
         actions = [{ type: "", deeplink: "" }],
         identifier = "",
@@ -94,8 +94,8 @@ export class IMButton {
         this.shadowPadding = shadowPadding;
         this.borderWidth = borderWidth;
         this.borderColour = borderColour;
-        this.borderShape = borderShape;
-        this.shadowShape = shadowShape;
+        // this.borderShape = borderShape;
+        // this.shadowShape = shadowShape;
         this.bgColour = bgColour;
         this.actions = actions;
         this.identifier = identifier;
@@ -127,9 +127,9 @@ export class IMSuggestionInput {
         padding = 0,
         shadowPadding = 0,
         borderWidth = 0,
-        borderShape = { type: "circle", size: 0 },
+        // borderShape = { type: "circle", size: 0 },
         borderColour = "#FFFFFF",
-        shadowShape = { type: "circle", size: 0 },
+        // shadowShape = { type: "circle", size: 0 },
         bgColour = "#FFFFFF",
         actions = [{}],
         itemNo = 0
@@ -141,9 +141,9 @@ export class IMSuggestionInput {
         this.padding = padding;
         this.shadowPadding = shadowPadding;
         this.borderWidth = borderWidth;
-        this.borderShape = borderShape;
+        // this.borderShape = borderShape;
         this.borderColour = borderColour;
-        this.shadowShape = shadowShape;
+        // this.shadowShape = shadowShape;
         this.bgColour = bgColour;
         this.actions = actions;
         this.itemNo = itemNo;
@@ -171,12 +171,12 @@ export class IMImage {
         shadowPadding = 0,
         borderWidth = 0,
         borderColour = "#FFFFFF",
-        shadowShape = { type: "circle", size: 0 },
+        // shadowShape = { type: "circle", size: 0 },
         bgColour = "#FFFFFF",
         identifier,
         hPadding = 0,
         vPadding = 0,
-        borderShape = { type: "circle", size: 0 },
+        // borderShape = { type: "circle", size: 0 },
         actions = [{}],
         imageSource = 0
     }) {
@@ -185,12 +185,12 @@ export class IMImage {
         this.shadowPadding = shadowPadding;
         this.borderWidth = borderWidth;
         this.borderColour = borderColour;
-        this.shadowShape = shadowShape;
+        // this.shadowShape = shadowShape;
         this.bgColour = bgColour;
         this.identifier = identifier;
         this.hPadding = hPadding;
         this.vPadding = vPadding;
-        this.borderShape = borderShape;
+        // this.borderShape = borderShape;
         this.actions = actions;
         this.imageSource = imageSource;
     }
@@ -215,7 +215,7 @@ export class IMSOIProgressBar {
         vPadding = 0,
         actions = [{}],
         totalScreens = 0,
-        borderShape = { type: "circle", size: 0 },
+        // borderShape = { type: "circle", size: 0 },
         currentScreen = 0,
         screenTexts = [
             { label: "BUSINESS NAME" },
@@ -227,7 +227,7 @@ export class IMSOIProgressBar {
         shadowPadding = 0,
         borderWidth = 0,
         borderColour = "#FFFFFF",
-        shadowShape = { type: "circle", size: 0 },
+        // shadowShape = { type: "circle", size: 0 },
         bgColour = "#FFFFFF"
     }) {
         this.label = label;
@@ -236,7 +236,7 @@ export class IMSOIProgressBar {
         this.vPadding = vPadding;
         this.actions = actions;
         this.totalScreens = totalScreens;
-        this.borderShape = borderShape;
+        // this.borderShape = borderShape;
         this.currentScreen = currentScreen;
         this.screenTexts = screenTexts;
         this.inputShape = inputShape;
@@ -244,7 +244,7 @@ export class IMSOIProgressBar {
         this.shadowPadding = shadowPadding;
         this.borderWidth = borderWidth;
         this.borderColour = borderColour;
-        this.shadowShape = shadowShape;
+        // this.shadowShape = shadowShape;
         this.bgColour = bgColour;
     }
 }
@@ -273,8 +273,8 @@ export class HorizontalList {
         shadowPadding = 0,
         borderWidth = 0,
         borderColour = "#FFFFFF",
-        borderShape = { type: "circle", size: 0 },
-        shadowShape = { type: "circle", size: 0 },
+        // borderShape = { type: "circle", size: 0 },
+        // shadowShape = { type: "circle", size: 0 },
         bgColour = "#FFFFFF"
     }) {
         this.contents = contents;
@@ -286,8 +286,8 @@ export class HorizontalList {
         this.shadowPadding = shadowPadding;
         this.borderWidth = borderWidth;
         this.borderColour = borderColour;
-        this.borderShape = borderShape;
-        this.shadowShape = shadowShape;
+        // this.borderShape = borderShape;
+        // this.shadowShape = shadowShape;
         this.bgColour = bgColour;
     }
 }
@@ -315,9 +315,9 @@ export class ListLayer {
         shadowPadding = 0,
         borderWidth = 0,
         borderColour = "#FFFFFF",
-        shadowShape = { type: "circle", size: 0 },
+        // shadowShape = { type: "circle", size: 0 },
         bgColour = "#FFFFFF",
-        borderShape = { type: "circle", size: 0 }
+        // borderShape = { type: "circle", size: 0 }
     }) {
         this.contents = contents;
         this.identifier = identifier;
@@ -328,9 +328,9 @@ export class ListLayer {
         this.shadowPadding = shadowPadding;
         this.borderWidth = borderWidth;
         this.borderColour = borderColour;
-        this.shadowShape = shadowShape;
+        // this.shadowShape = shadowShape;
         this.bgColour = bgColour;
-        this.borderShape = borderShape;
+        // this.borderShape = borderShape;
     }
 }
 
@@ -348,12 +348,13 @@ export class ListLayer {
 /* Page */
 
 export class Page {
-    constructor(identifier = "", type = "list", contents = []) {
+    constructor(identifier = "", type = "list", contents = [],pageType) {
         this.data = {
             identifier: identifier,
             type: type,
             contents: contents
         };
+        this.pageType = pageType;
     }
 }
 

@@ -295,11 +295,15 @@ export const addHorizontalList = (editor) => {
   editor.Components.addType("hlist", {
     model: {
       defaults: {
+        droppable: true,
+        resizable: true,
+        attributes: { class: "hlist", type: "hlist" },
+
         styles: `.hlist {
-          width:200px;
-          height:100px;
+          width:80%;
+          height:30px;
           display: flex;
-          border:2px solid black;
+          
         }`,
 
         traits: [
