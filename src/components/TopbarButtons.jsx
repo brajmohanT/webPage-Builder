@@ -39,8 +39,8 @@ export default function TopbarButtons({ className }) {
 
     const flattenedJSON = flattenAttributes(modifiedJSON);
 
-    /* console.log("ModifiedJSON:: ",modifiedJSON);
-    console.log("flattenJSON:: ",flattenedJSON); */
+    // console.log("ModifiedJSON:: ",modifiedJSON);
+    console.log("flattenJSON:: ",flattenedJSON);
 
     return JSON.stringify(flattenedJSON);
   }

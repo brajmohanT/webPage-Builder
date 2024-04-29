@@ -37,25 +37,34 @@ export const postData = async (UIObject) => {
 
     const response = await axios(axiosConfig);
     console.log("Post request Response:", response.data);
-    return response
+    return response;
   } catch (error) {
     console.error("Error creating post request:", error);
-    return false
+    return false;
   }
 };
 
 function body(UIObject) {
+  const finalUIObj = {
+    version: "1",
+    page1: UIObject,
+  };
+
+  const finalUIObjStringified = JSON.stringify(finalUIObj);
+
+  console.log("FinalUIObj", finalUIObjStringified);
+
   return {
-    AK: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4NDg1NiIsImZ1biI6IjAiLCJleHAiOjE3MTQyNDAzMDYsImlhdCI6MTcxNDE1MzkwNiwiaXNzIjoiRU1QTE9ZRUUifQ.bYGfP8v--M4PG4cb31LE5rNNDhcJswZjkRQhKFotJzg",
+    AK: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4NDg1NiIsImZ1biI6IjAiLCJleHAiOjE3MTQ0NzgzNzksImlhdCI6MTcxNDM5MTk3OSwiaXNzIjoiRU1QTE9ZRUUifQ.SeLqD6MvYhgEq2GGd43qPMkKKBQsEbuaezak0imkSqo",
     emp_id: "84856",
     modid: "gladmin",
     flag: "template_addition",
     application_id: "1",
     screen_id: "6",
     app_version: "12.3.3",
-    lwst_sup_vrsn: "401",
-    hgst_sup_vrsn: "402",
-    default_ui: JSON.stringify(JSON.parse(UIObject)).replace(
+    lwst_sup_vrsn: "501",
+    hgst_sup_vrsn: "502",
+    default_ui: JSON.stringify(JSON.parse(finalUIObjStringified)).replace(
       /[\u007F-\uFFFF]/g,
       (c) => "\\u" + ("0000" + c.charCodeAt(0).toString(16)).slice(-4)
     ),

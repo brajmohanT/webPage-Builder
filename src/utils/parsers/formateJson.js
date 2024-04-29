@@ -8,6 +8,7 @@ import {
   ListLayer,
   Page,
   TextLayer,
+  IMSOIProgressBar,
 } from "./templates";
 
 export function flattenAttributes(json) {
@@ -122,8 +123,17 @@ console.log(flattenedJSON);
 
 // Function to process producedJSON and populate page.contents
 export function processProducedJSON(producedJSON) {
-  const page = new Page("primary_list_item_51", "list", [],"product");
-  producedJSON.forEach((item) => {
+  const page = new Page("primary_list_item_51", "list", [], "product");
+
+  objectFormate(page.data.contents, producedJSON);
+
+  console.log("pageNew JSON", JSON.stringify(page));
+  return { ...page };
+}
+
+//Loop through item objects and push those at given place with proper formating
+function objectFormate(parent, itemObjectsArray) {
+  itemObjectsArray.forEach((item) => {
     let mappedProps;
     let cleanMappedProps;
     let itemobj;
@@ -132,41 +142,60 @@ export function processProducedJSON(producedJSON) {
       case "button":
         // Map properties one by one
         mappedProps = {
+          type: "IMButton",
+          identifier: item.id,
           label: item.text,
           color: item.color,
-          identifier: item.id,
+          vPadding: 20,
+          fillWidth:0.5,
+          actions: [
+            {
+              event_name: "verifyCompanyDetails",
+              type: "onClick_interactionEvent",
+            },
+            {
+              deeplink: "openThirdPage",
+              type: "onClick_deeplink",
+            },
+          ],
         };
         // Remove undefined properties
         cleanMappedProps = Object.fromEntries(
           Object.entries(mappedProps).filter(([_, v]) => v !== undefined)
         );
         itemobj = new IMButton(cleanMappedProps);
-        page.data.contents.push(itemobj);
+        parent.push(itemobj);
         break;
+
       case "image":
         mappedProps = {
           type: item.type,
-          imageSource: "1",
-          action: [{}],
           identifier: item.id,
+          imageSource: "9",
+          action: [
+            {
+              type: "onClick_deeplink",
+              deeplink: "openGallery",
+            },
+          ],
         };
         // Remove undefined properties
         cleanMappedProps = Object.fromEntries(
           Object.entries(mappedProps).filter(([_, v]) => v !== undefined)
         );
         itemobj = new IMImage(cleanMappedProps);
-        page.data.contents.push(itemobj);
+        parent.push(itemobj);
 
         break;
+
       case "IMSuggestionInput":
-        page.data.contents.push(new IMSuggestionInput(item));
+        parent.push(new IMSuggestionInput(item));
         break;
-      case "HorizontalList":
-        page.data.contents.push(new HorizontalList(item));
-        break;
+
       case "ListLayer":
-        page.data.contents.push(new ListLayer(item));
+        parent.push(new ListLayer(item));
         break;
+
       case "text":
         if (item.void) {
           //input filed
@@ -174,10 +203,15 @@ export function processProducedJSON(producedJSON) {
 
           extractedCssProp = extractBorderProps(item.border);
           mappedProps = {
+            type: "IMSuggestionInput",
+            identifier: item.id,
             label: item.placeholder,
+            vPadding: 10,
+            actions: [{}],
+
             height: item.height,
             width: item.height,
-            borderWidth: extractedCssProp
+            /*  borderWidth: extractedCssProp
               ? extractedCssProp.borderWidth
               : undefined,
             borderColor: extractedCssProp
@@ -185,15 +219,14 @@ export function processProducedJSON(producedJSON) {
               : undefined,
             borderStyle: extractedCssProp
               ? extractedCssProp.borderStyle
-              : undefined,
-            identifier: item.id,
+              : undefined, */
           };
           // Remove undefined properties
           cleanMappedProps = Object.fromEntries(
             Object.entries(mappedProps).filter(([_, v]) => v !== undefined)
           );
           itemobj = new IMSuggestionInput(cleanMappedProps);
-          page.data.contents.push(itemobj);
+          parent.push(itemobj);
         } else {
           //txt field
           mappedProps = {
@@ -207,23 +240,45 @@ export function processProducedJSON(producedJSON) {
             Object.entries(mappedProps).filter(([_, v]) => v !== undefined)
           );
           itemobj = new TextLayer(cleanMappedProps);
-          page.data.contents.push(itemobj);
+          parent.push(itemobj);
         }
         break;
 
       case "soiprogressbar":
         mappedProps = {
           type: "IMSOIProgressBar",
-          currentScreen: 2,
-          action: [{}],
-          identifier: item.id,
+          identifier: "primary_list_item_0",
+          label: "Next",
+          inputShape: "circle",
+          currentScreen: 1,
+          vPadding: 0,
         };
         // Remove undefined properties
         cleanMappedProps = Object.fromEntries(
           Object.entries(mappedProps).filter(([_, v]) => v !== undefined)
         );
-        itemobj = new IMImage(cleanMappedProps);
-        page.data.contents.push(itemobj);
+        itemobj = new IMSOIProgressBar(cleanMappedProps);
+        parent.push(itemobj);
+
+        break;
+
+      case "hlist":
+        mappedProps = {
+          type: "hlist",
+          identifier: item.id,
+          vPadding: 20,
+          contents: [],
+        };
+
+        if (item.components)
+          objectFormate(mappedProps.contents, item.components);
+
+        // Remove undefined properties
+        cleanMappedProps = Object.fromEntries(
+          Object.entries(mappedProps).filter(([_, v]) => v !== undefined)
+        );
+        itemobj = new HorizontalList(cleanMappedProps);
+        parent.push(itemobj);
 
         break;
 
@@ -232,6 +287,4 @@ export function processProducedJSON(producedJSON) {
         break;
     }
   });
-  console.log("pageNew JSON", JSON.stringify(page));
-  return JSON.stringify(page);
 }

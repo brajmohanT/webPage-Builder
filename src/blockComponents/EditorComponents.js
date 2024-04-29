@@ -280,10 +280,10 @@ export const SOIProgressBar = (editor) => {
     },
 
     isComponent: (el) => {
-      console.log("el.classList", el);
+      // console.log("el.classList", el);
       // Check if the element is a valid DOM element
       if (el && el.classList) {
-        console.log("el.classList", el.classList);
+        // console.log("el.classList", el.classList);
         return el.classList.contains("soiprogressbar");
       }
       return false;
@@ -322,7 +322,7 @@ export const addHorizontalList = (editor) => {
 
       isComponent: (el) => {
         // Check if the element is a valid DOM element
-        console.log("ed", el.classList);
+        // console.log("ed", el.classList);
         if (el && el.classList) {
           return el.classList.contains("hlist");
         }
