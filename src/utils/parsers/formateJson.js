@@ -1,5 +1,10 @@
 // Import classes from your classes file
-import { extractBorderProps, findValueByKey } from "../sharedFunctions";
+import {
+  extractBorderProps,
+  extractTranslateValues,
+  findValueByKey,
+  parseMarginString,
+} from "../sharedFunctions";
 import {
   IMButton,
   IMImage,
@@ -137,7 +142,7 @@ function objectFormate(parent, itemObjectsArray) {
     let mappedProps;
     let cleanMappedProps;
     let itemobj;
-    let extractedCssProp;
+    let extractedCssProp = {};
     switch (item.type) {
       case "button":
         // Map properties one by one
@@ -147,7 +152,7 @@ function objectFormate(parent, itemObjectsArray) {
           label: item.text,
           color: item.color,
           vPadding: 20,
-          fillWidth:0.5,
+          fillWidth: 0.5,
           actions: [
             {
               event_name: "verifyCompanyDetails",
@@ -229,11 +234,15 @@ function objectFormate(parent, itemObjectsArray) {
           parent.push(itemobj);
         } else {
           //txt field
+          if (item.margin) extractedCssProp = parseMarginString(item.margin);
           mappedProps = {
             text: findValueByKey(item, "content"),
             align: item["text-align"],
             color: item.color,
             identifier: item.id,
+            ...(extractedCssProp.marginTop
+              ? { vPadding: extractedCssProp.marginTop }
+              : {}),
           };
           // Remove undefined properties
           cleanMappedProps = Object.fromEntries(

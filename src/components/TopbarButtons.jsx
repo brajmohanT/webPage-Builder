@@ -40,7 +40,7 @@ export default function TopbarButtons({ className }) {
     const flattenedJSON = flattenAttributes(modifiedJSON);
 
     // console.log("ModifiedJSON:: ",modifiedJSON);
-    console.log("flattenJSON:: ",flattenedJSON);
+    console.log("flattenJSON:: ", flattenedJSON);
 
     return JSON.stringify(flattenedJSON);
   }
@@ -91,6 +91,15 @@ export default function TopbarButtons({ className }) {
           ) /* ` ${JSON.stringify(editor.getComponents())}` */
         )
         .open();
+
+      const pageManager = editor.Pages;
+      console.log("All Pages Array", pageManager.getAll());
+      console.log("First Page name", pageManager.getAll()[0].attributes.name);
+      console.log("First page id", pageManager.getAll()[0].id);
+      console.log(
+        "Second page mainComponent",
+        JSON.stringify(pageManager.getAll()[1].getMainComponent())
+      );
     },
   });
 

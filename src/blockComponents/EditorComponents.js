@@ -236,46 +236,60 @@ export const SOIProgressBar = (editor) => {
       defaults: {
         attributes: { class: "soiprogressbar" },
         styles: `.progress-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 70%
-}
-
-.progress-step {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: #ccc;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #fff;
-  font-weight: bold;
-}
-
-.progress-step.completed {
-  background-color: #4CAF50;
-}
-
-.progress-step.current {
-  background-color: #2196F3;
-}
-
-.progress-line {
-  height: 4px;
-  flex-grow: 1;
-  background-color: #ccc;
-  margin: 0 10px;
-}
-
-.progress-line.completed {
-  background-color: #4CAF50;
-}
-
-.step-number {
-  font-size: 16px;
-}`,
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+          width: 70%;
+        }
+        
+        .progress-bar {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        
+        .progress-step {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          background-color: #ccc;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          color: #fff;
+          font-weight: bold;
+        }
+        
+        .progress-step.completed {
+          background-color: #4CAF50;
+        }
+        
+        .progress-step.current {
+          background-color: #2196F3;
+        }
+        
+        .progress-line {
+          height: 4px;
+          flex-grow: 1;
+          background-color: #ccc;
+          margin: 0 3px;
+          width: 15px;
+        }
+        
+        .progress-line.completed {
+          background-color: #4CAF50;
+        }
+        
+        .step-number {
+          font-size: 16px;
+        }
+        
+        .step-label {
+          margin-top: 10px;
+          font-size: 16px;
+          font-weight: bold;
+        }`,
       },
     },
 

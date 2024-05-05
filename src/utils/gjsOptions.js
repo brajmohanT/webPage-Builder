@@ -51,18 +51,21 @@ export const gjsOptions = {
         type: "soiprogressbar",
         class: "soiprogressbar",
         content: `<div class="progress-container soiprogressbar">
-  <div class="progress-step completed">
-    <span class="step-number">1</span>
-  </div>
-  <div class="progress-line completed"></div>
-  <div class="progress-step current">
-    <span class="step-number">2</span>
-  </div>
-  <div class="progress-line"></div>
-  <div class="progress-step">
-    <span class="step-number">3</span>
-  </div>
-</div>`,
+        <div class="progress-bar">
+          <div class="progress-step completed">
+            <span class="step-number">1</span>
+          </div>
+          <div class="progress-line completed"></div>
+          <div class="progress-step current">
+            <span class="step-number">2</span>
+          </div>
+          <div class="progress-line"></div>
+          <div class="progress-step">
+            <span class="step-number">3</span>
+          </div>
+        </div>
+        <div class="step-label">Add Products</div>
+      </div>`,
         traits: [
           {
             type: "select",

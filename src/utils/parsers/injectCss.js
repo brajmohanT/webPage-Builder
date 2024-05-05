@@ -20,69 +20,69 @@ export function addStylestoJSON(htmlJSON, cssCode) {
 
   // Convert CSS code to an object of inline styles
   const inlineStyles = cssToInlineStyle(cssCode);
+  console.log("InlineCSS::", JSON.stringify(inlineStyles));
 
   // Recursive function to add styles to JSON elements
   const addStyles = (components) => {
-  if (Array.isArray(components)) {
-    components.forEach((component) => {
-      if (component.type === "custom-code") {
+    if (Array.isArray(components)) {
+      components.forEach((component) => {
+        if (component.type === "custom-code") {
+          return;
+        }
+
+        if (component.attributes && component.attributes.id) {
+          const id = component.attributes.id;
+          if (inlineStyles[`#${id}`]) {
+            Object.assign(component, inlineStyles[`#${id}`]);
+          }
+        }
+
+        if (component.classes) {
+          component.classes.forEach((cls) => {
+            if (inlineStyles[`.${cls.name}`]) {
+              Object.assign(component, inlineStyles[`.${cls.name}`]);
+            }
+          });
+        }
+
+        if (component.components) {
+          addStyles(component.components);
+        }
+      });
+    } else if (typeof components === "object") {
+      if (components.type === "custom-code") {
         return;
       }
 
-      if (component.attributes && component.attributes.id) {
-        const id = component.attributes.id;
+      if (components.attributes && components.attributes.id) {
+        const id = components.attributes.id;
         if (inlineStyles[`#${id}`]) {
-          Object.assign(component, inlineStyles[`#${id}`]);
+          Object.assign(components, inlineStyles[`#${id}`]);
         }
       }
 
-      if (component.classes) {
-        component.classes.forEach((cls) => {
+      if (components.classes) {
+        components.classes.forEach((cls) => {
           if (inlineStyles[`.${cls.name}`]) {
-            Object.assign(component, inlineStyles[`.${cls.name}`]);
+            Object.assign(components, inlineStyles[`.${cls.name}`]);
           }
         });
       }
 
-      if (component.components) {
-        addStyles(component.components);
-      }
-    });
-  } else if (typeof components === 'object') {
-    if (components.type === "custom-code") {
-      return;
-    }
-
-    if (components.attributes && components.attributes.id) {
-      const id = components.attributes.id;
-      if (inlineStyles[`#${id}`]) {
-        Object.assign(components, inlineStyles[`#${id}`]);
+      if (components.components) {
+        addStyles(components.components);
       }
     }
-
-    if (components.classes) {
-      components.classes.forEach((cls) => {
-        if (inlineStyles[`.${cls.name}`]) {
-          Object.assign(components, inlineStyles[`.${cls.name}`]);
-        }
-      });
-    }
-
-    if (components.components) {
-      addStyles(components.components);
-    }
-  }
-};
+  };
 
   // Add styles to the JSON
   addStyles(htmlJSON);
 
- /*  console.log("tyepOF ",typeof(htmlJSON));
+  /*  console.log("tyepOF ",typeof(htmlJSON));
   const jsonData = JSON.parse(htmlJSON);*/
-  const filteredData = htmlJSON.filter(obj => obj.type !== "custom-code"); 
+  const filteredData = htmlJSON.filter((obj) => obj.type !== "custom-code");
 
-
- 
+  console.log("FileredDATA:: ", JSON.stringify(filteredData));
   return filteredData;
 }
 
