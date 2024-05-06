@@ -5,6 +5,7 @@ import {
   findValueByKey,
   parseMarginString,
 } from "../sharedFunctions";
+import { addStylestoJSON } from "./injectCss";
 import {
   IMButton,
   IMImage,
@@ -15,6 +16,55 @@ import {
   TextLayer,
   IMSOIProgressBar,
 } from "./templates";
+
+export function prepareJSONBodyForWriteAPI(pagesArray, editor) {
+  const finalUIObj = {
+    version: "1",
+    // page1: UIObject,
+  };
+
+  for (let i = 0; i < pagesArray.length && i < 3; i++) {
+    const obj = preparePageObject(pagesArray[i], editor);
+    finalUIObj[`page${i + 1}`] = obj;
+  }
+  const finalUIObjStringified = JSON.stringify(finalUIObj);
+
+  console.log("Final UI Object with version num", finalUIObjStringified);
+}
+
+function preparePageObject(pageObject, editor) {
+  /* 
+  const pageManager = editor.Pages;
+      console.log("All Pages Array", pageManager.getAll());
+      console.log("First Page name", pageManager.getAll()[0].attributes.name);
+      console.log("First page id", pageManager.getAll()[0].id);
+      console.log(
+        "Second page mainComponent",
+        JSON.stringify(pageManager.getAll()[1].getMainComponent())
+      );
+      const comps = JSON.stringify(pageManager.getAll()[1].getMainComponent());
+      console.log("componenst", JSON.parse(comps).components);
+    }, */
+
+  const mainComponent = JSON.stringify(pageObject.getMainComponent());
+
+  const pageStyles = editor.getCss({ mainComponent });
+
+  const editorPageJsonData = JSON.parse(mainComponent).components;
+
+  const modifiedJSON = addStylestoJSON(editorPageJsonData, pageStyles);
+
+  const flattenedJSON = flattenAttributes(modifiedJSON);
+
+  const finalPageObject = processProducedJSON(flattenedJSON);
+
+  console.log("pageStyles", pageStyles);
+  console.log("editorPageJsonData", editorPageJsonData);
+  console.log("modifiedJSON", modifiedJSON);
+  console.log("finalPageObject", finalPageObject);
+
+  return finalPageObject;
+}
 
 export function flattenAttributes(json) {
   function flattenObject(obj) {

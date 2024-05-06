@@ -15,6 +15,7 @@ import { BTN_CLS, MAIN_BORDER_COLOR, cx } from "./common";
 import { addStylestoJSON } from "../utils/parsers/injectCss";
 import {
   flattenAttributes,
+  prepareJSONBodyForWriteAPI,
   processProducedJSON,
 } from "../utils/parsers/formateJson";
 import { fetchData, postData } from "../utils/APIs";
@@ -93,13 +94,17 @@ export default function TopbarButtons({ className }) {
         .open();
 
       const pageManager = editor.Pages;
-      console.log("All Pages Array", pageManager.getAll());
-      console.log("First Page name", pageManager.getAll()[0].attributes.name);
-      console.log("First page id", pageManager.getAll()[0].id);
-      console.log(
-        "Second page mainComponent",
-        JSON.stringify(pageManager.getAll()[1].getMainComponent())
-      );
+      // console.log("All Pages Array", pageManager.getAll());
+      // console.log("First Page name", pageManager.getAll()[0].attributes.name);
+      // console.log("First page id", pageManager.getAll()[0].id);
+      // console.log(
+      //   "Second page mainComponent",
+      //   JSON.stringify(pageManager.getAll()[1].getMainComponent())
+      // );
+      // const comps = JSON.stringify(pageManager.getAll()[1].getMainComponent());
+      // console.log("componenst", JSON.parse(comps).components);
+
+      prepareJSONBodyForWriteAPI(pageManager.getAll(),editor);
     },
   });
 
