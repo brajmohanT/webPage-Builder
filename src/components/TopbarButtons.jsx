@@ -47,13 +47,18 @@ export default function TopbarButtons({ className }) {
   }
 
   async function uploadJSON(html) {
-    const jsonData = JSON.parse(html);
+    /*  const jsonData = JSON.parse(html);
     const modifiedJSON = addStylestoJSON(jsonData, editor.getCss());
 
-    const flattenedJSON = flattenAttributes(modifiedJSON);
+    const flattenedJSON = flattenAttributes(modifiedJSON); */
+    const pageManager = editor.Pages;
+
+    const uiObject = prepareJSONBodyForWriteAPI(pageManager.getAll(), editor);
+
+    console.log("Bmt UIObj", uiObject);
 
     /* Make API calls */
-    const ApiResponse = await postData(processProducedJSON(flattenedJSON));
+    const ApiResponse = await postData(uiObject);
 
     if (ApiResponse) {
       console.log("ApiResponse", ApiResponse);
@@ -104,7 +109,7 @@ export default function TopbarButtons({ className }) {
       // const comps = JSON.stringify(pageManager.getAll()[1].getMainComponent());
       // console.log("componenst", JSON.parse(comps).components);
 
-      prepareJSONBodyForWriteAPI(pageManager.getAll(),editor);
+      prepareJSONBodyForWriteAPI(pageManager.getAll(), editor);
     },
   });
 

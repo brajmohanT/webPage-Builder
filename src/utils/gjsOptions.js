@@ -90,6 +90,36 @@ export const gjsOptions = {
           type: "hlist",
         },
       },
+
+      {
+        id: "GSTRadioBtn",
+        label: "GST Radio Button",
+        category: "Custom",
+        type: "GSTRadioBtn",
+        class: "GSTRadioBtn",
+
+        // content: `<div class="hlist"></div>`,
+        content: `
+        <div class="container GSTRadioBtn">
+        <div class="option">
+            <input type="radio" id="gstin" name="gst-option">
+            <label for="gstin">I have GSTIN</label>
+        </div>
+        <div class="option">
+            <input type="radio" id="exempted" name="gst-option">
+            <label for="exempted">I am exempted</label>
+        </div>
+        <div class="option">
+            <input type="radio" id="dont-remember" name="gst-option">
+            <label for="dont-remember">I don't remember</label>
+        </div>
+        <div class="option">
+            <input type="radio" id="dont-have" name="gst-option">
+            <label for="dont-have">I don't have it</label>
+        </div>
+    </div>
+        `,
+      },
     ],
   },
 

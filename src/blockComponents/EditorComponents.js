@@ -345,3 +345,78 @@ export const addHorizontalList = (editor) => {
     },
   });
 };
+
+
+export const GSTRadiobtn = (editor) => {
+  editor.Components.addType("GSTRadioBtn", {
+    model: {
+      defaults: {
+        droppable: true,
+        resizable: true,
+        attributes: { class: "GSTRadioBtn", type: "GSTRadioBtn" },
+
+        styles: `.container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+}
+
+input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ccc;
+    border-radius: 50%;
+    outline: none;
+    margin-right: 10px;
+    position: relative;
+}
+
+input[type="radio"]:checked::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    background-color: #000;
+    border-radius: 50%;
+}
+
+label {
+    cursor: pointer;
+}`,
+
+        traits: [
+          {
+            type: "select",
+            name: "category",
+            label: "Category",
+            options: [
+              { id: "food", label: "Food" },
+              { id: "drinks", label: "Drinks" },
+              { id: "desserts", label: "Desserts" },
+            ],
+          },
+        ],
+      },
+
+      isComponent: (el) => {
+        // Check if the element is a valid DOM element
+        // console.log("ed", el.classList);
+        if (el && el.classList) {
+          return el.classList.contains("GSTRadioBtn");
+        }
+        return false;
+      },
+    },
+  });
+};

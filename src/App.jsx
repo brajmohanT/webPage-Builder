@@ -52,6 +52,7 @@ export default function App() {
     addSolidBlock(editor);
     addButtonComponentType(editor);
     SOIProgressBar(editor);
+    
     addBorderProp(editor);
   };
 

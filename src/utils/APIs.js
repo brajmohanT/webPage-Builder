@@ -45,17 +45,17 @@ export const postData = async (UIObject) => {
 };
 
 function body(UIObject) {
-  const finalUIObj = {
+  /* const finalUIObj = {
     version: "1",
     page1: UIObject,
-  };
+  }; */
 
-  const finalUIObjStringified = JSON.stringify(finalUIObj);
+  const finalUIObjStringified = JSON.stringify(UIObject);
 
   console.log("FinalUIObj", finalUIObjStringified);
 
   return {
-    AK: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4NDg1NiIsImZ1biI6IjAiLCJleHAiOjE3MTQ3NDA0NDIsImlhdCI6MTcxNDY1NDA0MiwiaXNzIjoiRU1QTE9ZRUUifQ.ofzWh0gAbxiQblSFxX62D8b3rxzhIHFAklL6UDad-P8",
+    AK: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4NDg1NiIsImZ1biI6IjAiLCJleHAiOjE3MTUxNjQ4MjEsImlhdCI6MTcxNTA3ODQyMSwiaXNzIjoiRU1QTE9ZRUUifQ.LASwwoHajAw-bUZRv_vNQ4hZfHv0090cUnXUrwl24vs",
     emp_id: "84856",
     modid: "gladmin",
     flag: "template_addition",

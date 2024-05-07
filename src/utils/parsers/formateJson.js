@@ -30,6 +30,8 @@ export function prepareJSONBodyForWriteAPI(pagesArray, editor) {
   const finalUIObjStringified = JSON.stringify(finalUIObj);
 
   console.log("Final UI Object with version num", finalUIObjStringified);
+
+  return finalUIObj
 }
 
 function preparePageObject(pageObject, editor) {
