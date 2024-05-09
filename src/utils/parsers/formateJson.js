@@ -24,17 +24,17 @@ export function prepareJSONBodyForWriteAPI(pagesArray, editor) {
   };
 
   for (let i = 0; i < pagesArray.length && i < 3; i++) {
-    const obj = preparePageObject(pagesArray[i], editor);
+    const obj = preparePageObject(pagesArray[i], editor, i);
     finalUIObj[`page${i + 1}`] = obj;
   }
   const finalUIObjStringified = JSON.stringify(finalUIObj);
 
   console.log("Final UI Object with version num", finalUIObjStringified);
 
-  return finalUIObj
+  return finalUIObj;
 }
 
-function preparePageObject(pageObject, editor) {
+function preparePageObject(pageObject, editor, index) {
   /* 
   const pageManager = editor.Pages;
       console.log("All Pages Array", pageManager.getAll());
@@ -58,7 +58,7 @@ function preparePageObject(pageObject, editor) {
 
   const flattenedJSON = flattenAttributes(modifiedJSON);
 
-  const finalPageObject = processProducedJSON(flattenedJSON);
+  const finalPageObject = processProducedJSON(flattenedJSON, index);
 
   console.log("pageStyles", pageStyles);
   console.log("editorPageJsonData", editorPageJsonData);
@@ -179,8 +179,25 @@ console.log(flattenedJSON);
 ///Maping of json to im page json
 
 // Function to process producedJSON and populate page.contents
-export function processProducedJSON(producedJSON) {
-  const page = new Page("primary_list_item_51", "list", [], "product");
+export function processProducedJSON(producedJSON, index) {
+  let page;
+
+  switch (index) {
+    case 0:
+      page = new Page("primary_list_item_51", "list", [], "product");
+      break;
+
+    case 1:
+      page = new Page("primary_list_item_5", "list", [], "company");
+      break;
+
+    case 2:
+      page = new Page("primary_list_item_54", "list", [], "gst");
+      break;
+
+    default:
+      break;
+  }
 
   objectFormate(page.data.contents, producedJSON);
 
@@ -207,12 +224,12 @@ function objectFormate(parent, itemObjectsArray) {
           fillWidth: 0.5,
           actions: [
             {
-              event_name: "verifyCompanyDetails",
-              type: "onClick_interactionEvent",
+              event_name: item.eventName,
+              type: item.eventType,
             },
             {
-              deeplink: "openThirdPage",
-              type: "onClick_deeplink",
+              deeplink: item.deeplinkName,
+              type: item.deeplinkType,
             },
           ],
         };
@@ -227,7 +244,8 @@ function objectFormate(parent, itemObjectsArray) {
       case "image":
         mappedProps = {
           type: item.type,
-          identifier: item.id,
+          // identifier: item.id,
+          identifier: "1",
           imageSource: "9",
           action: [
             {
@@ -245,8 +263,22 @@ function objectFormate(parent, itemObjectsArray) {
 
         break;
 
-      case "IMSuggestionInput":
-        parent.push(new IMSuggestionInput(item));
+        /* case "IMSuggestionInput": */
+        mappedProps = {
+          actions: [
+            {
+              type: item.eventType,
+              event_name: item.eventName,
+            },
+          ],
+        };
+        // Remove undefined properties
+        cleanMappedProps = Object.fromEntries(
+          Object.entries(mappedProps).filter(([_, v]) => v !== undefined)
+        );
+        itemobj = new IMSuggestionInput(cleanMappedProps);
+        parent.push(itemobj);
+
         break;
 
       case "ListLayer":
@@ -264,7 +296,12 @@ function objectFormate(parent, itemObjectsArray) {
             identifier: item.id,
             label: item.placeholder,
             vPadding: 10,
-            actions: [{}],
+            actions: [
+              {
+                type: item.eventType,
+                event_name: item.eventName,
+              },
+            ],
 
             height: item.height,
             width: item.height,
@@ -311,7 +348,7 @@ function objectFormate(parent, itemObjectsArray) {
           identifier: "primary_list_item_0",
           label: "Next",
           inputShape: "circle",
-          currentScreen: 1,
+          currentScreen: item.currentScreen,
           vPadding: 0,
         };
         // Remove undefined properties

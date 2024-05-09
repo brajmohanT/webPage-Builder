@@ -1,7 +1,7 @@
 import ProgressBar from "./ProgressBar";
 
 // src/components/EditorComponents.js
-export const addButtonComponentType = (editor) => {
+export const addExtraTraitsForButtonComponent = (editor) => {
   editor.Components.addType("button", {
     // isComponent: (el) => el.tagName === "button",
     isComponent: (el) => {
@@ -17,30 +17,83 @@ export const addButtonComponentType = (editor) => {
         type: "button",
         // tagName: "button",
         traits: [
+          ...editor.Components.getType("button").model.prototype.defaults
+            .traits,
           {
             type: "text",
             name: "id",
           },
           {
             type: "text",
-            name: "action",
+            name: "eventName",
+            label: "Event Name",
           },
           {
-            type: "event",
-            name: "onclick",
-            label: "Click Event",
+            type: "text",
+            name: "eventType",
+            label: "Event Type",
           },
           {
+            type: "text",
+            name: "deeplinkName",
+            label: "Deeplink Name",
+          },
+          {
+            type: "text",
+            name: "deeplinkType",
+            label: "Deeplink Type",
+          },
+          /* {
             type: "text",
             name: "text",
             label: "Button Text",
             changeProp: 1,
-          },
+          }, */
         ],
         attributes: { type: "button" },
       },
     },
     extendView: "button",
+  });
+};
+
+export const addExtraTraitsForInputComponent = (editor) => {
+  editor.Components.addType("input", {
+    // isComponent: (el) => el.tagName === "button",
+    isComponent: (el) => {
+      // Check if the element is a valid DOM element
+      if (el && el.classList) {
+        return el.classList.contains("input");
+      }
+      return false;
+    },
+    extend: "input",
+    model: {
+      defaults: {
+        type: "input",
+        // tagName: "button",
+        traits: [
+          ...editor.Components.getType("input").model.prototype.defaults.traits,
+          {
+            type: "text",
+            name: "id",
+            label: "ID",
+          },
+          {
+            type: "text",
+            name: "eventType",
+            label: "action event type",
+          },
+          {
+            type: "text",
+            name: "eventName",
+            label: "action event name",
+          },
+        ],
+        attributes: { type: "text" },
+      },
+    },
+    extendView: "input",
   });
 };
 
@@ -290,6 +343,20 @@ export const SOIProgressBar = (editor) => {
           font-size: 16px;
           font-weight: bold;
         }`,
+
+        traits: [
+          {
+            type: "select",
+            name: "currentScreen",
+            label: "Current Screen",
+            options: [
+              { id: 1, label: "1" },
+              { id: 2, label: "2" },
+              { id: 3, label: "3" },
+              { id: 4, label: "4" },
+            ],
+          },
+        ],
       },
     },
 
@@ -346,21 +413,68 @@ export const addHorizontalList = (editor) => {
   });
 };
 
-
-export const GSTRadiobtn = (editor) => {
-  editor.Components.addType("GSTRadioBtn", {
+export const addSOIRadioBtnConatiner = (editor) => {
+  editor.Components.addType("soiradiobtncontainer", {
     model: {
       defaults: {
         droppable: true,
         resizable: true,
-        attributes: { class: "GSTRadioBtn", type: "GSTRadioBtn" },
+        attributes: {
+          class: "soiradiobtncontainer",
+          type: "soiradiobtncontainer",
+        },
 
-        styles: `.container {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
+        styles: `.soiradiobtncontainer {
+          width:80%;
+          height:80px;
+          display: flex;
+          flex-direction: column;
+          
+        }`,
 
+        traits: [
+          {
+            type: "text",
+            name: "id",
+            label: "ID",
+          },
+          {
+            type: "text",
+            name: "eventType",
+            label: "action event type",
+          },
+          {
+            type: "text",
+            name: "eventName",
+            label: "action event name",
+          },
+          {
+            type: "text",
+            name: "label",
+            label: "Label",
+          },
+        ],
+      },
+
+      isComponent: (el) => {
+        // Check if the element is a valid DOM element
+        // console.log("ed", el.classList);
+        if (el && el.classList) {
+          return el.classList.contains("soiradiobtncontainer");
+        }
+        return false;
+      },
+    },
+  });
+};
+
+export const Radiobtn = (editor) => {
+  editor.Components.addType("radioBtn", {
+    model: {
+      defaults: {
+        attributes: { class: "radioBtn", type: "radioBtn" },
+
+        styles: `
 .option {
     display: flex;
     align-items: center;
@@ -394,17 +508,21 @@ input[type="radio"]:checked::before {
 label {
     cursor: pointer;
 }`,
-
         traits: [
           {
-            type: "select",
-            name: "category",
-            label: "Category",
-            options: [
-              { id: "food", label: "Food" },
-              { id: "drinks", label: "Drinks" },
-              { id: "desserts", label: "Desserts" },
-            ],
+            type: "text",
+            name: "firstText",
+            label: "First Text",
+          },
+          {
+            type: "text",
+            name: "secondText",
+            label: "Second Text",
+          },
+          {
+            type: "text",
+            name: "type",
+            label: "Type",
           },
         ],
       },
@@ -413,7 +531,7 @@ label {
         // Check if the element is a valid DOM element
         // console.log("ed", el.classList);
         if (el && el.classList) {
-          return el.classList.contains("GSTRadioBtn");
+          return el.classList.contains("radioBtn");
         }
         return false;
       },

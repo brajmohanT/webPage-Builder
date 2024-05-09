@@ -66,18 +66,6 @@ export const gjsOptions = {
         </div>
         <div class="step-label">Add Products</div>
       </div>`,
-        traits: [
-          {
-            type: "select",
-            name: "category",
-            label: "Category",
-            options: [
-              { id: "food", label: "Food" },
-              { id: "drinks", label: "Drinks" },
-              { id: "desserts", label: "Desserts" },
-            ],
-          },
-        ],
       },
 
       {
@@ -92,33 +80,28 @@ export const gjsOptions = {
       },
 
       {
-        id: "GSTRadioBtn",
-        label: "GST Radio Button",
+        id: "radioBtn",
+        label: "Radio Button",
         category: "Custom",
-        type: "GSTRadioBtn",
-        class: "GSTRadioBtn",
-
-        // content: `<div class="hlist"></div>`,
+        type: "radioBtn",
+        class: "radioBtn",
         content: `
-        <div class="container GSTRadioBtn">
-        <div class="option">
+        <div class="option radioBtn" data-gjs-custom-name="RadioButton">
             <input type="radio" id="gstin" name="gst-option">
             <label for="gstin">I have GSTIN</label>
         </div>
-        <div class="option">
-            <input type="radio" id="exempted" name="gst-option">
-            <label for="exempted">I am exempted</label>
-        </div>
-        <div class="option">
-            <input type="radio" id="dont-remember" name="gst-option">
-            <label for="dont-remember">I don't remember</label>
-        </div>
-        <div class="option">
-            <input type="radio" id="dont-have" name="gst-option">
-            <label for="dont-have">I don't have it</label>
-        </div>
-    </div>
         `,
+      },
+
+      {
+        id: "soiradiobtncontainer",
+        label: "SOI Radio Btn Conatiner",
+        category: "Custom",
+
+        // content: `<div class="hlist"></div>`,
+        content: {
+          type: "soiradiobtncontainer",
+        },
       },
     ],
   },

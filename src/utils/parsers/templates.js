@@ -116,6 +116,12 @@ export class IMSuggestionInput {
     type = "IMSuggestionInput",
     identifier,
     label = "",
+    actions = [
+      {
+        type: "onClick_interactionEvent",
+        event_name: "add product1",
+      },
+    ],
     hPadding = 0,
     vPadding = 0,
     padding = 0,
@@ -131,6 +137,7 @@ export class IMSuggestionInput {
     this.type = type;
     this.identifier = identifier;
     this.label = label;
+    this.actions = actions;
     this.hPadding = hPadding;
     this.vPadding = vPadding;
     this.padding = padding;
@@ -338,6 +345,43 @@ export class ListLayer {
 });
 
 */
+
+
+
+
+export class SoiRadioButton {
+  constructor({
+    type = "soiradioButton",
+    label = "",
+    data = [],
+    identifier = "",
+    actions = [
+      {
+        type: "onClick_interactionEvent",
+        event_name: "stat data",
+      },
+    ],
+  } = {}) {
+    this.type = type;
+    this.label = label;
+    this.data = data.map((item) => new RadioButtonData(item));
+    this.identifier = identifier;
+    this.actions = actions;
+  }
+}
+
+class RadioButtonData {
+  constructor({
+    firstText = "",
+    secondText = "",
+    type = "",
+  } = {}) {
+    this.firstText = firstText;
+    this.secondText = secondText;
+    this.type = type;
+  }
+}
+
 
 /* Page */
 
