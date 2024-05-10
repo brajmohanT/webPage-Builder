@@ -346,9 +346,6 @@ export class ListLayer {
 
 */
 
-
-
-
 export class SoiRadioButton {
   constructor({
     type = "soiradioButton",
@@ -371,17 +368,12 @@ export class SoiRadioButton {
 }
 
 class RadioButtonData {
-  constructor({
-    firstText = "",
-    secondText = "",
-    type = "",
-  } = {}) {
+  constructor({ firstText = "", secondText = "", type = "" } = {}) {
     this.firstText = firstText;
     this.secondText = secondText;
     this.type = type;
   }
 }
-
 
 /* Page */
 

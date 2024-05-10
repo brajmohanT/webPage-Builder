@@ -35,6 +35,16 @@ export const addExtraTraitsForButtonComponent = (editor) => {
           },
           {
             type: "text",
+            name: "eventName2",
+            label: "Event Name2",
+          },
+          {
+            type: "text",
+            name: "eventType2",
+            label: "Event Type2",
+          },
+          {
+            type: "text",
             name: "deeplinkName",
             label: "Deeplink Name",
           },
@@ -468,7 +478,7 @@ export const addSOIRadioBtnConatiner = (editor) => {
   });
 };
 
-export const Radiobtn = (editor) => {
+export const addRadiobtn = (editor) => {
   editor.Components.addType("radioBtn", {
     model: {
       defaults: {
@@ -532,6 +542,49 @@ label {
         // console.log("ed", el.classList);
         if (el && el.classList) {
           return el.classList.contains("radioBtn");
+        }
+        return false;
+      },
+    },
+  });
+};
+
+
+export const addIMInput = (editor) => {
+  editor.Components.addType("iminput", {
+    model: {
+      defaults: {
+        droppable: true,
+        resizable: true,
+        attributes: { class: "iminput", type: "iminput" },
+
+        styles: `.underlined-input {
+  border: none;
+  border-bottom: 2px solid teal;
+  font-size: 16px;
+  padding: 5px;
+  outline: none;
+}`,
+
+        traits: [
+          {
+            type: "select",
+            name: "category",
+            label: "Category",
+            options: [
+              { id: "food", label: "Food" },
+              { id: "drinks", label: "Drinks" },
+              { id: "desserts", label: "Desserts" },
+            ],
+          },
+        ],
+      },
+
+      isComponent: (el) => {
+        // Check if the element is a valid DOM element
+        // console.log("ed", el.classList);
+        if (el && el.classList) {
+          return el.classList.contains("iminput");
         }
         return false;
       },

@@ -33,6 +33,8 @@ import {
   addExtraTraitsForButtonComponent,
   addExtraTraitsForInputComponent,
   addHorizontalList,
+  addIMInput,
+  addRadiobtn,
   addSOIRadioBtnConatiner,
   addSolidBlock,
 } from "./blockComponents/EditorComponents";
@@ -54,7 +56,8 @@ export default function App() {
     addSolidBlock(editor);
     SOIProgressBar(editor);
     addSOIRadioBtnConatiner(editor);
-
+    addRadiobtn(editor);
+    addIMInput(editor)
 
     addExtraTraitsForButtonComponent(editor);
     addExtraTraitsForInputComponent(editor);

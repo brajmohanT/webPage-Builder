@@ -80,6 +80,16 @@ export const gjsOptions = {
       },
 
       {
+        id: "iminput",
+        label: "IMInput",
+        category: "Custom",
+        type: "iminput",
+        extends: "input",
+
+        content: `<input type="iminput" class="underlined-input iminput" placeholder="Enter text here">`,
+      },
+
+      {
         id: "radioBtn",
         label: "Radio Button",
         category: "Custom",

@@ -227,6 +227,10 @@ function objectFormate(parent, itemObjectsArray) {
               event_name: item.eventName,
               type: item.eventType,
             },
+            // {
+            //   event_name: item.eventName2,
+            //   type: item.eventType,
+            // },
             {
               deeplink: item.deeplinkName,
               type: item.deeplinkType,
