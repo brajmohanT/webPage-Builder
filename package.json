@@ -25,6 +25,7 @@
     "grapesjs-plugin-forms": "^2.0.6",
     "grapesjs-project-manager": "^2.0.6",
     "grapesjs-user-blocks": "^1.0.2",
+    "http-proxy-middleware": "^3.0.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-toastify": "^10.0.5"

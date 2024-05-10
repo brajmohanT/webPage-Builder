@@ -38,7 +38,7 @@ import {
   addSOIRadioBtnConatiner,
   addSolidBlock,
 } from "./blockComponents/EditorComponents";
-import ProgressBar from "./blockComponents/ProgressBar";
+
 
 const theme = createTheme({
   palette: {

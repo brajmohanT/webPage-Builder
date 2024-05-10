@@ -549,35 +549,20 @@ label {
   });
 };
 
-
 export const addIMInput = (editor) => {
   editor.Components.addType("iminput", {
     model: {
       defaults: {
-        droppable: true,
-        resizable: true,
         attributes: { class: "iminput", type: "iminput" },
 
         styles: `.underlined-input {
-  border: none;
-  border-bottom: 2px solid teal;
-  font-size: 16px;
-  padding: 5px;
-  outline: none;
-}`,
-
-        traits: [
-          {
-            type: "select",
-            name: "category",
-            label: "Category",
-            options: [
-              { id: "food", label: "Food" },
-              { id: "drinks", label: "Drinks" },
-              { id: "desserts", label: "Desserts" },
-            ],
-          },
-        ],
+    border: none;
+    border-bottom: 2px solid teal;
+    font-size: 16px;
+    padding: 5px;
+    outline: none;
+  }`,
+        traits: [],
       },
 
       isComponent: (el) => {

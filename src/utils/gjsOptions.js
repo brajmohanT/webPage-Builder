@@ -81,12 +81,17 @@ export const gjsOptions = {
 
       {
         id: "iminput",
-        label: "IMInput",
+        label: "IM Input",
         category: "Custom",
         type: "iminput",
-        extends: "input",
+        // extends: "input",
 
-        content: `<input type="iminput" class="underlined-input iminput" placeholder="Enter text here">`,
+        content: `<div>//dd</div>`,
+        components: [
+          {
+            content: `<input type="iminput" class="underlined-input iminput" placeholder="Enter text here">`,
+          },
+        ],
       },
 
       {
