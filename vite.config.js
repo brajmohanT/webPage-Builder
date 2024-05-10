@@ -6,13 +6,13 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      "/api": {
+      "/apps": {
         target: "http://dev-service.intermesh.net", // Replace with your API server URL
         changeOrigin: true,
         secure: false,
         ws: true,
         configure: (proxy, options) => {
-          options.router = createProxyMiddleware("/api", options);
+          options.router = createProxyMiddleware("/apps", options);
         },
       },
     },
