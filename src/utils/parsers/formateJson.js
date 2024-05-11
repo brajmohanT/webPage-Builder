@@ -15,6 +15,9 @@ import {
   Page,
   TextLayer,
   IMSOIProgressBar,
+  IMInput,
+  SoiRadioButton,
+  IMgstoption,
 } from "./templates";
 
 export function prepareJSONBodyForWriteAPI(pagesArray, editor) {
@@ -250,7 +253,7 @@ function objectFormate(parent, itemObjectsArray) {
           type: item.type,
           // identifier: item.id,
           identifier: "1",
-          imageSource: "9",
+          imageSource: 9,
           action: [
             {
               type: "onClick_deeplink",
@@ -380,6 +383,63 @@ function objectFormate(parent, itemObjectsArray) {
           Object.entries(mappedProps).filter(([_, v]) => v !== undefined)
         );
         itemobj = new HorizontalList(cleanMappedProps);
+        parent.push(itemobj);
+
+        break;
+
+      case "iminput":
+        mappedProps = {
+          type: "iminput",
+          identifier: item.id,
+          actions: [
+            {
+              type: "onClick_interactionEvent",
+              event_name: "input company",
+            },
+          ],
+        };
+
+        // Remove undefined properties
+        cleanMappedProps = Object.fromEntries(
+          Object.entries(mappedProps).filter(([_, v]) => v !== undefined)
+        );
+        itemobj = new IMInput(cleanMappedProps);
+        parent.push(itemobj);
+
+        break;
+
+      case "soiradiobtncontainer":
+        mappedProps = {
+          type: "soiradioButton",
+          identifier: item.id,
+          vPadding: 20,
+          data: [],
+        };
+
+        //this is to include the data/gstOption in the SOIRadioBtn
+        if (item.components) objectFormate(mappedProps.data, item.components);
+
+        // Remove undefined properties
+        cleanMappedProps = Object.fromEntries(
+          Object.entries(mappedProps).filter(([_, v]) => v !== undefined)
+        );
+        itemobj = new SoiRadioButton(cleanMappedProps);
+        parent.push(itemobj);
+
+        break;
+
+      case "imgstoption":
+        mappedProps = {
+          firstText: item.firstText,
+          secondText: item.secondText,
+          type: item.optionType,
+        };
+
+        // Remove undefined properties
+        cleanMappedProps = Object.fromEntries(
+          Object.entries(mappedProps).filter(([_, v]) => v !== undefined)
+        );
+        itemobj = new IMgstoption(cleanMappedProps);
         parent.push(itemobj);
 
         break;

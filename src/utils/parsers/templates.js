@@ -27,20 +27,20 @@ export class TextLayer {
     this.type = type;
     this.text = text;
     this.font = font;
-    this.fontName = fontName;
+    // this.fontName = fontName;
     this.align = align;
-    this.maxline = maxline;
+    // this.maxline = maxline;
     this.color = color;
     this.fontGlyphs = fontGlyphs;
     // this.borderShape = borderShape;
-    this.padding = padding;
-    this.shadowPadding = shadowPadding;
-    this.borderWidth = borderWidth;
-    this.borderColour = borderColour;
+    // this.padding = padding;
+    // this.shadowPadding = shadowPadding;
+    // this.borderWidth = borderWidth;
+    // this.borderColour = borderColour;
     // this.shadowShape = shadowShape;
-    this.bgColour = bgColour;
+    // this.bgColour = bgColour;
     this.identifier = identifier;
-    this.hPadding = hPadding;
+    // this.hPadding = hPadding;
     this.vPadding = vPadding;
     // this.actions = actions;
   }
@@ -138,15 +138,15 @@ export class IMSuggestionInput {
     this.identifier = identifier;
     this.label = label;
     this.actions = actions;
-    this.hPadding = hPadding;
+    // this.hPadding = hPadding;
     this.vPadding = vPadding;
-    this.padding = padding;
-    this.shadowPadding = shadowPadding;
-    this.borderWidth = borderWidth;
+    // this.padding = padding;
+    // this.shadowPadding = shadowPadding;
+    // this.borderWidth = borderWidth;
     // this.borderShape = borderShape;
-    this.borderColour = borderColour;
+    // this.borderColour = borderColour;
     // this.shadowShape = shadowShape;
-    this.bgColour = bgColour;
+    // this.bgColour = bgColour;
     // this.actions = actions;
     this.itemNo = itemNo;
   }
@@ -186,13 +186,13 @@ export class IMImage {
   }) {
     this.type = type;
     this.identifier = identifier;
-    this.padding = padding;
-    this.shadowPadding = shadowPadding;
-    this.borderWidth = borderWidth;
-    this.borderColour = borderColour;
+    // this.padding = padding;
+    // this.shadowPadding = shadowPadding;
+    // this.borderWidth = borderWidth;
+    // this.borderColour = borderColour;
     // this.shadowShape = shadowShape;
-    this.bgColour = bgColour;
-    this.hPadding = hPadding;
+    // this.bgColour = bgColour;
+    // this.hPadding = hPadding;
     this.vPadding = vPadding;
     // this.borderShape = borderShape;
     this.actions = actions;
@@ -237,20 +237,20 @@ export class IMSOIProgressBar {
     this.type = type;
     this.label = label;
     this.identifier = identifier;
-    this.hPadding = hPadding;
+    // this.hPadding = hPadding;
     this.vPadding = vPadding;
     // this.actions = actions;
-    this.totalScreens = totalScreens;
+    // this.totalScreens = totalScreens;
     // this.borderShape = borderShape;
     this.currentScreen = currentScreen;
     this.screenTexts = screenTexts;
     this.inputShape = inputShape;
-    this.padding = padding;
-    this.shadowPadding = shadowPadding;
-    this.borderWidth = borderWidth;
-    this.borderColour = borderColour;
+    // this.padding = padding;
+    // this.shadowPadding = shadowPadding;
+    // this.borderWidth = borderWidth;
+    // this.borderColour = borderColour;
     // this.shadowShape = shadowShape;
-    this.bgColour = bgColour;
+    // this.bgColour = bgColour;
   }
 }
 
@@ -282,17 +282,17 @@ export class HorizontalList {
   }) {
     this.type = type;
     this.identifier = identifier;
-    this.hPadding = hPadding;
+    // this.hPadding = hPadding;
     this.vPadding = vPadding;
     this.contents = contents;
     // this.actions = actions;
-    this.padding = padding;
-    this.shadowPadding = shadowPadding;
-    this.borderWidth = borderWidth;
-    this.borderColour = borderColour;
+    // this.padding = padding;
+    // this.shadowPadding = shadowPadding;
+    // this.borderWidth = borderWidth;
+    // this.borderColour = borderColour;
     // this.borderShape = borderShape;
     // this.shadowShape = shadowShape;
-    this.bgColour = bgColour;
+    // this.bgColour = bgColour;
   }
 }
 
@@ -358,20 +358,56 @@ export class SoiRadioButton {
         event_name: "stat data",
       },
     ],
-  } = {}) {
+  }) {
     this.type = type;
     this.label = label;
-    this.data = data.map((item) => new RadioButtonData(item));
+    this.data = data.map((item) => new IMgstoption(item));
     this.identifier = identifier;
     this.actions = actions;
   }
 }
 
-class RadioButtonData {
-  constructor({ firstText = "", secondText = "", type = "" } = {}) {
+export class IMgstoption {
+  constructor({ firstText = "", secondText = "", type = "" }) {
     this.firstText = firstText;
     this.secondText = secondText;
     this.type = type;
+  }
+}
+
+export class IMInput {
+  constructor({
+    type = "iminput",
+    label = "",
+    identifier,
+    // hPadding = 0,
+    // vPadding = 0,
+    /* fillWidth = 0.0,
+    padding = 0,
+    shadowPadding = 0,
+    borderWidth = 0,
+    borderShape = { type: "circle", size: 0 },
+    borderColour = "#FFFFFF",
+    shadowShape = { type: "circle", size: 0 },
+    bgColour = "#FFFFFF", */
+    actions = [],
+    // toDisplayInsideBox = false,
+  } = {}) {
+    this.label = label;
+    this.type = type;
+    this.identifier = identifier;
+    // this.hPadding = hPadding;
+    // this.vPadding = vPadding;
+    // this.fillWidth = fillWidth;
+    // this.padding = padding;
+    // this.shadowPadding = shadowPadding;
+    // this.borderWidth = borderWidth;
+    // this.borderShape = borderShape;
+    // this.borderColour = borderColour;
+    // this.shadowShape = shadowShape;
+    // this.bgColour = bgColour;
+    this.actions = actions;
+    // this.toDisplayInsideBox = toDisplayInsideBox;
   }
 }
 

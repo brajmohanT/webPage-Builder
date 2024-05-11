@@ -1,5 +1,3 @@
-import ProgressBar from "./ProgressBar";
-
 // src/components/EditorComponents.js
 export const addExtraTraitsForButtonComponent = (editor) => {
   editor.Components.addType("button", {
@@ -289,10 +287,6 @@ export const addBorderProp = (editor) => {
   });
 };
 
-function consolea(params) {
-  console.log("el.goig inside");
-}
-
 export const SOIProgressBar = (editor) => {
   editor.Components.addType("soiprogressbar", {
     model: {
@@ -478,47 +472,84 @@ export const addSOIRadioBtnConatiner = (editor) => {
   });
 };
 
-export const addRadiobtn = (editor) => {
-  editor.Components.addType("radioBtn", {
+export const addIMInput = (editor) => {
+  editor.Components.addType("iminput", {
+    isComponent: (el) => {
+      // Check if the element is a valid DOM element
+      // console.log("ed", el.classList);
+      if (el && el.classList) {
+        return el.classList.contains("iminput");
+      }
+      return false;
+    },
     model: {
       defaults: {
-        attributes: { class: "radioBtn", type: "radioBtn" },
+        attributes: { class: "iminput", type: "iminput" },
+        tagName: "input",
 
-        styles: `
-.option {
-    display: flex;
-    align-items: center;
-}
-
-input[type="radio"] {
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    width: 20px;
-    height: 20px;
-    border: 2px solid #ccc;
-    border-radius: 50%;
+        styles: `.iminput {
+    border: none;
+    border-bottom: 2px solid teal;
+    font-size: 16px;
+    padding: 5px;
     outline: none;
-    margin-right: 10px;
-    position: relative;
-}
-
-input[type="radio"]:checked::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 10px;
-    height: 10px;
-    background-color: #000;
-    border-radius: 50%;
-}
-
-label {
-    cursor: pointer;
-}`,
+  }`,
         traits: [
+          {
+            type: "text",
+            name: "Action",
+            label: "IAction",
+          },
+        ],
+      },
+    },
+  });
+};
+
+export const addGSTOptions = (editor) => {
+  editor.Components.addType("imgstoption", {
+    isComponent: (el) => {
+      // Check if the element is a valid DOM element
+      // console.log("ed", el.classList);
+      if (el && el.classList) {
+        return el.classList.contains("imgstoption");
+      }
+      return false;
+    },
+    model: {
+      defaults: {
+        attributes: {
+          class: "imgstoption",
+          type: "imgstoption",
+        },
+        styles: `
+        .imgstoption {
+  display: flex;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+.circle {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid #333333;
+  background-color: transparent;
+  margin-right: 10px;
+}
+
+.text {
+  font-size: 16px;
+  color: #333333;
+}
+        `,
+        traits: [
+          {
+            type: "text",
+            name: "id",
+            label: "ID",
+          },
           {
             type: "text",
             name: "firstText",
@@ -531,47 +562,10 @@ label {
           },
           {
             type: "text",
-            name: "type",
-            label: "Type",
+            name: "optionType",
+            label: "Option Type",
           },
         ],
-      },
-
-      isComponent: (el) => {
-        // Check if the element is a valid DOM element
-        // console.log("ed", el.classList);
-        if (el && el.classList) {
-          return el.classList.contains("radioBtn");
-        }
-        return false;
-      },
-    },
-  });
-};
-
-export const addIMInput = (editor) => {
-  editor.Components.addType("iminput", {
-    model: {
-      defaults: {
-        attributes: { class: "iminput", type: "iminput" },
-
-        styles: `.underlined-input {
-    border: none;
-    border-bottom: 2px solid teal;
-    font-size: 16px;
-    padding: 5px;
-    outline: none;
-  }`,
-        traits: [],
-      },
-
-      isComponent: (el) => {
-        // Check if the element is a valid DOM element
-        // console.log("ed", el.classList);
-        if (el && el.classList) {
-          return el.classList.contains("iminput");
-        }
-        return false;
       },
     },
   });

@@ -12,9 +12,7 @@ import Topbar from "./components/Topbar";
 import RightSidebar from "./components/RightSidebar";
 import "./style.css";
 import gjsForms from "grapesjs-plugin-forms";
-import customCodePlugin from "grapesjs-custom-code";
 import parserPostCSS from "grapesjs-parser-postcss";
-import componentCodeEditor from "grapesjs-component-code-editor";
 import "grapesjs/dist/css/grapes.min.css";
 import saveComponent from "grapesjs-user-blocks";
 import indexeddb from "grapesjs-indexeddb";
@@ -32,13 +30,12 @@ import {
   addBorderProp,
   addExtraTraitsForButtonComponent,
   addExtraTraitsForInputComponent,
+  addGSTOptions,
   addHorizontalList,
   addIMInput,
-  addRadiobtn,
   addSOIRadioBtnConatiner,
   addSolidBlock,
 } from "./blockComponents/EditorComponents";
-
 
 const theme = createTheme({
   palette: {
@@ -48,16 +45,14 @@ const theme = createTheme({
 
 export default function App() {
   const onEditor = (editor) => {
-    console.log("Editor loaded");
-
     window.editor = editor;
 
     addHorizontalList(editor);
     addSolidBlock(editor);
     SOIProgressBar(editor);
     addSOIRadioBtnConatiner(editor);
-    addRadiobtn(editor);
-    addIMInput(editor)
+    addIMInput(editor);
+    addGSTOptions(editor);
 
     addExtraTraitsForButtonComponent(editor);
     addExtraTraitsForInputComponent(editor);
@@ -83,10 +78,10 @@ export default function App() {
           },
 
           gjsForms,
-          customCodePlugin,
           parserPostCSS,
 
           indexeddb,
+          addIMInput,
         ]}
         onEditor={onEditor}
       >

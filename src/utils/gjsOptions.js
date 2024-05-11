@@ -1,7 +1,3 @@
-// src/utils/gjsOptions.js
-import customCodePlugin from "grapesjs-custom-code";
-import ProgressBar from "../blockComponents/ProgressBar";
-
 export const gjsOptions = {
   height: "100vh",
   fromElement: true,
@@ -41,7 +37,7 @@ export const gjsOptions = {
         id: "solidblock",
         label: "Block",
         category: "Custom",
-        content: `<div class="solidblock">Hello</div>`,
+        content: `<div class="solidblock"></div>`,
       },
 
       {
@@ -83,29 +79,8 @@ export const gjsOptions = {
         id: "iminput",
         label: "IM Input",
         category: "Custom",
-        type: "iminput",
-        // extends: "input",
 
-        content: `<div>//dd</div>`,
-        components: [
-          {
-            content: `<input type="iminput" class="underlined-input iminput" placeholder="Enter text here">`,
-          },
-        ],
-      },
-
-      {
-        id: "radioBtn",
-        label: "Radio Button",
-        category: "Custom",
-        type: "radioBtn",
-        class: "radioBtn",
-        content: `
-        <div class="option radioBtn" data-gjs-custom-name="RadioButton">
-            <input type="radio" id="gstin" name="gst-option">
-            <label for="gstin">I have GSTIN</label>
-        </div>
-        `,
+        content: `<input type="iminput" class="iminput" placeholder="Enter text here" >`,
       },
 
       {
@@ -117,6 +92,18 @@ export const gjsOptions = {
         content: {
           type: "soiradiobtncontainer",
         },
+      },
+
+      {
+        id: "imgstoption",
+        label: "GST option",
+        category: "Custom",
+        type: "imgstoption",
+        class: "imgstoption",
+        content: `<div class="imgstoption">
+  <span class="circle"></span>
+  <span class="text">I don't have it</span>
+</div>`,
       },
     ],
   },
