@@ -105,6 +105,46 @@ export const addExtraTraitsForInputComponent = (editor) => {
   });
 };
 
+export const addExtraTraitsForImageComponent = (editor) => {
+  editor.Components.addType("image", {
+    // isComponent: (el) => el.tagName === "button",
+    isComponent: (el) => {
+      // Check if the element is a valid DOM element
+      if (el && el.classList) {
+        return el.classList.contains("image");
+      }
+      return false;
+    },
+    extend: "image",
+    model: {
+      defaults: {
+        type: "input",
+        // tagName: "button",
+        traits: [
+          ...editor.Components.getType("image").model.prototype.defaults.traits,
+          {
+            type: "text",
+            name: "id",
+            label: "ID",
+          },
+          {
+            type: "text",
+            name: "eventType",
+            label: "action event type",
+          },
+          {
+            type: "text",
+            name: "eventName",
+            label: "action event name",
+          },
+        ],
+        attributes: { type: "image" },
+      },
+    },
+    extendView: "image",
+  });
+};
+
 // Add the custom type
 export const addSolidBlock = (editor) => {
   editor.Components.addType("solidblock", {
@@ -473,21 +513,21 @@ export const addSOIRadioBtnConatiner = (editor) => {
 };
 
 export const addIMInput = (editor) => {
-  editor.Components.addType("iminput", {
+  editor.Components.addType("IMInput", {
     isComponent: (el) => {
       // Check if the element is a valid DOM element
       // console.log("ed", el.classList);
       if (el && el.classList) {
-        return el.classList.contains("iminput");
+        return el.classList.contains("IMInput");
       }
       return false;
     },
     model: {
       defaults: {
-        attributes: { class: "iminput", type: "iminput" },
+        attributes: { class: "IMInput", type: "IMInput" },
         tagName: "input",
 
-        styles: `.iminput {
+        styles: `.IMInput {
     border: none;
     border-bottom: 2px solid teal;
     font-size: 16px;
@@ -495,10 +535,12 @@ export const addIMInput = (editor) => {
     outline: none;
   }`,
         traits: [
+          // ...editor.Components.getType("input").model.prototype.defaults
+          //   .traits,
           {
             type: "text",
-            name: "Action",
-            label: "IAction",
+            name: "eventName",
+            label: "Event Name",
           },
         ],
       },
@@ -564,6 +606,98 @@ export const addGSTOptions = (editor) => {
             type: "text",
             name: "optionType",
             label: "Option Type",
+          },
+        ],
+      },
+    },
+  });
+};
+
+export const addBoxWithImage = (editor) => {
+  editor.Components.addType("boxwithimage", {
+    isComponent: (el) => {
+      // Check if the element is a valid DOM element
+      // console.log("ed", el.classList);
+      if (el && el.classList) {
+        return el.classList.contains("boxwithimage");
+      }
+      return false;
+    },
+    model: {
+      defaults: {
+        attributes: {
+          class: "boxwithimage",
+          type: "boxwithimage",
+        },
+        styles: `.boxwithimage {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: #333;
+  padding: 5px;
+  border: 2px solid #ff6666;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  text-align:center;
+  width:80%
+}`,
+
+        traits: [
+          {
+            type: "text",
+            name: "id",
+            label: "ID",
+          },
+          {
+            type: "text",
+            name: "warningText",
+            label: "Warning Text",
+          },
+        ],
+      },
+    },
+  });
+};
+
+export const addIMCheckBox = (editor) => {
+  editor.Components.addType("IMCheckBox", {
+    isComponent: (el) => {
+      // Check if the element is a valid DOM element
+      // console.log("ed", el.classList);
+      if (el && el.classList) {
+        return el.classList.contains("IMCheckBox");
+      }
+      return false;
+    },
+    model: {
+      defaults: {
+        attributes: {
+          class: "IMCheckBox",
+          type: "IMCheckBox",
+        },
+        styles: `.option {
+  display: flex;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+.checkbox {
+  width: 15px;
+  height: 15px;
+  border: 2px solid #333333;
+  margin-right: 10px;
+  position: relative;
+}`,
+
+        traits: [
+          {
+            type: "text",
+            name: "id",
+            label: "ID",
+          },
+          {
+            type: "text",
+            name: "warningText",
+            label: "Warning Text",
           },
         ],
       },

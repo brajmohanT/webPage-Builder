@@ -76,11 +76,11 @@ export const gjsOptions = {
       },
 
       {
-        id: "iminput",
+        id: "IMInput",
         label: "IM Input",
         category: "Custom",
 
-        content: `<input type="iminput" class="iminput" placeholder="Enter text here" >`,
+        content: `<input type="IMInput" class="IMInput" placeholder="Enter text here" >`,
       },
 
       {
@@ -104,6 +104,29 @@ export const gjsOptions = {
   <span class="circle"></span>
   <span class="text">I don't have it</span>
 </div>`,
+      },
+
+      {
+        id: "boxwithimage",
+        label: "Box With Image",
+        category: "Custom",
+        type: "boxwithimage",
+        class: "boxwithimage",
+        content: ` <div class="boxwithimage">
+    Warning Text: Do you want to continue without adding photos of products?
+  </div>`,
+      },
+
+      {
+        id: "IMCheckBox",
+        label: "Check Box",
+        category: "Custom",
+        type: "IMCheckBox",
+        class: "IMCheckBox",
+        content: ` <div class="option IMCheckBox" type = "IMCheckBox">
+    <div class="checkbox"></div>
+    <span class="text">I accept all the and</span>
+  </div>`,
       },
     ],
   },

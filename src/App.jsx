@@ -28,10 +28,13 @@ import "react-toastify/dist/ReactToastify.css";
 import {
   SOIProgressBar,
   addBorderProp,
+  addBoxWithImage,
   addExtraTraitsForButtonComponent,
+  addExtraTraitsForImageComponent,
   addExtraTraitsForInputComponent,
   addGSTOptions,
   addHorizontalList,
+  addIMCheckBox,
   addIMInput,
   addSOIRadioBtnConatiner,
   addSolidBlock,
@@ -53,7 +56,10 @@ export default function App() {
     addSOIRadioBtnConatiner(editor);
     addIMInput(editor);
     addGSTOptions(editor);
+    addBoxWithImage(editor);
+    addIMCheckBox(editor);
 
+    addExtraTraitsForImageComponent(editor);
     addExtraTraitsForButtonComponent(editor);
     addExtraTraitsForInputComponent(editor);
 

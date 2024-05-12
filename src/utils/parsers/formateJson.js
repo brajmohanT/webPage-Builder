@@ -18,11 +18,13 @@ import {
   IMInput,
   SoiRadioButton,
   IMgstoption,
+  BoxWithImage,
+  IMCheckBox,
 } from "./templates";
 
 export function prepareJSONBodyForWriteAPI(pagesArray, editor) {
   const finalUIObj = {
-    version: "1",
+    version: 1,
     // page1: UIObject,
   };
 
@@ -225,7 +227,7 @@ function objectFormate(parent, itemObjectsArray) {
           color: item.color,
           vPadding: 20,
           fillWidth: 0.5,
-          actions: [
+          actions: createActions(item) /* [
             {
               event_name: item.eventName,
               type: item.eventType,
@@ -238,7 +240,7 @@ function objectFormate(parent, itemObjectsArray) {
               deeplink: item.deeplinkName,
               type: item.deeplinkType,
             },
-          ],
+          ], */,
         };
         // Remove undefined properties
         cleanMappedProps = Object.fromEntries(
@@ -252,7 +254,7 @@ function objectFormate(parent, itemObjectsArray) {
         mappedProps = {
           type: item.type,
           // identifier: item.id,
-          identifier: "1",
+          identifier: item.id,
           imageSource: 9,
           action: [
             {
@@ -387,9 +389,9 @@ function objectFormate(parent, itemObjectsArray) {
 
         break;
 
-      case "iminput":
+      case "IMInput":
         mappedProps = {
-          type: "iminput",
+          type: item.type,
           identifier: item.id,
           actions: [
             {
@@ -444,9 +446,95 @@ function objectFormate(parent, itemObjectsArray) {
 
         break;
 
+      case "boxwithimage":
+        mappedProps = {
+          type: item.type,
+          identifier: item.id,
+          text: item.warningText,
+          font: 16,
+          color: "#000000",
+          vPadding: 10,
+        };
+
+        // Remove undefined properties
+        cleanMappedProps = Object.fromEntries(
+          Object.entries(mappedProps).filter(([_, v]) => v !== undefined)
+        );
+        itemobj = new BoxWithImage(cleanMappedProps);
+        parent.push(itemobj);
+
+        break;
+
+      case "IMCheckBox":
+        mappedProps = {
+          type: item.type,
+          identifier: item.id,
+          // text: item.warningText,
+          actions: [
+            {
+              type: "onClick_interactionEvent",
+              event_name: "tnc data",
+            },
+          ],
+          vPadding: 10,
+        };
+
+        // Remove undefined properties
+        cleanMappedProps = Object.fromEntries(
+          Object.entries(mappedProps).filter(([_, v]) => v !== undefined)
+        );
+        itemobj = new IMCheckBox(cleanMappedProps);
+        parent.push(itemobj);
+
+        break;
+
       default:
         // Handle unsupported types
         break;
     }
   });
+}
+
+function createActions(item) {
+  const actions = [];
+
+  if (
+    item.eventName &&
+    item.eventType &&
+    item.eventName.trim() !== "" &&
+    item.eventType.trim() !== ""
+  ) {
+    actions.push({
+      type: item.eventType,
+      event_name: item.eventName,
+    });
+  }
+
+  if (
+    item.eventName2 &&
+    item.eventType2 &&
+    item.eventName2.trim() !== "" &&
+    item.eventType2.trim() !== ""
+  ) {
+    actions.push({
+      type: item.eventType2,
+      event_name: item.eventName2,
+    });
+  }
+
+  if (
+    item.deeplinkName &&
+    item.deeplinkType &&
+    item.deeplinkName.trim() !== "" &&
+    item.deeplinkType.trim() !== ""
+  ) {
+    actions.push({
+      type: item.deeplinkType,
+      deeplink: item.deeplinkName,
+    });
+  }
+
+  // You can add more conditions here for other action properties
+
+  return actions;
 }

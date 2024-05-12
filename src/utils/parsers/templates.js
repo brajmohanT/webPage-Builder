@@ -377,7 +377,7 @@ export class IMgstoption {
 
 export class IMInput {
   constructor({
-    type = "iminput",
+    type = "IMInput",
     label = "",
     identifier,
     // hPadding = 0,
@@ -408,6 +408,43 @@ export class IMInput {
     // this.bgColour = bgColour;
     this.actions = actions;
     // this.toDisplayInsideBox = toDisplayInsideBox;
+  }
+}
+
+export class BoxWithImage {
+  constructor({
+    type = "boxwithimage",
+    identifier = "",
+    text = "",
+    font = 16,
+    color = "#000000",
+    vPadding = 10,
+  }) {
+    this.type = type;
+    this.identifier = identifier;
+    this.text = text;
+    this.font = font;
+    this.color = color;
+    this.vPadding = vPadding;
+  }
+}
+
+export class IMCheckBox {
+  constructor({
+    actions = [
+      {
+        type: "onClick_interactionEvent",
+        event_name: "tnc data",
+      },
+    ],
+    identifier = "",
+    type = "IMCheckBox",
+    vPadding = 10,
+  }) {
+    this.actions = actions;
+    this.identifier = identifier;
+    this.type = type;
+    this.vPadding = vPadding;
   }
 }
 
