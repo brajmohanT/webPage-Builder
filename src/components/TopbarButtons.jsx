@@ -20,6 +20,7 @@ import {
 } from "../utils/parsers/formateJson";
 import { fetchData, postData } from "../utils/APIs";
 import { ToastContainer, toast } from "react-toastify";
+import FormModal from "../blockComponents/FormModal";
 
 export default function TopbarButtons({ className }) {
   const editor = useEditor();
@@ -29,6 +30,21 @@ export default function TopbarButtons({ className }) {
   const [selectedDMode, setSelectedDMode] = useState(
     editor.getModel().get("dmode")
   );
+
+  const [open, setOpen] = useState(true);
+  const pages = [
+    { index: 0, pageNumber: 1, pageName: "" },
+    { index: 0, pageNumber: 2, pageName: "" },
+    { index: 0, pageNumber: 3, pageName: "" },
+  ];
+
+  const handleOpen = () => {
+    setOpen(true);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+  };
 
   function changeJSON(html) {
     // console.log("CSS::",editor.getCss());
@@ -214,6 +230,7 @@ export default function TopbarButtons({ className }) {
           )}
         </button>
       ))}
+      <FormModal open={open} handleClose={handleClose} pages={pages} />
     </div>
   );
 }
