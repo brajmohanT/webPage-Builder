@@ -23,34 +23,26 @@ export const addExtraTraitsForButtonComponent = (editor) => {
           },
           {
             type: "text",
-            name: "eventName",
-            label: "Event Name",
+            name: "interactionEvent1",
+            label: "1st Interaction Event Name",
           },
           {
             type: "text",
-            name: "eventType",
-            label: "Event Type",
+            name: "interactionEvent2",
+            label: "2nd Interaction Event Name",
           },
           {
             type: "text",
-            name: "eventName2",
-            label: "Event Name2",
+            name: "interactionEvent3",
+            label: "3rd Interaction Event Name",
           },
-          {
-            type: "text",
-            name: "eventType2",
-            label: "Event Type2",
-          },
+
           {
             type: "text",
             name: "deeplinkName",
             label: "Deeplink Name",
           },
-          {
-            type: "text",
-            name: "deeplinkType",
-            label: "Deeplink Type",
-          },
+
           /* {
             type: "text",
             name: "text",
@@ -698,6 +690,125 @@ export const addIMCheckBox = (editor) => {
             type: "text",
             name: "warningText",
             label: "Warning Text",
+          },
+        ],
+      },
+    },
+  });
+};
+
+export const addIMSOIBox = (editor) => {
+  editor.Components.addType("IMSOIBox", {
+    isComponent: (el) => {
+      // Check if the element is a valid DOM element
+      // console.log("ed", el.classList);
+      if (el && el.classList) {
+        return el.classList.contains("IMSOIBox");
+      }
+      return false;
+    },
+    model: {
+      defaults: {
+        attributes: {
+          class: "IMSOIBox",
+          type: "IMSOIBox",
+        },
+        styles: `.IMSOIBox {
+          font-family: Arial, sans-serif;
+          max-width: 90%;
+          margin: 0 auto;
+          padding: 10px;
+          border-left: 2px solid red;
+          border-radius: 5px;
+          background-color: #fffde7; 
+          font-size: 12px; 
+        }
+        
+        .note {
+          margin-bottom: 6px;
+          font-size: 10px; 
+        }
+        
+        .item {
+          display: flex;
+          align-items: center;
+          margin-bottom: 5px;
+        }
+        
+        .business-name {
+          margin-right: 10px;
+          font-size: 12px; 
+        }
+        
+        .cross {
+          color: red;
+          margin-right: 5px;
+        }
+        
+        .correct-name {
+          color: green;
+          margin-right: 3px;
+          font-size: 12px; 
+        }
+        
+        .tick {
+          color: green;
+        }`,
+
+        traits: [
+          {
+            type: "text",
+            name: "id",
+            label: "ID",
+          },
+          {
+            type: "text",
+            name: "topLine",
+            label: "Top Line Text",
+            default: "Note: Avoid these mistakes",
+          },
+          {
+            type: "text",
+            name: "bottomLine",
+            label: "Bottom Line Text",
+            default:
+              "Note: Please enter the name of your business as given in your GST Registration or Business PAN card.",
+          },
+          {
+            type: "text",
+            name: "example1Wrong",
+            label: "1st example wrong name",
+            default: "Samsung",
+          },
+          {
+            type: "text",
+            name: "example1Correct",
+            label: "1st example correct name",
+            default: "Samsung Mobile Store",
+          },
+          {
+            type: "text",
+            name: "example2Wrong",
+            label: "2nd example wrong name",
+            default: "Furniture",
+          },
+          {
+            type: "text",
+            name: "example2Correct",
+            label: "2nd example correct name",
+            default: "Suresh Furnitures",
+          },
+          {
+            type: "text",
+            name: "example3Wrong",
+            label: "3rd example wrong name",
+            default: "Sunil Patel",
+          },
+          {
+            type: "text",
+            name: "example3Correct",
+            label: "3rd example correct name",
+            default: "Sunil Patel Stores",
           },
         ],
       },

@@ -448,6 +448,41 @@ export class IMCheckBox {
   }
 }
 
+
+
+export class IMSOIBox {
+  constructor(
+    type = "IMSOIBox",
+    topLine = "Note: Avoid these mistakes",
+    bgColour = "#FFfff7",
+    bottomLine = "Note: Please enter the name of your business as given in your GST Registration or Business PAN card.",
+    identifier = "primary_list_item_4",
+    insideData = [
+      {
+        firstText: "Samsung",
+        secondText: "Samsung Mobile Store"
+      },
+      {
+        firstText: "Furniture",
+        secondText: "Suresh Furnitures"
+      },
+      {
+        firstText: "Sunil Patel",
+        secondText: "Sunil Patel Stores"
+      }
+    ],
+    vPadding = 60
+  ) {
+    this.type = type;
+    this.topLine = topLine;
+    this.bgColour = bgColour;
+    this.bottomLine = bottomLine;
+    this.identifier = identifier;
+    this.insideData = insideData;
+    this.vPadding = vPadding;
+  }
+}
+
 /* Page */
 
 export class Page {

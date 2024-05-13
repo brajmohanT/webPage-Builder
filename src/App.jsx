@@ -36,6 +36,7 @@ import {
   addHorizontalList,
   addIMCheckBox,
   addIMInput,
+  addIMSOIBox,
   addSOIRadioBtnConatiner,
   addSolidBlock,
 } from "./blockComponents/EditorComponents";
@@ -58,6 +59,7 @@ export default function App() {
     addGSTOptions(editor);
     addBoxWithImage(editor);
     addIMCheckBox(editor);
+    addIMSOIBox(editor);
 
     addExtraTraitsForImageComponent(editor);
     addExtraTraitsForButtonComponent(editor);
@@ -87,7 +89,6 @@ export default function App() {
           parserPostCSS,
 
           indexeddb,
-          addIMInput,
         ]}
         onEditor={onEditor}
       >

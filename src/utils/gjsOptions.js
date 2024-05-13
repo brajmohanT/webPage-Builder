@@ -128,6 +128,36 @@ export const gjsOptions = {
     <span class="text">I accept all the and</span>
   </div>`,
       },
+
+      {
+        id: "IMSOIBox",
+        label: "Suggestive Tip",
+        category: "Custom",
+        type: "IMSOIBox",
+        class: "IMSOIBox",
+        content: ` <div class="IMSOIBox">
+        <div class="note">Note: Avoid these mistakes</div>
+        <div class="item">
+          <span class="business-name">Samsung</span>
+          <span class="cross">&#10060;</span>
+          <span class="correct-name">-Samsung Mobile Store</span>
+          <span class="tick">&#10003;</span>
+        </div>
+        <div class="item">
+          <span class="business-name">Furniture</span>
+          <span class="cross">&#10060;</span>
+          <span class="correct-name">-Suresh Furnitures</span>
+          <span class="tick">&#10003;</span>
+        </div>
+        <div class="item">
+          <span class="business-name">Sunil Patel</span>
+          <span class="cross">&#10060;</span>
+          <span class="correct-name">-Sunil Patel Stores</span>
+          <span class="tick">&#10003;</span>
+        </div>
+        <div class="note">Note: Please enter the name of your business as given in your GST Registration or Business PAN card.</div>
+      </div>`,
+      },
     ],
   },
 

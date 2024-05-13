@@ -20,6 +20,7 @@ import {
   IMgstoption,
   BoxWithImage,
   IMCheckBox,
+  IMSOIBox,
 } from "./templates";
 
 export function prepareJSONBodyForWriteAPI(pagesArray, editor) {
@@ -488,6 +489,26 @@ function objectFormate(parent, itemObjectsArray) {
 
         break;
 
+      case "IMSOIBox":
+        mappedProps = {
+          type: item.type,
+          identifier: item.id,
+          topLine: item.topLine,
+          bottomLine: item.bottomLine,
+
+          insideData: createSOIBOXinsideData(item),
+          vPadding: 60,
+        };
+
+        // Remove undefined properties
+        cleanMappedProps = Object.fromEntries(
+          Object.entries(mappedProps).filter(([_, v]) => v !== undefined)
+        );
+        itemobj = new IMSOIBox(cleanMappedProps);
+        parent.push(itemobj);
+
+        break;
+
       default:
         // Handle unsupported types
         break;
@@ -498,38 +519,28 @@ function objectFormate(parent, itemObjectsArray) {
 function createActions(item) {
   const actions = [];
 
-  if (
-    item.eventName &&
-    item.eventType &&
-    item.eventName.trim() !== "" &&
-    item.eventType.trim() !== ""
-  ) {
+  if (item.interactionEvent1 && item.interactionEvent1.trim() !== "") {
     actions.push({
-      type: item.eventType,
-      event_name: item.eventName,
+      type: "onClick_interactionEvent",
+      event_name: item.interactionEvent1,
+    });
+  }
+  if (item.interactionEvent2 && item.interactionEvent2.trim() !== "") {
+    actions.push({
+      type: "onClick_interactionEvent",
+      event_name: item.interactionEvent2,
+    });
+  }
+  if (item.interactionEvent3 && item.interactionEvent3.trim() !== "") {
+    actions.push({
+      type: "onClick_interactionEvent",
+      event_name: item.interactionEvent3,
     });
   }
 
-  if (
-    item.eventName2 &&
-    item.eventType2 &&
-    item.eventName2.trim() !== "" &&
-    item.eventType2.trim() !== ""
-  ) {
+  if (item.deeplinkName && item.deeplinkName.trim() !== "") {
     actions.push({
-      type: item.eventType2,
-      event_name: item.eventName2,
-    });
-  }
-
-  if (
-    item.deeplinkName &&
-    item.deeplinkType &&
-    item.deeplinkName.trim() !== "" &&
-    item.deeplinkType.trim() !== ""
-  ) {
-    actions.push({
-      type: item.deeplinkType,
+      type: "onClick_deeplink",
       deeplink: item.deeplinkName,
     });
   }
@@ -537,4 +548,45 @@ function createActions(item) {
   // You can add more conditions here for other action properties
 
   return actions;
+}
+
+function createSOIBOXinsideData(item) {
+  const insideData = [];
+
+  if (
+    item.example1Wrong &&
+    item.example1Wrong.trim() !== "" &&
+    item.example1Correct &&
+    item.example1Correct.trim() !== ""
+  ) {
+    insideData.push({
+      firstText: item.example1Wrong,
+      secondText: item.example1Correct,
+    });
+  }
+
+  if (
+    item.example2Wrong &&
+    item.example2Wrong.trim() !== "" &&
+    item.example2Correct &&
+    item.example2Correct.trim() !== ""
+  ) {
+    insideData.push({
+      firstText: item.example2Wrong,
+      secondText: item.example2Correct,
+    });
+  }
+  if (
+    item.example3Wrong &&
+    item.example3Wrong.trim() !== "" &&
+    item.example3Correct &&
+    item.example3Correct.trim() !== ""
+  ) {
+    insideData.push({
+      firstText: item.example3Wrong,
+      secondText: item.example3Correct,
+    });
+  }
+
+  return insideData;
 }
