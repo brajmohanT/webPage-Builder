@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { Button, Modal, TextField, Typography, Box } from "@mui/material";
+import { grey } from "@mui/material/colors";
 
-const FormModal = ({ open, handleClose, pages }) => {
-  const [pageDetails, setPageDetails] = useState(pages);
+const FormModal = ({ open, handleClose, pagesProps }) => {
+  const [pageDetails, setPageDetails] = useState(pagesProps);
 
   const handleInputChange = (index, field, value) => {
     const updatedPages = [...pageDetails];
@@ -12,8 +13,14 @@ const FormModal = ({ open, handleClose, pages }) => {
 
   const handleSubmit = () => {
     // Handle form submission here
-    console.log(pageDetails);
+
+    console.log("isformValid ", isFormValid());
+
     handleClose();
+  };
+
+  const isFormValid = () => {
+    return pageDetails.every((data) => data.pageName.trim() !== "");
   };
 
   return (
@@ -40,8 +47,14 @@ const FormModal = ({ open, handleClose, pages }) => {
           flexDirection: "column",
         }}
       >
-        <Typography variant="h6" component="h2" align="center">
-          Form Modal
+        <Typography
+          variant="h6"
+          component="h2"
+          align="center"
+          marginBottom={5}
+          color={grey}
+        >
+          Page Order
         </Typography>
         {pageDetails.map((page, index) => (
           <div
@@ -56,6 +69,7 @@ const FormModal = ({ open, handleClose, pages }) => {
               }
               margin="none"
               type="number"
+              required
             />
             <TextField
               label="Page Number"
@@ -75,6 +89,7 @@ const FormModal = ({ open, handleClose, pages }) => {
               }
               fullWidth
               margin="none"
+              required
             />
           </div>
         ))}

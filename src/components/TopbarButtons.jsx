@@ -32,10 +32,10 @@ export default function TopbarButtons({ className }) {
   );
 
   const [open, setOpen] = useState(true);
-  const pages = [
+  const pagesProps = [
     { index: 0, pageNumber: 1, pageName: "" },
-    { index: 0, pageNumber: 2, pageName: "" },
-    { index: 0, pageNumber: 3, pageName: "" },
+    { index: 1, pageNumber: 2, pageName: "" },
+    { index: 2, pageNumber: 3, pageName: "" },
   ];
 
   const handleOpen = () => {
@@ -43,8 +43,15 @@ export default function TopbarButtons({ className }) {
   };
 
   const handleClose = () => {
+    console.log("Pages after handle Close::", pagesProps);
     setOpen(false);
   };
+
+  const handleSubmit = () => {
+    console.log("Pages after handle Close::", pagesProps);
+    setOpen(false);
+  };
+
 
   function changeJSON(html) {
     // console.log("CSS::",editor.getCss());
@@ -70,8 +77,6 @@ export default function TopbarButtons({ className }) {
     const pageManager = editor.Pages;
 
     const uiObject = prepareJSONBodyForWriteAPI(pageManager.getAll(), editor);
-
-    console.log("Bmt UIObj", uiObject);
 
     /* Make API calls */
     const ApiResponse = await postData(uiObject);
@@ -230,7 +235,11 @@ export default function TopbarButtons({ className }) {
           )}
         </button>
       ))}
-      <FormModal open={open} handleClose={handleClose} pages={pages} />
+      <FormModal
+        open={open}
+        handleClose={handleClose}
+        pagesProps={pagesProps}
+      />
     </div>
   );
 }

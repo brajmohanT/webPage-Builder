@@ -448,10 +448,8 @@ export class IMCheckBox {
   }
 }
 
-
-
 export class IMSOIBox {
-  constructor(
+  constructor({
     type = "IMSOIBox",
     topLine = "Note: Avoid these mistakes",
     bgColour = "#FFfff7",
@@ -460,19 +458,19 @@ export class IMSOIBox {
     insideData = [
       {
         firstText: "Samsung",
-        secondText: "Samsung Mobile Store"
+        secondText: "Samsung Mobile Store",
       },
       {
         firstText: "Furniture",
-        secondText: "Suresh Furnitures"
+        secondText: "Suresh Furnitures",
       },
       {
         firstText: "Sunil Patel",
-        secondText: "Sunil Patel Stores"
-      }
+        secondText: "Sunil Patel Stores",
+      },
     ],
-    vPadding = 60
-  ) {
+    vPadding = 60,
+  }) {
     this.type = type;
     this.topLine = topLine;
     this.bgColour = bgColour;

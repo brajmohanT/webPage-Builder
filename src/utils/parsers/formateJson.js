@@ -226,7 +226,7 @@ function objectFormate(parent, itemObjectsArray) {
           identifier: item.id,
           label: item.text,
           color: item.color,
-          vPadding: 20,
+          vPadding: 30,
           fillWidth: 0.5,
           actions: createActions(item) /* [
             {
@@ -497,7 +497,7 @@ function objectFormate(parent, itemObjectsArray) {
           bottomLine: item.bottomLine,
 
           insideData: createSOIBOXinsideData(item),
-          vPadding: 60,
+          vPadding: 100,
         };
 
         // Remove undefined properties
