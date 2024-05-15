@@ -167,6 +167,7 @@ export class IMImage {
   constructor({
     type = "image",
     identifier,
+    centered =0,
     padding = 0,
     shadowPadding = 0,
     borderWidth = 0,
@@ -186,6 +187,7 @@ export class IMImage {
   }) {
     this.type = type;
     this.identifier = identifier;
+    this.centered = centered;
     // this.padding = padding;
     // this.shadowPadding = shadowPadding;
     // this.borderWidth = borderWidth;

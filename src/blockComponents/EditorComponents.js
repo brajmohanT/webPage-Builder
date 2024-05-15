@@ -129,6 +129,15 @@ export const addExtraTraitsForImageComponent = (editor) => {
             name: "eventName",
             label: "action event name",
           },
+          {
+            changeProp: 1,
+            type: "number",
+            name: "centered",
+            label: "Align Center",
+
+            default: 0,
+            placeholder: 0,
+          },
         ],
         attributes: { type: "image" },
       },

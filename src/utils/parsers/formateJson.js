@@ -59,8 +59,8 @@ export function prepareJSONBodyForWriteAPI(
   finalUIObj["page1"] = firstPageFinalObj;
 
   //For Page 2
-  const secondPageIndex = pageOrderObjArray[0].index;
-  const secondPageName = pageOrderObjArray[0].pageName || "product";
+  const secondPageIndex = pageOrderObjArray[1].index;
+  const secondPageName = pageOrderObjArray[1].pageName || "product";
   const secondPageFinalObj = preparePageObject(
     pagesArray[secondPageIndex],
     editor,
@@ -69,8 +69,8 @@ export function prepareJSONBodyForWriteAPI(
   finalUIObj["page2"] = secondPageFinalObj;
 
   //For Page 3
-  const thirdPageIndex = pageOrderObjArray[0].index;
-  const thirdPageName = pageOrderObjArray[0].pageName || "gst";
+  const thirdPageIndex = pageOrderObjArray[2].index;
+  const thirdPageName = pageOrderObjArray[2].pageName || "gst";
   const thirdPageFinalObj = preparePageObject(
     pagesArray[thirdPageIndex],
     editor,
@@ -297,6 +297,7 @@ function objectFormate(parent, itemObjectsArray) {
           type: item.type,
           // identifier: item.id,
           identifier: item.id,
+          centered: item.centered ? parseInt(item.centered) : 0,
           imageSource: 9,
           action: [
             {
