@@ -20,7 +20,7 @@ export function addStylestoJSON(htmlJSON, cssCode) {
 
   // Convert CSS code to an object of inline styles
   const inlineStyles = cssToInlineStyle(cssCode);
-  console.log("InlineCSS::", JSON.stringify(inlineStyles));
+  // console.log("InlineCSS::", JSON.stringify(inlineStyles));
 
   // Recursive function to add styles to JSON elements
   const addStyles = (components) => {
@@ -82,7 +82,7 @@ export function addStylestoJSON(htmlJSON, cssCode) {
   const jsonData = JSON.parse(htmlJSON);*/
   const filteredData = htmlJSON.filter((obj) => obj.type !== "custom-code");
 
-  console.log("FileredDATA:: ", JSON.stringify(filteredData));
+  // console.log("FileredDATA:: ", JSON.stringify(filteredData));
   return filteredData;
 }
 

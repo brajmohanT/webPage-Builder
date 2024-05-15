@@ -23,24 +23,65 @@ import {
   IMSOIBox,
 } from "./templates";
 
-export function prepareJSONBodyForWriteAPI(pagesArray, editor) {
+export function prepareJSONBodyForWriteAPI(
+  pagesArray,
+  editor,
+  pageOrderObjArray
+) {
   const finalUIObj = {
     version: 1,
     // page1: UIObject,
   };
 
-  for (let i = 0; i < pagesArray.length && i < 3; i++) {
+  /*  for (let i = 0; i < pagesArray.length && i < 3; i++) {
     const obj = preparePageObject(pagesArray[i], editor, i);
     finalUIObj[`page${i + 1}`] = obj;
   }
   const finalUIObjStringified = JSON.stringify(finalUIObj);
 
-  console.log("Final UI Object with version num", finalUIObjStringified);
+  console.log("Final UI Object with version num", finalUIObjStringified); */
+
+  /* 
+   pageOrderObjArray = [
+    { index: 0, pageNumber: 1, pageName: "" },
+    { index: 1, pageNumber: 2, pageName: "" },
+    { index: 2, pageNumber: 3, pageName: "" },
+  ];
+  */
+  //For Page 1
+  const firstPageIndex = pageOrderObjArray[0].index;
+  const firstPageName = pageOrderObjArray[0].pageName || "company";
+  const firstPageFinalObj = preparePageObject(
+    pagesArray[firstPageIndex],
+    editor,
+    firstPageName
+  );
+  finalUIObj["page1"] = firstPageFinalObj;
+
+  //For Page 2
+  const secondPageIndex = pageOrderObjArray[0].index;
+  const secondPageName = pageOrderObjArray[0].pageName || "product";
+  const secondPageFinalObj = preparePageObject(
+    pagesArray[secondPageIndex],
+    editor,
+    secondPageName
+  );
+  finalUIObj["page2"] = secondPageFinalObj;
+
+  //For Page 3
+  const thirdPageIndex = pageOrderObjArray[0].index;
+  const thirdPageName = pageOrderObjArray[0].pageName || "gst";
+  const thirdPageFinalObj = preparePageObject(
+    pagesArray[thirdPageIndex],
+    editor,
+    thirdPageName
+  );
+  finalUIObj["page3"] = thirdPageFinalObj;
 
   return finalUIObj;
 }
 
-function preparePageObject(pageObject, editor, index) {
+function preparePageObject(pageObject, editor, pageName) {
   /* 
   const pageManager = editor.Pages;
       console.log("All Pages Array", pageManager.getAll());
@@ -64,7 +105,7 @@ function preparePageObject(pageObject, editor, index) {
 
   const flattenedJSON = flattenAttributes(modifiedJSON);
 
-  const finalPageObject = processProducedJSON(flattenedJSON, index);
+  const finalPageObject = createPageBasedOnName(flattenedJSON, pageName);
 
   /*  console.log("pageStyles", pageStyles);
   console.log("editorPageJsonData", editorPageJsonData);
@@ -180,24 +221,24 @@ const htmlJSON = [
 ];
 
 const flattenedJSON = flattenAttributes(htmlJSON);
-console.log(flattenedJSON);
+// console.log(flattenedJSON);
 
 ///Maping of json to im page json
 
 // Function to process producedJSON and populate page.contents
-export function processProducedJSON(producedJSON, index) {
+export function createPageBasedOnName(producedJSON, pageName) {
   let page;
 
-  switch (index) {
-    case 0:
+  switch (pageName) {
+    case "company":
       page = new Page("primary_list_item_51", "list", [], "company");
       break;
 
-    case 1:
+    case "product":
       page = new Page("primary_list_item_5", "list", [], "product");
       break;
 
-    case 2:
+    case "gst":
       page = new Page("primary_list_item_54", "list", [], "gst");
       break;
 
@@ -207,7 +248,7 @@ export function processProducedJSON(producedJSON, index) {
 
   objectFormate(page.data.contents, producedJSON);
 
-  console.log("pageNew JSON", JSON.stringify(page));
+  console.log(`${pageName} JSON`, JSON.stringify(page));
   return { ...page };
 }
 
@@ -344,7 +385,6 @@ function objectFormate(parent, itemObjectsArray) {
               : {}),
           };
 
-          console.log("Text for \n", mappedProps.text);
           // Remove undefined properties
           cleanMappedProps = Object.fromEntries(
             Object.entries(mappedProps).filter(([_, v]) => v !== undefined)

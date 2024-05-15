@@ -16,7 +16,6 @@ import { addStylestoJSON } from "../utils/parsers/injectCss";
 import {
   flattenAttributes,
   prepareJSONBodyForWriteAPI,
-  processProducedJSON,
 } from "../utils/parsers/formateJson";
 import { fetchData, postData } from "../utils/APIs";
 import { ToastContainer, toast } from "react-toastify";
@@ -33,9 +32,9 @@ export default function TopbarButtons({ className }) {
 
   const [open, setOpen] = useState(true);
   const pagesProps = [
-    { index: 0, pageNumber: 1, pageName: "" },
-    { index: 1, pageNumber: 2, pageName: "" },
-    { index: 2, pageNumber: 3, pageName: "" },
+    { index: 0, pageNumber: 1, pageName: "company" },
+    { index: 1, pageNumber: 2, pageName: "product" },
+    { index: 2, pageNumber: 3, pageName: "gst" },
   ];
 
   const handleOpen = () => {
@@ -51,7 +50,6 @@ export default function TopbarButtons({ className }) {
     console.log("Pages after handle Close::", pagesProps);
     setOpen(false);
   };
-
 
   function changeJSON(html) {
     // console.log("CSS::",editor.getCss());
@@ -76,7 +74,11 @@ export default function TopbarButtons({ className }) {
     const flattenedJSON = flattenAttributes(modifiedJSON); */
     const pageManager = editor.Pages;
 
-    const uiObject = prepareJSONBodyForWriteAPI(pageManager.getAll(), editor);
+    const uiObject = prepareJSONBodyForWriteAPI(
+      pageManager.getAll(),
+      editor,
+      pagesProps
+    );
 
     /* Make API calls */
     const ApiResponse = await postData(uiObject);
@@ -119,7 +121,7 @@ export default function TopbarButtons({ className }) {
         )
         .open();
 
-      const pageManager = editor.Pages;
+      // const pageManager = editor.Pages;
       // console.log("All Pages Array", pageManager.getAll());
       // console.log("First Page name", pageManager.getAll()[0].attributes.name);
       // console.log("First page id", pageManager.getAll()[0].id);
@@ -130,7 +132,7 @@ export default function TopbarButtons({ className }) {
       // const comps = JSON.stringify(pageManager.getAll()[1].getMainComponent());
       // console.log("componenst", JSON.parse(comps).components);
 
-      prepareJSONBodyForWriteAPI(pageManager.getAll(), editor);
+      // prepareJSONBodyForWriteAPI(pageManager.getAll(), editor);
     },
   });
 
