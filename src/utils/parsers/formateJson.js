@@ -66,10 +66,10 @@ function preparePageObject(pageObject, editor, index) {
 
   const finalPageObject = processProducedJSON(flattenedJSON, index);
 
-  console.log("pageStyles", pageStyles);
+  /*  console.log("pageStyles", pageStyles);
   console.log("editorPageJsonData", editorPageJsonData);
   console.log("modifiedJSON", modifiedJSON);
-  console.log("finalPageObject", finalPageObject);
+  console.log("finalPageObject", finalPageObject); */
 
   return finalPageObject;
 }
@@ -190,11 +190,11 @@ export function processProducedJSON(producedJSON, index) {
 
   switch (index) {
     case 0:
-      page = new Page("primary_list_item_51", "list", [], "product");
+      page = new Page("primary_list_item_51", "list", [], "company");
       break;
 
     case 1:
-      page = new Page("primary_list_item_5", "list", [], "company");
+      page = new Page("primary_list_item_5", "list", [], "product");
       break;
 
     case 2:
@@ -343,6 +343,8 @@ function objectFormate(parent, itemObjectsArray) {
               ? { vPadding: extractedCssProp.marginTop }
               : {}),
           };
+
+          console.log("Text for \n", mappedProps.text);
           // Remove undefined properties
           cleanMappedProps = Object.fromEntries(
             Object.entries(mappedProps).filter(([_, v]) => v !== undefined)
@@ -360,6 +362,11 @@ function objectFormate(parent, itemObjectsArray) {
           inputShape: "circle",
           currentScreen: item.currentScreen,
           vPadding: 0,
+          screenTexts: [
+            { label: item.label1 },
+            { label: item.label2 },
+            { label: item.label3 },
+          ],
         };
         // Remove undefined properties
         cleanMappedProps = Object.fromEntries(

@@ -392,6 +392,25 @@ export const SOIProgressBar = (editor) => {
               { id: 4, label: "4" },
             ],
           },
+
+          {
+            type: "text",
+            name: "label1",
+            label: "First Label",
+            default: "ADD PRODCUTS",
+          },
+          {
+            type: "text",
+            name: "label2",
+            label: "Second Label",
+            default: "BUSINESS NAME",
+          },
+          {
+            type: "text",
+            name: "label3",
+            label: "Third Label",
+            default: "GST",
+          },
         ],
       },
     },
