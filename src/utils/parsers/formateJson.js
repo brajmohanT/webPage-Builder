@@ -49,7 +49,7 @@ export function prepareJSONBodyForWriteAPI(
   ];
   */
   //For Page 1
-  const firstPageIndex = pageOrderObjArray[0].index;
+  const firstPageIndex = parseInt(pageOrderObjArray[0].index);
   const firstPageName = pageOrderObjArray[0].pageName || "company";
   const firstPageFinalObj = preparePageObject(
     pagesArray[firstPageIndex],
@@ -59,7 +59,7 @@ export function prepareJSONBodyForWriteAPI(
   finalUIObj["page1"] = firstPageFinalObj;
 
   //For Page 2
-  const secondPageIndex = pageOrderObjArray[1].index;
+  const secondPageIndex = parseInt(pageOrderObjArray[1].index);
   const secondPageName = pageOrderObjArray[1].pageName || "product";
   const secondPageFinalObj = preparePageObject(
     pagesArray[secondPageIndex],
@@ -69,7 +69,7 @@ export function prepareJSONBodyForWriteAPI(
   finalUIObj["page2"] = secondPageFinalObj;
 
   //For Page 3
-  const thirdPageIndex = pageOrderObjArray[2].index;
+  const thirdPageIndex = parseInt(pageOrderObjArray[2].index);
   const thirdPageName = pageOrderObjArray[2].pageName || "gst";
   const thirdPageFinalObj = preparePageObject(
     pagesArray[thirdPageIndex],

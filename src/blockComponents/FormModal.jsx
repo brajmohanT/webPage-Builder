@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Button, Modal, TextField, Typography, Box } from "@mui/material";
 import { grey } from "@mui/material/colors";
 
-const FormModal = ({ open, handleClose, pagesProps }) => {
+const FormModal = ({ open, handleClose,handleSubmit, pagesProps }) => {
   const [pageDetails, setPageDetails] = useState(pagesProps);
 
   const handleInputChange = (index, field, value) => {
@@ -11,13 +11,13 @@ const FormModal = ({ open, handleClose, pagesProps }) => {
     setPageDetails(updatedPages);
   };
 
-  const handleSubmit = () => {
+  /* const handleSubmit = () => {
     // Handle form submission here
 
     console.log("isformValid ", isFormValid());
 
     handleClose();
-  };
+  }; */
 
   const isFormValid = () => {
     return pageDetails.every((data) => data.pageName.trim() !== "");
@@ -93,7 +93,7 @@ const FormModal = ({ open, handleClose, pagesProps }) => {
             />
           </div>
         ))}
-        <Button variant="contained" color="primary" onClick={handleSubmit}>
+        <Button variant="contained" color="primary" onClick={() => handleSubmit(pageDetails)}>
           Submit
         </Button>
       </Box>

@@ -123,11 +123,13 @@ export const addExtraTraitsForImageComponent = (editor) => {
             type: "text",
             name: "eventType",
             label: "action event type",
+            default: "onClick_deeplink",
           },
           {
             type: "text",
             name: "eventName",
             label: "action event name",
+            default: "openGallery",
           },
           {
             changeProp: 1,

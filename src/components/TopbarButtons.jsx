@@ -30,8 +30,8 @@ export default function TopbarButtons({ className }) {
     editor.getModel().get("dmode")
   );
 
-  const [open, setOpen] = useState(true);
-  const pagesProps = [
+  const [open, setOpen] = useState(false);
+  let pagesProps = [
     { index: 0, pageNumber: 1, pageName: "company" },
     { index: 1, pageNumber: 2, pageName: "product" },
     { index: 2, pageNumber: 3, pageName: "gst" },
@@ -42,12 +42,15 @@ export default function TopbarButtons({ className }) {
   };
 
   const handleClose = () => {
-    console.log("Pages after handle Close::", pagesProps);
     setOpen(false);
   };
 
-  const handleSubmit = () => {
-    console.log("Pages after handle Close::", pagesProps);
+  const handleSubmit = (data) => {
+    pagesProps = data;
+    console.log("Pages after handle submit::", pagesProps);
+
+    uploadJSON(JSON.stringify(editor.getComponents()));
+
     setOpen(false);
   };
 
@@ -142,9 +145,10 @@ export default function TopbarButtons({ className }) {
 
   Commands.add("upload-json", {
     run(editor) {
-      uploadJSON(
+      /* uploadJSON(
         JSON.stringify(editor.getComponents())
-      ); /* ` ${JSON.stringify(editor.getComponents())}` */
+      );  */
+      handleOpen();
     },
   });
 
@@ -240,6 +244,7 @@ export default function TopbarButtons({ className }) {
       <FormModal
         open={open}
         handleClose={handleClose}
+        handleSubmit={handleSubmit}
         pagesProps={pagesProps}
       />
     </div>
