@@ -153,6 +153,12 @@ export default function TopbarButtons({ className }) {
   });
 
   const cmdButtons = [
+    {
+      id: "set-dmode",
+      iconPath: mdiTransfer,
+      label: "Set dmode",
+      context: "set-dmode",
+    },
     { id: "core:component-outline", iconPath: mdiBorderRadius },
     {
       id: "core:fullscreen",
@@ -175,12 +181,6 @@ export default function TopbarButtons({ className }) {
       id: "core:redo",
       iconPath: mdiArrowURightTop,
       disabled: () => !UndoManager.hasRedo(),
-    },
-    {
-      id: "set-dmode",
-      iconPath: mdiTransfer,
-      label: "Set dmode",
-      context: "set-dmode",
     },
 
     {
@@ -213,15 +213,14 @@ export default function TopbarButtons({ className }) {
   }, []);
 
   return (
-    <div className={cx("flex gap-3", className)}>
+    <div className={cx("flex gap-4", className)}>
       {cmdButtons.map(({ id, iconPath, disabled, options = {} }) => (
         <button
           key={id}
           type="button"
           className={cx(
-            BTN_CLS,
             MAIN_BORDER_COLOR,
-            Commands.isActive(id) && "text-sky-300",
+            Commands.isActive(id) && "text-purple-400",
             disabled?.() && "opacity-50"
           )}
           onClick={() =>
@@ -231,9 +230,9 @@ export default function TopbarButtons({ className }) {
           }
           disabled={disabled?.()}
         >
-          <Icon path={iconPath} size={1} />
+          {id !== "set-dmode" && <Icon path={iconPath} size={0.8} />}
           {id === "set-dmode" && (
-            <span className="ml-2">
+            <span className="ml-2 border rounded border-gray-300 p-0.5 w-24 text-center">
               {editor.getModel().get("dmode") === undefined
                 ? "default"
                 : editor.getModel().get("dmode")}

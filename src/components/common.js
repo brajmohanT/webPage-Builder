@@ -1,12 +1,21 @@
-export const MAIN_BG_COLOR = 'bg-slate-900';
+export const MAIN_BG_COLOR = "bg-zinc-900";
+export const EDITOR_BG_COLOR = "bg-zinc-800";
 
-export const MAIN_TXT_COLOR = 'text-white';
+export const TEXT_ACCENT_COLOR = "text-purple-400";
+export const HOVER_ACCENT_COLOR = "bg-purple-400";
+export const BG_ACCENT_COLOR_1 = "bg-purple-500";
+export const BG_ACCENT_COLOR_2 = "bg-purple-300";
 
-export const BTN_CLS = 'border rounded px-2 py-1 w-full';
+export const MAIN_TXT_COLOR = "text-zinc-300";
 
-export const MAIN_BORDER_COLOR = 'border-slate-500';
+export const BTN_CLS = "border rounded px-2 py-1 w-full";
+
+export const MAIN_BORDER_COLOR = "border-zinc-700";
 
 export const ROUND_BORDER_COLOR = `rounded border ${MAIN_BORDER_COLOR}`;
+
+/* Accent colors */
+// text-red-400
 
 /**
  * Combines multiple input values into a single string, separated by a space.
@@ -15,5 +24,5 @@ export const ROUND_BORDER_COLOR = `rounded border ${MAIN_BORDER_COLOR}`;
  */
 export function cx(...inputs) {
   const inp = Array.isArray(inputs[0]) ? inputs[0] : [...inputs];
-  return inp.filter(Boolean).join(' ');
+  return inp.filter(Boolean).join(" ");
 }

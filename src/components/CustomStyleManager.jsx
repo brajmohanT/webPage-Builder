@@ -15,7 +15,7 @@ export default function CustomStyleManager({ sectors }) {
       {sectors.map((sector) => (
         <Accordion key={sector.getId()} disableGutters>
           <AccordionSummary
-            className="!bg-slate-800"
+            className="!bg-zinc-800"
             expandIcon={accordionIcon}
           >
             {sector.getName()}

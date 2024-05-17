@@ -184,7 +184,7 @@ export default function StylePropertyField({ prop, ...rest }) {
         >
           {layers.map((layer) => (
             <div key={layer.getId()} className={ROUND_BORDER_COLOR}>
-              <div className="flex gap-1 bg-slate-800 px-2 py-1 items-center">
+              <div className="flex gap-1 bg-zinc-800 px-2 py-1 items-center">
                 <IconButton
                   size="small"
                   onClick={() => layer.move(layer.getIndex() - 1)}
@@ -236,7 +236,7 @@ export default function StylePropertyField({ prop, ...rest }) {
       {...rest}
       className={cx("mb-3 px-1", prop.isFull() ? "w-full" : "w-1/2")}
     >
-      <div className={cx("flex mb-2 items-center", canClear && "text-sky-300")}>
+      <div className={cx("flex mb-2 items-center", canClear && "text-purple-400")}>
         <div className="flex-grow capitalize">{prop.getLabel()}</div>
         {canClear && (
           <button onClick={() => prop.clear()}>

@@ -1,12 +1,17 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useEditor } from '@grapesjs/react';
-import { mdiEyeOffOutline, mdiEyeOutline, mdiMenuDown } from '@mdi/js';
-import Icon from '@mdi/react';
-import { MAIN_BORDER_COLOR, cx } from './common';
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useEditor } from "@grapesjs/react";
+import { mdiEyeOffOutline, mdiEyeOutline, mdiMenuDown } from "@mdi/js";
+import Icon from "@mdi/react";
+import { MAIN_BORDER_COLOR, cx } from "./common";
 
-const itemStyle = { maxWidth: '100%' };
+const itemStyle = { maxWidth: "100%" };
 
-export default function LayerItem({ component, draggingCmp, dragParent, ...props }) {
+export default function LayerItem({
+  component,
+  draggingCmp,
+  dragParent,
+  ...props
+}) {
   const editor = useEditor();
   const { Layers } = editor;
   const layerRef = useRef(null);
@@ -14,7 +19,7 @@ export default function LayerItem({ component, draggingCmp, dragParent, ...props
   const { open, selected, hovered, components, visible, name } = layerData;
   const componentsIds = components.map((cmp) => cmp.getId());
   const isDragging = draggingCmp === component;
-  const cmpHash = componentsIds.join('-');
+  const cmpHash = componentsIds.join("-");
   const level = props.level + 1;
   const isHovered = hovered || dragParent === component;
 
@@ -71,9 +76,9 @@ export default function LayerItem({ component, draggingCmp, dragParent, ...props
   };
 
   const wrapperCls = cx(
-    'layer-item flex flex-col',
-    selected && 'bg-sky-900',
-    (!visible || isDragging) && 'opacity-50'
+    "layer-item flex flex-col",
+    selected && "bg-purple-500",
+    (!visible || isDragging) && "opacity-50"
   );
 
   return (
@@ -88,18 +93,18 @@ export default function LayerItem({ component, draggingCmp, dragParent, ...props
       >
         <div
           className={cx(
-            'flex items-center p-1 pr-2 border-b gap-1',
-            level === 0 && 'border-t',
+            "flex items-center p-1 pr-2 border-b gap-1",
+            level === 0 && "border-t",
             MAIN_BORDER_COLOR,
-            isHovered && 'bg-sky-700',
-            selected && 'bg-sky-500'
+            isHovered && "bg-purple-400",
+            selected && "bg-purple-300"
           )}
         >
           <div
             style={{ marginLeft: `${level * 10}px` }}
             className={cx(
-              'cursor-pointer',
-              !components.length && 'pointer-events-none opacity-0'
+              "cursor-pointer",
+              !components.length && "pointer-events-none opacity-0"
             )}
             onClick={toggleOpen}
           >
@@ -110,8 +115,8 @@ export default function LayerItem({ component, draggingCmp, dragParent, ...props
           </div>
           <div
             className={cx(
-              'group-hover:opacity-100 cursor-pointer',
-              visible ? 'opacity-0' : 'opacity-100'
+              "group-hover:opacity-100 cursor-pointer",
+              visible ? "opacity-0" : "opacity-100"
             )}
             onClick={toggleVisibility}
           >
@@ -123,7 +128,7 @@ export default function LayerItem({ component, draggingCmp, dragParent, ...props
         </div>
       </div>
       {!!(open && components.length) && (
-        <div className={cx('max-w-full', !open && 'hidden')}>{cmpToRender}</div>
+        <div className={cx("max-w-full", !open && "hidden")}>{cmpToRender}</div>
       )}
     </div>
   );

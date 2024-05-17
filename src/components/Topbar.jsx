@@ -6,10 +6,9 @@ import { cx } from "./common";
 import TopbarButtons from "./TopbarButtons";
 
 export default function Topbar({ className }) {
-
   return (
     <div className={cx("gjs-top-sidebar flex items-center p-1", className)}>
-     {/*  <DevicesProvider>
+      {/*  <DevicesProvider>
         {({ selected, select, devices }) => (
           <FormControl size="small">
             <Select value={selected} onChange={(ev) => select(ev.target.value)}>
@@ -22,7 +21,7 @@ export default function Topbar({ className }) {
           </FormControl>
         )}
       </DevicesProvider> */}
-      <Button variant="contained">mobile Portrait</Button>
+      {/* <Button variant="contained">mobile Portrait</Button> */}
       <WithEditor>
         <TopbarButtons className="ml-auto px-2" />
       </WithEditor>

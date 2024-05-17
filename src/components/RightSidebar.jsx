@@ -28,6 +28,13 @@ import CustomTraitManager from "./CustomTraitManager";
 
 const defaultTabProps = {
   className: "!min-w-0",
+  sx: {
+    textTransform: "none",
+    color: "grey", // default color for the label text
+    "&.Mui-selected": {
+      color: "#A855F7", // color for the label text when the tab is selected
+    },
+  },
 };
 
 export default function RightSidebar({ className }) {
@@ -39,17 +46,29 @@ export default function RightSidebar({ className }) {
         value={selectedTab}
         onChange={(_, v) => setSelectedTab(v)}
         variant="fullWidth"
+        TabIndicatorProps={{
+          style: {
+            background: "#A855F7",
+          },
+        }}
       >
-        <Tab {...defaultTabProps} label={<Icon size={1} path={mdiBrush} />} />
-        <Tab {...defaultTabProps} label={<Icon size={1} path={mdiCog} />} />
-        <Tab {...defaultTabProps} label={<Icon size={1} path={mdiLayers} />} />
         <Tab
           {...defaultTabProps}
-          label={<Icon size={1} path={mdiViewGridPlus} />}
+          label={
+            <div className="flex items-center">
+              <Icon size={0.8} path={mdiBrush} />
+              <span className="ml-2">Styles</span>
+            </div>
+          }
         />
         <Tab
           {...defaultTabProps}
-          label={<Icon size={1} path={mdiTextBoxMultiple} />}
+          label={
+            <div className="flex items-center">
+              <Icon size={0.8} path={mdiCog} />
+              <span className="ml-2">Styles</span>
+            </div>
+          }
         />
       </Tabs>
       <div
@@ -69,21 +88,6 @@ export default function RightSidebar({ className }) {
           <TraitsProvider>
             {(props) => <CustomTraitManager {...props} />}
           </TraitsProvider>
-        )}
-        {selectedTab === 2 && (
-          <LayersProvider>
-            {(props) => <CustomLayerManager {...props} />}
-          </LayersProvider>
-        )}
-        {selectedTab === 3 && (
-          <BlocksProvider>
-            {(props) => <CustomBlockManager {...props} />}
-          </BlocksProvider>
-        )}
-        {selectedTab === 4 && (
-          <PagesProvider>
-            {(props) => <CustomPageManager {...props} />}
-          </PagesProvider>
         )}
       </div>
     </div>

@@ -5,7 +5,7 @@ import GjsEditor, {
   ModalProvider,
 } from "@grapesjs/react";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
-import { MAIN_BORDER_COLOR } from "./components/common";
+import { MAIN_BORDER_COLOR, EDITOR_BG_COLOR } from "./components/common";
 import CustomModal from "./components/CustomModal";
 import CustomAssetManager from "./components/CustomAssetManager";
 import Topbar from "./components/Topbar";
@@ -40,6 +40,7 @@ import {
   addSOIRadioBtnConatiner,
   addSolidBlock,
 } from "./blockComponents/EditorComponents";
+import LeftSidebar from "./components/LeftSidebar";
 
 const theme = createTheme({
   palette: {
@@ -71,7 +72,7 @@ export default function App() {
   return (
     <ThemeProvider theme={theme}>
       <GjsEditor
-        className="gjs-custom-editor text-white bg-slate-900"
+        className="gjs-custom-editor text-zinc-300 bg-zinc-900"
         grapesjs="https://unpkg.com/grapesjs"
         grapesjsCss="https://unpkg.com/grapesjs/dist/css/grapes.min.css"
         options={gjsOptions}
@@ -92,10 +93,15 @@ export default function App() {
         ]}
         onEditor={onEditor}
       >
-        <div className={`flex h-full border-t ${MAIN_BORDER_COLOR}`}>
+        <div className={`flex h-full border-t ${MAIN_BORDER_COLOR}  `}>
+          <LeftSidebar
+            className={`gjs-column-r w-[300px] border-r ${MAIN_BORDER_COLOR}`}
+          />
           <div className="gjs-column-m flex flex-col flex-grow">
-            <Topbar className="min-h-[48px]" />
-            <Canvas className="flex-grow gjs-custom-editor-canvas" />
+            <Topbar className={`min-h-[48px]  border-b ${MAIN_BORDER_COLOR}`} />
+            <Canvas
+              className={`flex-grow gjs-custom-editor-canvas bg-zinc-800 ${EDITOR_BG_COLOR}`}
+            />
           </div>
           <RightSidebar
             className={`gjs-column-r w-[300px] border-l ${MAIN_BORDER_COLOR}`}
