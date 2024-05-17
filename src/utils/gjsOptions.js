@@ -52,11 +52,11 @@ export const gjsOptions = {
             <span class="step-number">1</span>
           </div>
           <div class="progress-line completed"></div>
-          <div class="progress-step current">
+          <div class="progress-step completed">
             <span class="step-number">2</span>
           </div>
-          <div class="progress-line"></div>
-          <div class="progress-step">
+          <div class="progress-line completed"></div>
+          <div class="progress-step current">
             <span class="step-number">3</span>
           </div>
         </div>
@@ -186,11 +186,11 @@ export const gjsOptions = {
 
   assetManager: {
     assets: [
-      "https://via.placeholder.com/350x250/78c5d6/fff",
-      "https://via.placeholder.com/350x250/459ba8/fff",
-      "https://via.placeholder.com/350x250/79c267/fff",
-      "https://via.placeholder.com/350x250/c5d647/fff",
-      "https://via.placeholder.com/350x250/f28c33/fff",
+      "https://via.placeholder.com/20x30/459ba8/fff",
+      "https://via.placeholder.com/20x30/78c5d6/fff",
+      "https://via.placeholder.com/20x30/79c267/fff",
+      "https://via.placeholder.com/20x30/c5d647/fff",
+      "https://via.placeholder.com/20x30/f28c33/fff",
     ],
   },
   projectData: null,

@@ -118,6 +118,7 @@ export const addExtraTraitsForImageComponent = (editor) => {
             type: "text",
             name: "id",
             label: "ID",
+            default: "1",
           },
           {
             type: "text",
@@ -563,6 +564,12 @@ export const addIMInput = (editor) => {
             type: "text",
             name: "eventName",
             label: "Event Name",
+          },
+          {
+            type: "text",
+            name: "placeHolder",
+            label: "PlaceHolder",
+            placeholder: "Company Name",
           },
         ],
       },

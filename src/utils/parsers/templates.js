@@ -21,7 +21,7 @@ export class TextLayer {
     bgColour = "#FFFFFF",
     identifier = "",
     hPadding = 0,
-    vPadding = 0,
+    vPadding = 5,
     // actions = [{}]
   }) {
     this.type = type;
@@ -167,7 +167,7 @@ export class IMImage {
   constructor({
     type = "image",
     identifier,
-    centered =0,
+    centered = 0,
     padding = 0,
     shadowPadding = 0,
     borderWidth = 0,
@@ -175,7 +175,7 @@ export class IMImage {
     // shadowShape = { type: "circle", size: 0 },
     bgColour = "#FFFFFF",
     hPadding = 0,
-    vPadding = 0,
+    vPadding = 5,
     // borderShape = { type: "circle", size: 0 },
     actions = [
       {
@@ -362,7 +362,7 @@ export class SoiRadioButton {
     ],
   }) {
     this.type = type;
-    this.label = label;
+    // this.label = label;
     this.data = data.map((item) => new IMgstoption(item));
     this.identifier = identifier;
     this.actions = actions;
@@ -471,7 +471,7 @@ export class IMSOIBox {
         secondText: "Sunil Patel Stores",
       },
     ],
-    vPadding = 60,
+    vPadding = 50,
   }) {
     this.type = type;
     this.topLine = topLine;

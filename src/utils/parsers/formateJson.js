@@ -386,6 +386,8 @@ function objectFormate(parent, itemObjectsArray) {
               : {}),
           };
 
+          console.log("Text Content ::", mappedProps.text);
+
           // Remove undefined properties
           cleanMappedProps = Object.fromEntries(
             Object.entries(mappedProps).filter(([_, v]) => v !== undefined)
