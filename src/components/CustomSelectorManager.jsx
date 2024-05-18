@@ -4,7 +4,7 @@ import Icon from "@mdi/react";
 import FormControl from "@mui/material/FormControl";
 import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
-import { MAIN_BORDER_COLOR, cx } from "./common";
+import { MAIN_BORDER_COLOR, TEXT_S, TEXT_XS, TEXT_XS_REM, cx } from "./common";
 
 export default function CustomSelectorManager({
   selectors,
@@ -24,17 +24,24 @@ export default function CustomSelectorManager({
 
   return (
     <div className="gjs-custom-selector-manager p-2 flex flex-col gap-2 text-left">
-      <div className="flex items-center">
-        <div className="flex-grow">Selectors</div>
+      <div className="flex items-center ">
+        <div className={`flex-grow ${TEXT_S}`}>Selectors</div>
         <FormControl size="small">
           <Select
             value={selectedState}
             onChange={(ev) => setState(ev.target.value)}
             displayEmpty
+            sx={{ fontSize: `${TEXT_XS_REM}` }}
           >
-            <MenuItem value="">- State -</MenuItem>
+            <MenuItem value="" sx={{ fontSize: `${TEXT_XS_REM}` }}>
+              - State -
+            </MenuItem>
             {states.map((state) => (
-              <MenuItem value={state.id} key={state.id}>
+              <MenuItem
+                value={state.id}
+                key={state.id}
+                sx={{ fontSize: `${TEXT_XS_REM}` }}
+              >
                 {state.getName()}
               </MenuItem>
             ))}
@@ -70,7 +77,7 @@ export default function CustomSelectorManager({
           </div>
         ))}
       </div>
-      <div>
+      <div className={`${TEXT_S}`}>
         Selected: <span className="opacity-70">{targetStr || "None"}</span>
       </div>
     </div>
