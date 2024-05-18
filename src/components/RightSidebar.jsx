@@ -57,7 +57,7 @@ export default function RightSidebar({ className }) {
           label={
             <div className="flex items-center">
               <Icon size={0.8} path={mdiBrush} />
-              <span className="ml-2">Styles</span>
+              <span className="ml-2 ">Styles</span>
             </div>
           }
         />
@@ -66,7 +66,7 @@ export default function RightSidebar({ className }) {
           label={
             <div className="flex items-center">
               <Icon size={0.8} path={mdiCog} />
-              <span className="ml-2">Styles</span>
+              <span className="ml-2">Traits</span>
             </div>
           }
         />

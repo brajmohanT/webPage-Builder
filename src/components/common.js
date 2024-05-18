@@ -17,6 +17,12 @@ export const ROUND_BORDER_COLOR = `rounded border ${MAIN_BORDER_COLOR}`;
 /* Accent colors */
 // text-red-400
 
+/* Font Sizes Schemes */
+/* used in studio.grapes.js : 14px, 12.25px*/
+export const TEXT_XS= "text-xs"	//12px
+export const TEXT_S="text-sm" //14px
+export const TEXT_BASE="text-base" //16px
+
 /**
  * Combines multiple input values into a single string, separated by a space.
  * @param {...any} inputs - The input values to be combined.

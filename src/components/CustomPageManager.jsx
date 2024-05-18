@@ -20,9 +20,9 @@ export default function CustomPageManager({
 
   return (
     <div className="gjs-custom-page-manager">
-      <div className="p-2">
+      <div className="p-2 ">
         <button type="button" className={BTN_CLS} onClick={addNewPage}>
-          Add new page
+          Add New Page
         </button>
       </div>
       {pages.map((page, index) => (
@@ -36,7 +36,7 @@ export default function CustomPageManager({
         >
           <button
             type="button"
-            className="flex-grow text-left"
+            className="flex-grow text-sm text-left"
             onClick={() => select(page)}
           >
             {page.getName() || "Untitled page"}

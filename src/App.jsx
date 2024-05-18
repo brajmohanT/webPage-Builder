@@ -83,6 +83,7 @@ export default function App() {
             options: {
               stylePrefix: "", // no gjs- prefix
               // flexGrid: 1, // use flexbox instead of tables
+              blocks: ["column1", "text", "link", "image"],
             },
           },
 

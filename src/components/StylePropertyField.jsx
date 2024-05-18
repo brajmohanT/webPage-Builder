@@ -18,7 +18,7 @@ import RadioGroup from "@mui/material/RadioGroup";
 import Select from "@mui/material/Select";
 import Slider from "@mui/material/Slider";
 import TextField from "@mui/material/TextField";
-import { BTN_CLS, ROUND_BORDER_COLOR, cx } from "./common";
+import { BTN_CLS, ROUND_BORDER_COLOR,TEXT_XS, cx } from "./common";
 
 export default function StylePropertyField({ prop, ...rest }) {
   const editor = useEditor();
@@ -59,6 +59,7 @@ export default function StylePropertyField({ prop, ...rest }) {
       onChange={onChange}
       size="small"
       fullWidth
+      
     />
   );
 
@@ -72,7 +73,18 @@ export default function StylePropertyField({ prop, ...rest }) {
               key={radioProp.getOptionId(option)}
               value={radioProp.getOptionId(option)}
               label={radioProp.getOptionLabel(option)}
-              control={<Radio size="small" />}
+              control={
+                <Radio
+                  size="small"
+                  sx={{
+                    // color: 'purple', // default color
+                    "&.Mui-checked": {
+                      //"bg-purple-500";
+                      color: "#A855F7", // color when checked
+                    },
+                  }}
+                />
+              }
             />
           ))}
         </RadioGroup>
@@ -137,6 +149,18 @@ export default function StylePropertyField({ prop, ...rest }) {
           step={sliderProp.getStep()}
           onChange={onChange}
           valueLabelDisplay="auto"
+          sx={{
+            color: "#A855F7", // Custom color for the slider
+            "& .MuiSlider-thumb": {
+              color: "#A855F7", // Custom color for the thumb
+            },
+            "& .MuiSlider-track": {
+              color: "#A855F7", // Custom color for the track
+            },
+            "& .MuiSlider-rail": {
+              color: "#D1D5DB", // Custom color for the rail (adjust as needed)
+            },
+          }}
         />
       );
       break;
@@ -236,7 +260,9 @@ export default function StylePropertyField({ prop, ...rest }) {
       {...rest}
       className={cx("mb-3 px-1", prop.isFull() ? "w-full" : "w-1/2")}
     >
-      <div className={cx("flex mb-2 items-center", canClear && "text-purple-400")}>
+      <div
+        className={cx("flex mb-2 items-center", canClear && "text-purple-400")}
+      >
         <div className="flex-grow capitalize">{prop.getLabel()}</div>
         {canClear && (
           <button onClick={() => prop.clear()}>
