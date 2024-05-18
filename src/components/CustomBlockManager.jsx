@@ -1,5 +1,5 @@
 import React from "react";
-import { MAIN_BORDER_COLOR, cx } from "./common";
+import { MAIN_BORDER_COLOR, cx, HOVER_TEXT_PURPLE_400 } from "./common";
 
 export default function CustomBlockManager({
   mapCategoryBlocks,
@@ -20,7 +20,8 @@ export default function CustomBlockManager({
                 draggable
                 className={cx(
                   "flex flex-col items-center border rounded cursor-pointer py-2 px-5 transition-colors",
-                  MAIN_BORDER_COLOR
+                  MAIN_BORDER_COLOR,
+                  HOVER_TEXT_PURPLE_400
                 )}
                 onDragStart={(ev) => dragStart(block, ev.nativeEvent)}
                 onDragEnd={() => dragStop(false)}

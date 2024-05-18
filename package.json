@@ -15,6 +15,7 @@
     "@grapesjs/react": "^1.0.0",
     "@mdi/js": "^7.4.47",
     "@mdi/react": "^1.6.1",
+    "@mdi/svg": "^7.4.47",
     "@mui/material": "^5.15.15",
     "axios": "^1.6.8",
     "grapesjs": "^0.21.10",

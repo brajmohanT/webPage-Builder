@@ -6,6 +6,7 @@ export const BG_ZINC_600 = "bg-zinc-600";
 export const BG_ZINC_700 = "bg-zinc-700";
 
 export const TEXT_ACCENT_COLOR = "text-purple-400";
+export const HOVER_TEXT_PURPLE_400 = "hover:text-purple-400";
 export const HOVER_ACCENT_COLOR = "bg-purple-400";
 export const BG_ACCENT_COLOR_1 = "bg-purple-500";
 export const BG_ACCENT_COLOR_2 = "bg-purple-300";
