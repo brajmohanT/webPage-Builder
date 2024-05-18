@@ -1,5 +1,5 @@
 import * as React from "react";
-import { BTN_CLS, MAIN_BORDER_COLOR, cx } from "./common";
+import { BTN_CLS, MAIN_BORDER_COLOR,HOVER_BG_ZINC_800,BG_ZINC_700, cx } from "./common";
 import Icon from "@mdi/react";
 import { mdiDelete } from "@mdi/js";
 
@@ -29,9 +29,11 @@ export default function CustomPageManager({
         <div
           key={page.getId()}
           className={cx(
-            "flex items-center py-2 px-4 border-b",
+            `flex items-center py-1 px-4 border-b `,
             index === 0 && "border-t",
-            MAIN_BORDER_COLOR
+            MAIN_BORDER_COLOR,
+            HOVER_BG_ZINC_800,
+            selected === page && BG_ZINC_700
           )}
         >
           <button

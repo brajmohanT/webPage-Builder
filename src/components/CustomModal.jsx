@@ -4,7 +4,7 @@ import Icon from "@mdi/react";
 import Box from "@mui/material/Box";
 import Fade from "@mui/material/Fade";
 import Modal from "@mui/material/Modal";
-import { MAIN_BG_COLOR, MAIN_TXT_COLOR, cx } from "./common";
+import { MAIN_BG, MAIN_TXT_COLOR, cx } from "./common";
 
 const style = {
   position: "absolute",
@@ -25,10 +25,7 @@ export default function CustomModal({ children, title, close, ...props }) {
   return (
     <Modal onClose={close} {...props}>
       <Fade in={props.open}>
-        <Box
-          sx={style}
-          className={cx(MAIN_BG_COLOR, MAIN_TXT_COLOR, "rounded")}
-        >
+        <Box sx={style} className={cx(MAIN_BG, MAIN_TXT_COLOR, "rounded")}>
           <div className="flex pb-3">
             <div className="flex-grow text-lg">{title}</div>
             <div onClick={close} className="cursor-pointer">

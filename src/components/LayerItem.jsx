@@ -93,10 +93,10 @@ export default function LayerItem({
       >
         <div
           className={cx(
-            "flex items-center p-1 pr-2 border gap-1",
+            "flex items-center p-1 pr-2 border-b gap-1",
             level === 0 && "border-t",
             MAIN_BORDER_COLOR,
-            isHovered && "border-solid border-1 border-sky-500 ",
+            isHovered && "border-r-2 border-r-sky-500",
             selected && "bg-sky-500 bg-opacity-50"
           )}
         >

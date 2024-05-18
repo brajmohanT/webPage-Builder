@@ -5,7 +5,7 @@ import GjsEditor, {
   ModalProvider,
 } from "@grapesjs/react";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
-import { MAIN_BORDER_COLOR, EDITOR_BG_COLOR } from "./components/common";
+import { MAIN_BORDER_COLOR, EDITOR_BG } from "./components/common";
 import CustomModal from "./components/CustomModal";
 import CustomAssetManager from "./components/CustomAssetManager";
 import Topbar from "./components/Topbar";
@@ -101,7 +101,7 @@ export default function App() {
           <div className="gjs-column-m flex flex-col flex-grow">
             <Topbar className={`min-h-[48px]  border-b ${MAIN_BORDER_COLOR}`} />
             <Canvas
-              className={`flex-grow gjs-custom-editor-canvas bg-zinc-800 ${EDITOR_BG_COLOR}`}
+              className={`flex-grow gjs-custom-editor-canvas bg-zinc-800 ${EDITOR_BG}`}
             />
           </div>
           <RightSidebar

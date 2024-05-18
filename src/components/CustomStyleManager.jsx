@@ -4,7 +4,7 @@ import Icon from "@mdi/react";
 import Accordion from "@mui/material/Accordion";
 import AccordionDetails from "@mui/material/AccordionDetails";
 import AccordionSummary from "@mui/material/AccordionSummary";
-import { MAIN_BG_COLOR, TEXT_BASE, TEXT_XS, TEXT_S } from "./common";
+import { MAIN_BG, TEXT_BASE, TEXT_XS, TEXT_S } from "./common";
 import StylePropertyField from "./StylePropertyField";
 
 const accordionIcon = <Icon path={mdiMenuDown} size={0.7} />;
@@ -24,9 +24,7 @@ export default function CustomStyleManager({ sectors }) {
           >
             {sector.getName()}
           </AccordionSummary>
-          <AccordionDetails
-            className={`${MAIN_BG_COLOR} flex flex-wrap ${TEXT_XS}`}
-          >
+          <AccordionDetails className={`${MAIN_BG} flex flex-wrap ${TEXT_XS}`}>
             {sector.getProperties().map((prop) => (
               <StylePropertyField
                 key={prop.getId()}

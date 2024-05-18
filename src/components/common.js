@@ -1,5 +1,9 @@
-export const MAIN_BG_COLOR = "bg-zinc-900";
-export const EDITOR_BG_COLOR = "bg-zinc-800";
+export const MAIN_BG = "bg-zinc-900";
+export const EDITOR_BG = "bg-zinc-800";
+
+export const HOVER_BG_ZINC_800 = "hover:bg-zinc-800";
+export const BG_ZINC_600 = "bg-zinc-600";
+export const BG_ZINC_700 = "bg-zinc-700";
 
 export const TEXT_ACCENT_COLOR = "text-purple-400";
 export const HOVER_ACCENT_COLOR = "bg-purple-400";
@@ -7,7 +11,6 @@ export const BG_ACCENT_COLOR_1 = "bg-purple-500";
 export const BG_ACCENT_COLOR_2 = "bg-purple-300";
 
 export const BG_ACCENT_COLOR_1_HEX = "#A855F7";
-
 
 export const MAIN_TXT_COLOR = "text-zinc-300";
 
