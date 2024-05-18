@@ -11,7 +11,7 @@ import {
   mdiTrayArrowUp,
 } from "@mdi/js";
 import Icon from "@mdi/react";
-import { BTN_CLS, MAIN_BORDER_COLOR, cx } from "./common";
+import { BTN_CLS, MAIN_BORDER_COLOR, TEXT_XS, TEXT_S, cx } from "./common";
 import { addStylestoJSON } from "../utils/parsers/injectCss";
 import {
   flattenAttributes,
@@ -232,7 +232,9 @@ export default function TopbarButtons({ className }) {
         >
           {id !== "set-dmode" && <Icon path={iconPath} size={0.8} />}
           {id === "set-dmode" && (
-            <span className="ml-2 border rounded border-gray-300 p-0.5 w-24 text-center">
+            <span
+              className={`ml-2 border rounded border-gray-300 p-0.5 w-24 text-center ${TEXT_S}`}
+            >
               {editor.getModel().get("dmode") === undefined
                 ? "default"
                 : editor.getModel().get("dmode")}

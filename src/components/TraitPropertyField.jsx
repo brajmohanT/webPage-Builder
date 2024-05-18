@@ -7,7 +7,16 @@ import InputAdornment from "@mui/material/InputAdornment";
 import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
 import TextField from "@mui/material/TextField";
-import { ROUND_BORDER_COLOR, cx } from "./common";
+import {
+  ROUND_BORDER_COLOR,
+  cx,
+  BTN_CLS,
+  TEXT_XS_REM,
+  TEXT_S_REM,
+  TEXT_BASE_REM,
+  TEXT_XS,
+  TEXT_S,
+} from "./common";
 
 export default function TraitPropertyField({ trait, ...rest }) {
   const editor = useEditor();
@@ -41,6 +50,11 @@ export default function TraitPropertyField({ trait, ...rest }) {
       onChange={onChange}
       size="small"
       fullWidth
+      sx={{
+        "& .MuiInputBase-input": {
+          fontSize: `${TEXT_XS_REM}`, // Change the text size inside the input
+        },
+      }}
     />
   );
 
@@ -48,11 +62,12 @@ export default function TraitPropertyField({ trait, ...rest }) {
     case "select": {
       inputToRender = (
         <FormControl fullWidth size="small">
-          <Select value={value} onChange={onChange}>
+          <Select value={value} onChange={onChange} sx={{ fontSize: `${TEXT_XS_REM}` }}>
             {trait.getOptions().map((option) => (
               <MenuItem
                 key={trait.getOptionId(option)}
                 value={trait.getOptionId(option)}
+                sx={{ fontSize: `${TEXT_XS_REM}` }}
               >
                 {trait.getOptionLabel(option)}
               </MenuItem>
@@ -86,6 +101,12 @@ export default function TraitPropertyField({ trait, ...rest }) {
                 </div>
               </InputAdornment>
             ),
+
+            sx: {
+              "& .MuiInputBase-input": {
+                fontSize: `${TEXT_XS_REM}`, // Adjust the input text size here
+              },
+            },
           }}
         />
       );
@@ -113,7 +134,7 @@ export default function TraitPropertyField({ trait, ...rest }) {
 
   return (
     <div {...rest} className={cx("mb-3 px-1 w-full")}>
-      <div className={cx("flex mb-2 items-center")}>
+      <div className={cx("flex mb-2 items-center", TEXT_XS)}>
         <div className="flex-grow capitalize">{trait.getLabel()}</div>
       </div>
       {inputToRender}

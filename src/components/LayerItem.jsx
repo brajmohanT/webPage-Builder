@@ -77,7 +77,7 @@ export default function LayerItem({
 
   const wrapperCls = cx(
     "layer-item flex flex-col",
-    selected && "bg-purple-500",
+    selected && "bg-sky-500 bg-opacity-15",
     (!visible || isDragging) && "opacity-50"
   );
 
@@ -93,11 +93,11 @@ export default function LayerItem({
       >
         <div
           className={cx(
-            "flex items-center p-1 pr-2 border-b gap-1",
+            "flex items-center p-1 pr-2 border gap-1",
             level === 0 && "border-t",
             MAIN_BORDER_COLOR,
-            isHovered && "bg-purple-400",
-            selected && "bg-purple-300"
+            isHovered && "border-solid border-1 border-sky-500 ",
+            selected && "bg-sky-500 bg-opacity-50"
           )}
         >
           <div

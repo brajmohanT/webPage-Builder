@@ -19,7 +19,7 @@ import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 import { useState } from "react";
 import CustomBlockManager from "./CustomBlockManager";
-import { MAIN_BORDER_COLOR, cx } from "./common";
+import { MAIN_BORDER_COLOR,BG_ACCENT_COLOR_1_HEX, cx } from "./common";
 import CustomPageManager from "./CustomPageManager";
 import CustomLayerManager from "./CustomLayerManager";
 import CustomSelectorManager from "./CustomSelectorManager";
@@ -32,7 +32,7 @@ const defaultTabProps = {
     textTransform: "none",
     color: "grey", // default color for the label text
     "&.Mui-selected": {
-      color: "#A855F7", // color for the label text when the tab is selected
+      color: `${BG_ACCENT_COLOR_1_HEX}`, // color for the label text when the tab is selected
     },
   },
 };
@@ -48,7 +48,7 @@ export default function LeftSidebar({ className }) {
         variant="fullWidth"
         TabIndicatorProps={{
           style: {
-            background: "#A855F7",
+            background: `${BG_ACCENT_COLOR_1_HEX}`,
           },
         }}
       >

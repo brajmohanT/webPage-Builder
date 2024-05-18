@@ -6,6 +6,9 @@ export const HOVER_ACCENT_COLOR = "bg-purple-400";
 export const BG_ACCENT_COLOR_1 = "bg-purple-500";
 export const BG_ACCENT_COLOR_2 = "bg-purple-300";
 
+export const BG_ACCENT_COLOR_1_HEX = "#A855F7";
+
+
 export const MAIN_TXT_COLOR = "text-zinc-300";
 
 export const BTN_CLS = "border rounded px-2 py-1 w-full";

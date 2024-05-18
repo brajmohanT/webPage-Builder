@@ -60,7 +60,7 @@ export default function CustomSelectorManager({
             onClick={addNewSelector}
             className={cx("border rounded px-2 py-1")}
           >
-            <Icon size={0.7} path={mdiPlus} />
+            <Icon size={0.6} path={mdiPlus} />
           </button>
         ) : (
           <div className="opacity-70">Select a component</div>
@@ -68,9 +68,9 @@ export default function CustomSelectorManager({
         {selectors.map((selector) => (
           <div
             key={selector.toString()}
-            className="px-2 py-1 flex items-center gap-1 whitespace-nowrap bg-purple-300 rounded"
+            className={`px-2 py-1 flex items-center gap-1 whitespace-nowrap bg-sky-700 rounded `}
           >
-            <div>{selector.getLabel()}</div>
+            <div className={`${TEXT_XS}`}>{selector.getLabel()}</div>
             <button type="button" onClick={() => removeSelector(selector)}>
               <Icon size={0.7} path={mdiClose} />
             </button>

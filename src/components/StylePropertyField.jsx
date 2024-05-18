@@ -26,6 +26,7 @@ import {
   TEXT_BASE_REM,
   TEXT_XS,
   TEXT_S,
+  BG_ACCENT_COLOR_1_HEX,
   cx,
 } from "./common";
 
@@ -93,7 +94,7 @@ export default function StylePropertyField({ prop, ...rest }) {
                     // color: 'purple', // default color
                     "&.Mui-checked": {
                       //"bg-purple-500";
-                      color: "#A855F7", // color when checked
+                      color: `${BG_ACCENT_COLOR_1_HEX}`, // color when checked
                     },
 
                     "& .MuiSvgIcon-root": {
@@ -182,12 +183,12 @@ export default function StylePropertyField({ prop, ...rest }) {
           onChange={onChange}
           valueLabelDisplay="auto"
           sx={{
-            color: "#A855F7", // Custom color for the slider
+            color: `${BG_ACCENT_COLOR_1_HEX}`, // Custom color for the slider
             "& .MuiSlider-thumb": {
-              color: "#A855F7", // Custom color for the thumb
+              color: `${BG_ACCENT_COLOR_1_HEX}`, // Custom color for the thumb
             },
             "& .MuiSlider-track": {
-              color: "#A855F7", // Custom color for the track
+               color: `${BG_ACCENT_COLOR_1_HEX}`, // Custom color for the track
             },
             "& .MuiSlider-rail": {
               color: "#D1D5DB", // Custom color for the rail (adjust as needed)
