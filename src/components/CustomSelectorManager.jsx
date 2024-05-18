@@ -63,7 +63,7 @@ export default function CustomSelectorManager({
             <Icon size={0.6} path={mdiPlus} />
           </button>
         ) : (
-          <div className="opacity-70">Select a component</div>
+          <div className={`${TEXT_XS} opacity-70`}>Select a component</div>
         )}
         {selectors.map((selector) => (
           <div
