@@ -15,14 +15,14 @@ export default function CustomStyleManager({ sectors }) {
       {sectors.map((sector) => (
         <Accordion key={sector.getId()} disableGutters>
           <AccordionSummary
-            className={`!bg-zinc-800 ${TEXT_BASE}`}
+            className={`!bg-zinc-800 ${TEXT_S}`}
             expandIcon={accordionIcon}
           >
             {sector.getName()}
           </AccordionSummary>
-          <AccordionDetails className={`${MAIN_BG_COLOR} flex flex-wrap ${TEXT_S}`}>
+          <AccordionDetails className={`${MAIN_BG_COLOR} flex flex-wrap ${TEXT_XS}`}>
             {sector.getProperties().map((prop) => (
-              <StylePropertyField key={prop.getId()} prop={prop} className={ `${TEXT_S}` } />
+              <StylePropertyField key={prop.getId()} prop={prop} className={ `${TEXT_XS}` } />
             ))}
           </AccordionDetails>
         </Accordion>

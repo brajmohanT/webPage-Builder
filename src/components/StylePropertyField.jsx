@@ -18,7 +18,16 @@ import RadioGroup from "@mui/material/RadioGroup";
 import Select from "@mui/material/Select";
 import Slider from "@mui/material/Slider";
 import TextField from "@mui/material/TextField";
-import { BTN_CLS, ROUND_BORDER_COLOR,TEXT_XS, cx } from "./common";
+import {
+  BTN_CLS,
+  ROUND_BORDER_COLOR,
+  TEXT_XS_REM,
+  TEXT_S_REM,
+  TEXT_BASE_REM,
+  TEXT_XS,
+  TEXT_S,
+  cx,
+} from "./common";
 
 export default function StylePropertyField({ prop, ...rest }) {
   const editor = useEditor();
@@ -59,7 +68,11 @@ export default function StylePropertyField({ prop, ...rest }) {
       onChange={onChange}
       size="small"
       fullWidth
-      
+      sx={{
+        "& .MuiInputBase-input": {
+          fontSize: `${TEXT_XS_REM}`, // Change the text size inside the input
+        },
+      }}
     />
   );
 
@@ -82,9 +95,18 @@ export default function StylePropertyField({ prop, ...rest }) {
                       //"bg-purple-500";
                       color: "#A855F7", // color when checked
                     },
+
+                    "& .MuiSvgIcon-root": {
+                      fontSize: `${TEXT_S_REM}`,
+                    },
                   }}
                 />
               }
+              sx={{
+                "& .MuiFormControlLabel-label": {
+                  fontSize: `${TEXT_XS_REM}`, // Adjust the label font size
+                },
+              }}
             />
           ))}
         </RadioGroup>
@@ -95,11 +117,16 @@ export default function StylePropertyField({ prop, ...rest }) {
       const selectProp = prop;
       inputToRender = (
         <FormControl fullWidth size="small">
-          <Select value={value} onChange={onChange}>
+          <Select
+            value={value}
+            onChange={onChange}
+            sx={{ fontSize: `${TEXT_XS_REM}` }}
+          >
             {selectProp.getOptions().map((option) => (
               <MenuItem
                 key={selectProp.getOptionId(option)}
                 value={selectProp.getOptionId(option)}
+                sx={{ fontSize: `${TEXT_XS_REM}` }}
               >
                 {selectProp.getOptionLabel(option)}
               </MenuItem>
@@ -121,18 +148,23 @@ export default function StylePropertyField({ prop, ...rest }) {
             startAdornment: (
               <InputAdornment position="start">
                 <div
-                  className={`w-[15px] h-[15px] ${ROUND_BORDER_COLOR}`}
+                  className={`w-[15px] h-[15px] ${ROUND_BORDER_COLOR} ${TEXT_XS}`}
                   style={{ backgroundColor: valueWithDef }}
                 >
                   <input
                     type="color"
-                    className="w-[15px] h-[15px] cursor-pointer opacity-0"
+                    className="w-[15px] h-[15px] cursor-pointer opacity-0 text-xs"
                     value={valueWithDef}
                     onChange={(ev) => handleChange(ev.target.value)}
                   />
                 </div>
               </InputAdornment>
             ),
+            sx: {
+              "& .MuiInputBase-input": {
+                fontSize: `${TEXT_XS_REM}`, // Adjust the input text size here
+              },
+            },
           }}
         />
       );
@@ -275,7 +307,7 @@ export default function StylePropertyField({ prop, ...rest }) {
             className="!ml-2"
             onClick={() => stackProp.addLayer({}, { at: 0 })}
           >
-            <Icon size={1} path={mdiPlus} />
+            <Icon size={0.8} path={mdiPlus} />
           </IconButton>
         )}
       </div>
