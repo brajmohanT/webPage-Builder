@@ -17,12 +17,14 @@ import "grapesjs/dist/css/grapes.min.css";
 import saveComponent from "grapesjs-user-blocks";
 import indexeddb from "grapesjs-indexeddb";
 import gjsReact from "@grapesjs/react";
+import gjsBasicBlocks from "grapesjs-blocks-basic";
 
 import projectManager from "grapesjs-project-manager";
 
 import { gjsOptions } from "./utils/gjsOptions";
 
 import { ToastContainer, toast } from "react-toastify";
+import grapesjs from "grapesjs";
 import "react-toastify/dist/ReactToastify.css";
 
 import {
@@ -73,24 +75,21 @@ export default function App() {
     <ThemeProvider theme={theme}>
       <GjsEditor
         className="gjs-custom-editor text-zinc-300 bg-zinc-900"
-        grapesjs="https://unpkg.com/grapesjs"
-        grapesjsCss="https://unpkg.com/grapesjs/dist/css/grapes.min.css"
+        grapesjs={grapesjs}
+        // grapesjsCss="https://unpkg.com/grapesjs/dist/css/grapes.min.css"
         options={gjsOptions}
         plugins={[
-          {
-            id: "gjs-blocks-basic",
-            src: "https://unpkg.com/grapesjs-blocks-basic",
-            options: {
-              stylePrefix: "", // no gjs- prefix
-              // flexGrid: 1, // use flexbox instead of tables
+          (editor) =>
+            gjsBasicBlocks(editor, {
               blocks: ["column1", "text", "link", "image"],
-            },
-          },
-
-          gjsForms,
-          parserPostCSS,
-
-          indexeddb,
+              stylePrefix: "",
+            }),
+          (editor) =>
+            gjsForms(editor, {
+              blocks: ["input", "button", "checkbox", "radio"],
+            }),
+          (editor) => parserPostCSS(editor),
+          (editor) => indexeddb(editor),
         ]}
         onEditor={onEditor}
       >
