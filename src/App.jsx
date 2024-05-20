@@ -76,7 +76,6 @@ export default function App() {
       <GjsEditor
         className="gjs-custom-editor text-zinc-300 bg-zinc-900"
         grapesjs={grapesjs}
-        // grapesjsCss="https://unpkg.com/grapesjs/dist/css/grapes.min.css"
         options={gjsOptions}
         plugins={[
           (editor) =>

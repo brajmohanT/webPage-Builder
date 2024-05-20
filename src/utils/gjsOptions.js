@@ -43,7 +43,7 @@ export const gjsOptions = {
         media: `<svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="6" height="6" fill="currentColor" viewBox="0 0 24 24">
   <path fill-rule="evenodd" d="M7 2a2 2 0 0 0-2 2v1a1 1 0 0 0 0 2v1a1 1 0 0 0 0 2v1a1 1 0 1 0 0 2v1a1 1 0 1 0 0 2v1a1 1 0 1 0 0 2v1a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H7Zm3 8a3 3 0 1 1 6 0 3 3 0 0 1-6 0Zm-1 7a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3 1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1Z" clip-rule="evenodd"/>
 </svg>
-`
+`,
       },
 
       {
@@ -191,12 +191,47 @@ export const gjsOptions = {
   },
 
   assetManager: {
+    custom: true,
     assets: [
-      "https://via.placeholder.com/20x30/459ba8/fff",
-      "https://via.placeholder.com/20x30/78c5d6/fff",
-      "https://via.placeholder.com/20x30/79c267/fff",
-      "https://via.placeholder.com/20x30/c5d647/fff",
-      "https://via.placeholder.com/20x30/f28c33/fff",
+      {
+        type: "image",
+        src: "http://placehold.it/50x50/459ba8/fff/image2.jpg",
+        height: 50,
+        width: 50,
+        name: "displayName",
+      },
+
+      {
+        type: "image",
+        src: "http://placehold.it/50x50/459ba8/fff/image2.jpg",
+        height: 50,
+        width: 50,
+        name: "displayName",
+      },
+
+      {
+        type: "image",
+        src: "http://placehold.it/50x50/459ba8/fff/image2.jpg",
+        height: 50,
+        width: 50,
+        name: "displayName",
+      },
+
+      {
+        type: "image",
+        src: "http://placehold.it/50x50/459ba8/fff/image2.jpg",
+        height: 50,
+        width: 50,
+        name: "displayName",
+      },
+
+      {
+        type: "image",
+        src: "http://placehold.it/50x50/459ba8/fff/image2.jpg",
+        height: 50,
+        width: 50,
+        name: "displayName",
+      },
     ],
   },
   projectData: null,
