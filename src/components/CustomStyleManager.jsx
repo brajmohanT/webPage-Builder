@@ -4,7 +4,13 @@ import Icon from "@mdi/react";
 import Accordion from "@mui/material/Accordion";
 import AccordionDetails from "@mui/material/AccordionDetails";
 import AccordionSummary from "@mui/material/AccordionSummary";
-import { MAIN_BG, TEXT_BASE, TEXT_XS, TEXT_S } from "./common";
+import {
+  MAIN_BG,
+  TEXT_BASE,
+  TEXT_XS,
+  TEXT_S,
+  HOVER_BG_ZINC_900,
+} from "./common";
 import StylePropertyField from "./StylePropertyField";
 
 const accordionIcon = <Icon path={mdiMenuDown} size={0.7} />;

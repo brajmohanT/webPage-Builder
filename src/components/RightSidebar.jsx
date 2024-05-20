@@ -19,7 +19,7 @@ import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 import { useState } from "react";
 import CustomBlockManager from "./CustomBlockManager";
-import { MAIN_BORDER_COLOR, cx,BG_ACCENT_COLOR_1_HEX } from "./common";
+import { MAIN_BORDER_COLOR, cx, BG_ACCENT_COLOR_1_HEX } from "./common";
 import CustomPageManager from "./CustomPageManager";
 import CustomLayerManager from "./CustomLayerManager";
 import CustomSelectorManager from "./CustomSelectorManager";
@@ -48,7 +48,7 @@ export default function RightSidebar({ className }) {
         variant="fullWidth"
         TabIndicatorProps={{
           style: {
-             background: `${BG_ACCENT_COLOR_1_HEX}`,
+            background: `${BG_ACCENT_COLOR_1_HEX}`,
           },
         }}
       >
