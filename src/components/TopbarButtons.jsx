@@ -32,9 +32,10 @@ export default function TopbarButtons({ className }) {
 
   const [open, setOpen] = useState(false);
   let pagesProps = [
-    { index: 0, pageNumber: 1, pageName: "company" },
-    { index: 1, pageNumber: 2, pageName: "product" },
-    { index: 2, pageNumber: 3, pageName: "gst" },
+    { index: 9, pageNumber: 1, pageName: "company" },
+    { index: 9, pageNumber: 2, pageName: "product" },
+    { index: 9, pageNumber: 3, pageName: "gst" },
+    { index: 9, pageNumber: 4, pageName: "address" },
   ];
 
   const handleOpen = () => {
@@ -83,6 +84,11 @@ export default function TopbarButtons({ className }) {
       pagesProps
     );
 
+    if(uiObject===false)
+      {
+        toast("Please enter page index")
+        return;
+      }
     /* Make API calls */
     const ApiResponse = await postData(uiObject);
 

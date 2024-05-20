@@ -28,58 +28,33 @@ export function prepareJSONBodyForWriteAPI(
   editor,
   pageOrderObjArray
 ) {
-  const finalUIObj = {
-    version: 1,
-    // page1: UIObject,
-  };
+  const finalUIObj = { version: 1 };
 
-  /*  for (let i = 0; i < pagesArray.length && i < 3; i++) {
-    const obj = preparePageObject(pagesArray[i], editor, i);
-    finalUIObj[`page${i + 1}`] = obj;
+  for (let i = 0; i < pageOrderObjArray.length; i++) {
+    const pageIndex = parseInt(pageOrderObjArray[i].index);
+    const pageName = pageOrderObjArray[i].pageName || `page${i + 1}`;
+
+    //Include pages whose index filed are not empty and index is <Number of pages
+    if (!isNaN(pageIndex) && pageIndex >= 0 && pageIndex < pagesArray.length) {
+      const pageObj = preparePageObject(
+        pagesArray[pageIndex],
+        editor,
+        pageName
+      );
+      finalUIObj[`page${i + 1}`] = pageObj;
+    }
   }
+
+  if (Object.keys(finalUIObj).length === 1) {
+    // Only 'version' property exists, no pages were added
+    return false;
+  }
+
   const finalUIObjStringified = JSON.stringify(finalUIObj);
-
-  console.log("Final UI Object with version num", finalUIObjStringified); */
-
-  /* 
-   pageOrderObjArray = [
-    { index: 0, pageNumber: 1, pageName: "" },
-    { index: 1, pageNumber: 2, pageName: "" },
-    { index: 2, pageNumber: 3, pageName: "" },
-  ];
-  */
-  //For Page 1
-  const firstPageIndex = parseInt(pageOrderObjArray[0].index);
-  const firstPageName = pageOrderObjArray[0].pageName || "company";
-  const firstPageFinalObj = preparePageObject(
-    pagesArray[firstPageIndex],
-    editor,
-    firstPageName
-  );
-  finalUIObj["page1"] = firstPageFinalObj;
-
-  //For Page 2
-  const secondPageIndex = parseInt(pageOrderObjArray[1].index);
-  const secondPageName = pageOrderObjArray[1].pageName || "product";
-  const secondPageFinalObj = preparePageObject(
-    pagesArray[secondPageIndex],
-    editor,
-    secondPageName
-  );
-  finalUIObj["page2"] = secondPageFinalObj;
-
-  //For Page 3
-  const thirdPageIndex = parseInt(pageOrderObjArray[2].index);
-  const thirdPageName = pageOrderObjArray[2].pageName || "gst";
-  const thirdPageFinalObj = preparePageObject(
-    pagesArray[thirdPageIndex],
-    editor,
-    thirdPageName
-  );
-  finalUIObj["page3"] = thirdPageFinalObj;
-
+  console.log("Final UI Object with version num", finalUIObjStringified);
   return finalUIObj;
 }
+
 
 function preparePageObject(pageObject, editor, pageName) {
   /* 
