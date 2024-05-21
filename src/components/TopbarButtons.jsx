@@ -27,69 +27,46 @@ export default function TopbarButtons({ className }) {
   const { UndoManager, Commands } = editor;
 
   const [selectedDMode, setSelectedDMode] = useState(
-    editor.getModel().get("dmode")
+    editor.getModel().get("dmode") || "default"
   );
 
   const [open, setOpen] = useState(false);
-  let pagesProps = [
+  const pagesProps = [
     { index: 9, pageNumber: 1, pageName: "company" },
     { index: 9, pageNumber: 2, pageName: "product" },
     { index: 9, pageNumber: 3, pageName: "gst" },
     { index: 9, pageNumber: 4, pageName: "address" },
   ];
 
-  const handleOpen = () => {
-    setOpen(true);
-  };
-
-  const handleClose = () => {
-    setOpen(false);
-  };
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
 
   const handleSubmit = (data) => {
-    pagesProps = data;
-    console.log("Pages after handle submit::", pagesProps);
-
-    uploadJSON(JSON.stringify(editor.getComponents()));
-
+    uploadJSON(JSON.stringify(editor.getComponents()), data);
     setOpen(false);
   };
 
-  function changeJSON(html) {
-    // console.log("CSS::",editor.getCss());
-    // console.log("html::", html);
-    // addStylestoJSON(html,editor.getCss())
-
+  const changeJSON = (html) => {
     const jsonData = JSON.parse(html);
     const modifiedJSON = addStylestoJSON(jsonData, editor.getCss());
-
     const flattenedJSON = flattenAttributes(modifiedJSON);
 
-    // console.log("ModifiedJSON:: ",modifiedJSON);
-    console.log("flattenJSON:: ", flattenedJSON);
-
     return JSON.stringify(flattenedJSON);
-  }
+  };
 
-  async function uploadJSON(html) {
-    /*  const jsonData = JSON.parse(html);
-    const modifiedJSON = addStylestoJSON(jsonData, editor.getCss());
-
-    const flattenedJSON = flattenAttributes(modifiedJSON); */
+  const uploadJSON = async (html, pagesData) => {
     const pageManager = editor.Pages;
-
     const uiObject = prepareJSONBodyForWriteAPI(
       pageManager.getAll(),
       editor,
-      pagesProps
+      pagesData
     );
 
-    if(uiObject===false)
-      {
-        toast("Please enter page index")
-        return;
-      }
-    /* Make API calls */
+    if (!uiObject) {
+      toast("Please enter page index");
+      return;
+    }
+
     const ApiResponse = await postData(uiObject);
 
     if (ApiResponse) {
@@ -98,50 +75,21 @@ export default function TopbarButtons({ className }) {
     } else {
       toast("Failed");
     }
-  }
+  };
 
   const setDMode = (editor) => {
     const currentDMode = editor.getModel().get("dmode");
-    let newDMode;
-    switch (currentDMode) {
-      case "translate":
-        newDMode = "absolute";
-        break;
-      case "absolute":
-        newDMode = "default";
-        break;
-      case "default":
-        newDMode = "translate";
-        break;
-      default:
-        newDMode = "translate";
-    }
+    const newDMode = currentDMode === "translate" ? "default" : "translate";
     editor.getModel().set("dmode", newDMode);
+    setSelectedDMode(newDMode);
     editor.trigger("update");
   };
 
   Commands.add("show-json", {
     run(editor) {
       editor.Modal.setTitle("Components JSON")
-        .setContent(
-          changeJSON(
-            JSON.stringify(editor.getComponents())
-          ) /* ` ${JSON.stringify(editor.getComponents())}` */
-        )
+        .setContent(changeJSON(JSON.stringify(editor.getComponents())))
         .open();
-
-      // const pageManager = editor.Pages;
-      // console.log("All Pages Array", pageManager.getAll());
-      // console.log("First Page name", pageManager.getAll()[0].attributes.name);
-      // console.log("First page id", pageManager.getAll()[0].id);
-      // console.log(
-      //   "Second page mainComponent",
-      //   JSON.stringify(pageManager.getAll()[1].getMainComponent())
-      // );
-      // const comps = JSON.stringify(pageManager.getAll()[1].getMainComponent());
-      // console.log("componenst", JSON.parse(comps).components);
-
-      // prepareJSONBodyForWriteAPI(pageManager.getAll(), editor);
     },
   });
 
@@ -150,10 +98,7 @@ export default function TopbarButtons({ className }) {
   });
 
   Commands.add("upload-json", {
-    run(editor) {
-      /* uploadJSON(
-        JSON.stringify(editor.getComponents())
-      );  */
+    run() {
       handleOpen();
     },
   });
@@ -188,7 +133,6 @@ export default function TopbarButtons({ className }) {
       iconPath: mdiArrowURightTop,
       disabled: () => !UndoManager.hasRedo(),
     },
-
     {
       id: "upload-json",
       iconPath: mdiTrayArrowUp,
@@ -239,11 +183,9 @@ export default function TopbarButtons({ className }) {
           {id !== "set-dmode" && <Icon path={iconPath} size={0.8} />}
           {id === "set-dmode" && (
             <span
-              className={`ml-2 border rounded border-gray-300 p-0.5 w-24 text-center ${TEXT_S}`}
+              className={`ml-2 border rounded border-gray-300 p-0.5 pr-1 pl-1 w-24 capitalize text-center ${TEXT_S}`}
             >
-              {editor.getModel().get("dmode") === undefined
-                ? "default"
-                : editor.getModel().get("dmode")}
+              {selectedDMode}
             </span>
           )}
         </button>
