@@ -37,10 +37,10 @@ import {
   addGSTOptions,
   addHorizontalList,
   addIMCheckBox,
+  addIMHeader,
   addIMInput,
   addIMSOIBox,
   addSOIRadioBtnConatiner,
-  addSolidBlock,
 } from "./blockComponents/EditorComponents";
 import LeftSidebar from "./components/LeftSidebar";
 
@@ -55,7 +55,6 @@ export default function App() {
     window.editor = editor;
 
     addHorizontalList(editor);
-    addSolidBlock(editor);
     SOIProgressBar(editor);
     addSOIRadioBtnConatiner(editor);
     addIMInput(editor);
@@ -63,6 +62,7 @@ export default function App() {
     addBoxWithImage(editor);
     addIMCheckBox(editor);
     addIMSOIBox(editor);
+    addIMHeader(editor);
 
     addExtraTraitsForImageComponent(editor);
     addExtraTraitsForButtonComponent(editor);

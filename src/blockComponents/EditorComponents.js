@@ -150,44 +150,7 @@ export const addExtraTraitsForImageComponent = (editor) => {
 };
 
 // Add the custom type
-export const addSolidBlock = (editor) => {
-  editor.Components.addType("solidblock", {
-    isComponent: (el) => {
-      // Check if the element is a valid DOM element
-      if (el && el.classList) {
-        return el.classList.contains("solidblock");
-      }
-      return false;
-    },
-    model: {
-      defaults: {
-        styles: `.solidblock {
-          width: 30px;
-          height: 20px;
-          background-color: #333;
-          color: white;
-          padding: 5px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }`,
 
-        traits: [
-          {
-            type: "select",
-            name: "category",
-            label: "Category",
-            options: [
-              { id: "food", label: "Food" },
-              { id: "drinks", label: "Drinks" },
-              { id: "desserts", label: "Desserts" },
-            ],
-          },
-        ],
-      },
-    },
-  });
-};
 
 export const addBorderProp = (editor) => {
   const sm = editor.StyleManager;
@@ -848,6 +811,37 @@ export const addIMSOIBox = (editor) => {
             default: "Sunil Patel Stores",
           },
         ],
+      },
+    },
+  });
+};
+
+export const addIMHeader = (editor) => {
+  editor.Components.addType("header", {
+    isComponent: (el) => {
+      // Check if the element is a valid DOM element
+      // console.log("ed", el.classList);
+      if (el && el.classList) {
+        return el.classList.contains("header");
+      }
+      return false;
+    },
+    model: {
+      defaults: {
+        attributes: {
+          class: "header",
+          type: "header",
+        },
+        styles: `header {
+  background-color: #0aa699;
+  color: white;
+  padding: 10px;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}`,
       },
     },
   });

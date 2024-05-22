@@ -9,6 +9,7 @@ import {
   mdiCodeJson,
   mdiTransfer,
   mdiTrayArrowUp,
+  mdiToolboxOutline
 } from "@mdi/js";
 import Icon from "@mdi/react";
 import { BTN_CLS, MAIN_BORDER_COLOR, TEXT_XS, TEXT_S, cx } from "./common";
@@ -20,10 +21,12 @@ import {
 import { fetchData, postData } from "../utils/APIs";
 import { ToastContainer, toast } from "react-toastify";
 import FormModal from "../blockComponents/FormModal";
+import SettingsDropdown from "../uiComponents/SettingsDropdown";
 
 export default function TopbarButtons({ className }) {
   const editor = useEditor();
   const [, setUpdateCounter] = useState(0);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const { UndoManager, Commands } = editor;
 
   const [selectedDMode, setSelectedDMode] = useState(
@@ -102,6 +105,13 @@ export default function TopbarButtons({ className }) {
       handleOpen();
     },
   });
+  
+  Commands.add("open-settings", {
+    run() {
+      setIsDropdownOpen(!isDropdownOpen);
+      console.log("IsdropDown open ", isDropdownOpen);
+    },
+  });
 
   const cmdButtons = [
     {
@@ -139,6 +149,13 @@ export default function TopbarButtons({ className }) {
       label: "API Call",
       context: "upload-json",
       title: "API Call",
+    },
+    {
+      id: "open-settings",
+      iconPath: mdiToolboxOutline,
+      label: "Settings",
+      context: "open-settings",
+      title: "Open settings",
     },
   ];
 
@@ -190,6 +207,7 @@ export default function TopbarButtons({ className }) {
           )}
         </button>
       ))}
+      <SettingsDropdown isOpen = {isDropdownOpen} onFirstItemClick={handleOpen}/>
       <FormModal
         open={open}
         handleClose={handleClose}
