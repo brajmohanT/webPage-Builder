@@ -50,8 +50,8 @@ export function prepareJSONBodyForWriteAPI(
     return false;
   }
 
-  const finalUIObjStringified = JSON.stringify(finalUIObj);
-  console.log("Final UI Object with version num", finalUIObjStringified);
+  // const finalUIObjStringified = JSON.stringify(finalUIObj);
+  // console.log("Final UI Object with version num", finalUIObjStringified);
   return finalUIObj;
 }
 
@@ -69,12 +69,17 @@ function preparePageObject(pageObject, editor, pageName) {
       const comps = JSON.stringify(pageManager.getAll()[1].getMainComponent());
       console.log("componenst", JSON.parse(comps).components);
     }, */
+    // console.log("pageObject", JSON.stringify(pageObject));
+
 
   const mainComponent = JSON.stringify(pageObject.getMainComponent());
 
   const pageStyles = editor.getCss({ mainComponent });
 
   const editorPageJsonData = JSON.parse(mainComponent).components;
+
+  // console.log("editorPageJsonData ", JSON.stringify(editorPageJsonData));
+  // console.log("type of editorPageJsonData ", typeof(editorPageJsonData));
 
   const modifiedJSON = addStylestoJSON(editorPageJsonData, pageStyles);
 
@@ -223,7 +228,7 @@ export function createPageBasedOnName(producedJSON, pageName) {
 
   objectFormate(page.data.contents, producedJSON);
 
-  console.log(`${pageName} JSON`, JSON.stringify(page));
+  // console.log(`${pageName} JSON`, JSON.stringify(page));
   return { ...page };
 }
 
@@ -361,7 +366,6 @@ function objectFormate(parent, itemObjectsArray) {
               : {}),
           };
 
-          console.log("Text Content ::", mappedProps.text);
 
           // Remove undefined properties
           cleanMappedProps = Object.fromEntries(

@@ -20,7 +20,7 @@ import {
 } from "../utils/parsers/formateJson";
 import { fetchData, postData } from "../utils/APIs";
 import { ToastContainer, toast } from "react-toastify";
-import FormModal from "../blockComponents/FormModal";
+import PageOrderModal from "../blockComponents/PageOrderModal";
 import SettingsDropdown from "../uiComponents/SettingsDropdown";
 
 export default function TopbarButtons({ className }) {
@@ -33,20 +33,20 @@ export default function TopbarButtons({ className }) {
     editor.getModel().get("dmode") || "default"
   );
 
-  const [open, setOpen] = useState(false);
-  const pagesProps = [
+  const pageOrder = [
     { index: 9, pageNumber: 1, pageName: "company" },
     { index: 9, pageNumber: 2, pageName: "product" },
     { index: 9, pageNumber: 3, pageName: "gst" },
     { index: 9, pageNumber: 4, pageName: "address" },
   ];
 
-  const handleOpen = () => setOpen(true);
-  const handleClose = () => setOpen(false);
+  let headerText = "Sell on IndiaMart"
 
-  const handleSubmit = (data) => {
-    uploadJSON(JSON.stringify(editor.getComponents()), data);
-    setOpen(false);
+
+  const handlePageOrderFormSubmit = (pageOrder, headerText) => {
+    console.log("PageOrder Oject  ", pageOrder);
+    console.log("header Text  ", headerText);
+    uploadJSON(JSON.stringify(editor.getComponents()), pageOrder);
   };
 
   const changeJSON = (html) => {
@@ -102,14 +102,14 @@ export default function TopbarButtons({ className }) {
 
   Commands.add("upload-json", {
     run() {
-      handleOpen();
+      // handlePageOrderFormOpen();
+      
     },
   });
   
   Commands.add("open-settings", {
     run() {
       setIsDropdownOpen(!isDropdownOpen);
-      console.log("IsdropDown open ", isDropdownOpen);
     },
   });
 
@@ -207,13 +207,7 @@ export default function TopbarButtons({ className }) {
           )}
         </button>
       ))}
-      <SettingsDropdown isOpen = {isDropdownOpen} onFirstItemClick={handleOpen}/>
-      <FormModal
-        open={open}
-        handleClose={handleClose}
-        handleSubmit={handleSubmit}
-        pagesProps={pagesProps}
-      />
+      <SettingsDropdown isOpen = {isDropdownOpen} handlePageOrderFormSubmit = {handlePageOrderFormSubmit} pageOrderProp={pageOrder} headerText = {headerText}/>
     </div>
   );
 }

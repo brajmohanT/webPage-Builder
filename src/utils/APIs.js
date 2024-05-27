@@ -61,7 +61,7 @@ function body(UIObject) {
 
   const finalUIObjStringified = JSON.stringify(UIObject);
 
-  console.log("FinalUIObj", finalUIObjStringified);
+  
 
   return {
     AK: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4NDg1NiIsImZ1biI6IjAiLCJleHAiOjE3MTYwMTI2NDEsImlhdCI6MTcxNTkyNjI0MSwiaXNzIjoiRU1QTE9ZRUUifQ.AB8CBC8JpnCE6NLEvlTNpLJzqnsmoU5OqjbTPHkx42Q",

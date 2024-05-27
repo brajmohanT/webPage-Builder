@@ -12,6 +12,7 @@ export const HOVER_TEXT_PURPLE_600 = "hover:text-purple-600";
 export const HOVER_TEXT_RED_600 = "hover:text-red-600";
 export const HOVER_ACCENT_COLOR = "bg-purple-400";
 export const BG_ACCENT_COLOR_1 = "bg-purple-500";
+export const HOVER_BG_PURPLE_700 = "hover:bg-purple-700";
 export const BG_ACCENT_COLOR_2 = "bg-purple-300";
 
 export const BG_ACCENT_COLOR_1_HEX = "#A855F7";

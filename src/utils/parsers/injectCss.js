@@ -24,11 +24,9 @@ export function addStylestoJSON(htmlJSON, cssCode) {
 
   // Recursive function to add styles to JSON elements
   const addStyles = (components) => {
+    // console.log("components in Add Style ", components);
     if (Array.isArray(components)) {
       components.forEach((component) => {
-        if (component.type === "custom-code") {
-          return;
-        }
 
         if (component.attributes && component.attributes.id) {
           const id = component.attributes.id;
@@ -50,9 +48,6 @@ export function addStylestoJSON(htmlJSON, cssCode) {
         }
       });
     } else if (typeof components === "object") {
-      if (components.type === "custom-code") {
-        return;
-      }
 
       if (components.attributes && components.attributes.id) {
         const id = components.attributes.id;
@@ -78,12 +73,12 @@ export function addStylestoJSON(htmlJSON, cssCode) {
   // Add styles to the JSON
   addStyles(htmlJSON);
 
-  /*  console.log("tyepOF ",typeof(htmlJSON));
-  const jsonData = JSON.parse(htmlJSON);*/
-  const filteredData = htmlJSON.filter((obj) => obj.type !== "custom-code");
+  //  console.log("tyepOF htmlJSON ",typeof(htmlJSON));
+  // const jsonData = JSON.parse(htmlJSON);
+  // const filteredData = htmlJSON.filter((obj) => obj.type !== "custom-code");
 
   // console.log("FileredDATA:: ", JSON.stringify(filteredData));
-  return filteredData;
+  return htmlJSON;
 }
 
 const htmlJSON = [
