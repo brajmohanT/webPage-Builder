@@ -6,11 +6,11 @@ import {
   MAIN_BORDER_COLOR,
   EDITOR_BG,
   MAIN_TXT_COLOR,
-  MAIN_BG
+  MAIN_BG,
 } from "../components/common";
 import { TextareaAutosize } from "@mui/material";
 
-const uiJSON = [
+const uiJSON1 = [
   {
     name: "Row",
     droppable: ".gjs-cell",
@@ -95,15 +95,16 @@ const uiJSON = [
   },
 ];
 
-const APIParamModal = ({ open, handleClose, apiParamsProp }) => {
+const APIParamModal = ({ open, handleClose,handleSubmit, uiObjectProp }) => {
   const [apiParams, setApiParams] = useState({
-    version: "",
-    applicationId: "",
-    appVersion: "",
-    lowestSupportedVersion: "",
-    highestSupportedVersion: "",
+    version: "1",
+    applicationId: "1",
+    appVersion: "12.3.3",
+    lowestSupportedVersion: "501",
+    highestSupportedVersion: "502",
+    screenId: "6",
+    uiJSON: JSON.stringify(uiObjectProp),
   });
-  // const [apiParams, setApiParams] = useState(apiParamsProp);
 
   const handleInputChange = (field, value) => {
     setApiParams((prev) => ({
@@ -112,33 +113,31 @@ const APIParamModal = ({ open, handleClose, apiParamsProp }) => {
     }));
   };
 
-  const handleSubmit = () => {
-    console.log(apiParams);
-    handleClose();
-  };
-
   const style = {
-    position: 'fixed',
-      top: '50%',
-      left: '50%',
-      transform: 'translate(-50%, -50%)',
-      maxHeight: '85vh',
-      overflow: 'auto',
-      bgcolor: 'background.paper',
-      boxShadow: 24,
-      p: 4,
+    position: "fixed",
+    top: "50%",
+    left: "50%",
+    transform: "translate(-50%, -50%)",
+    maxHeight: "85vh",
+    overflow: "auto",
+    bgcolor: "background.paper",
+    boxShadow: 24,
+    p: 2,
   };
 
   return (
     <Modal
-    open={open}
-    onClose={handleClose}
-    aria-labelledby="form-modal-title"
-    aria-describedby="form-modal-description"
-  >
-   <Box sx={style} className = {` w-full max-w-4xl  border-2 rounded ${MAIN_BORDER_COLOR} ${MAIN_BG}`}>
-   <h2 className="text-xl font-bold mb-4 text-center text-zinc-300">
-          API Param Modal
+      open={open}
+      onClose={handleClose}
+      aria-labelledby="form-modal-title"
+      aria-describedby="form-modal-description"
+    >
+      <Box
+        sx={style}
+        className={` w-full max-w-4xl  border-2 rounded ${MAIN_BORDER_COLOR} ${MAIN_BG}`}
+      >
+        <h2 className="text-xl font-bold mb-4 text-center text-zinc-300">
+          API Params
         </h2>
         <form className="grid grid-cols-1 sm:grid-cols-3 gap-4 ">
           <TextField
@@ -152,9 +151,7 @@ const APIParamModal = ({ open, handleClose, apiParamsProp }) => {
           <TextField
             label="Application Id"
             value={apiParams.applicationId}
-            onChange={(e) =>
-              handleInputChange("applicationId", e.target.value)
-            }
+            onChange={(e) => handleInputChange("applicationId", e.target.value)}
             className={`w-full ${EDITOR_BG}`}
             size="small"
             required
@@ -187,22 +184,32 @@ const APIParamModal = ({ open, handleClose, apiParamsProp }) => {
             size="small"
             required
           />
+          <TextField
+            label="Screen Id"
+            value={apiParams.screenId}
+            onChange={(e) =>
+              handleInputChange("screenId", e.target.value)
+            }
+            className={`w-full ${EDITOR_BG}`}
+            size="small"
+            required
+          />
 
           <div className="col-span-1 sm:col-span-3">
             <label
-              htmlFor="description"
+              htmlFor="uiJSON"
               className="block text-sm font-medium text-gray-300"
             >
               UI JSON
             </label>
-            <textarea
-              id="description"
-              value={JSON.stringify(uiJSON)}
-              onChange={(e) =>
-                handleInputChange("description", e.target.value)
-              }
-              className={`mt-1 block w-full p-2 ${EDITOR_BG} border ${MAIN_BORDER_COLOR} ${MAIN_TXT_COLOR}  rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm`}
-              rows="10"
+            <TextareaAutosize
+              id="uiJSON"
+              label="UI JSON"
+              value={apiParams.uiJSON}
+              onChange={(e) => handleInputChange("uiJSON", e.target.value)}
+              className={`mt-1 block w-full p-2 ${EDITOR_BG} border ${MAIN_BORDER_COLOR} ${MAIN_TXT_COLOR} rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm`}
+              minRows={10}
+              maxRows={12}
             />
           </div>
         </form>
@@ -210,13 +217,13 @@ const APIParamModal = ({ open, handleClose, apiParamsProp }) => {
           <button
             type="button"
             className="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-full"
-            onClick={handleSubmit}
+            onClick={() => handleSubmit(apiParams)}
           >
             Submit
           </button>
         </div>
       </Box>
-  </Modal>
+    </Modal>
   );
 };
 

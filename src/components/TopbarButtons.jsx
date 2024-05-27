@@ -9,7 +9,7 @@ import {
   mdiCodeJson,
   mdiTransfer,
   mdiTrayArrowUp,
-  mdiToolboxOutline
+  mdiToolboxOutline,
 } from "@mdi/js";
 import Icon from "@mdi/react";
 import { BTN_CLS, MAIN_BORDER_COLOR, TEXT_XS, TEXT_S, cx } from "./common";
@@ -18,7 +18,7 @@ import {
   flattenAttributes,
   prepareJSONBodyForWriteAPI,
 } from "../utils/parsers/formateJson";
-import { fetchData, postData } from "../utils/APIs";
+import { postData } from "../utils/APIs";
 import { ToastContainer, toast } from "react-toastify";
 import PageOrderModal from "../blockComponents/PageOrderModal";
 import SettingsDropdown from "../uiComponents/SettingsDropdown";
@@ -26,12 +26,15 @@ import SettingsDropdown from "../uiComponents/SettingsDropdown";
 export default function TopbarButtons({ className }) {
   const editor = useEditor();
   const [, setUpdateCounter] = useState(0);
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isSettingsDropdownOpen, setIsSettingsDropdownOpen] = useState(false);
   const { UndoManager, Commands } = editor;
 
   const [selectedDMode, setSelectedDMode] = useState(
     editor.getModel().get("dmode") || "default"
   );
+
+  const [uiObjectState, setUiObjectState] = useState({});
+
 
   const pageOrder = [
     { index: 9, pageNumber: 1, pageName: "company" },
@@ -39,14 +42,14 @@ export default function TopbarButtons({ className }) {
     { index: 9, pageNumber: 3, pageName: "gst" },
     { index: 9, pageNumber: 4, pageName: "address" },
   ];
+  const [pageOrderState, setPageOrderState] = useState(pageOrder)
 
-  let headerText = "Sell on IndiaMart"
 
+  let headerText = "Sell on IndiaMart";
 
   const handlePageOrderFormSubmit = (pageOrder, headerText) => {
-    console.log("PageOrder Oject  ", pageOrder);
-    console.log("header Text  ", headerText);
-    uploadJSON(JSON.stringify(editor.getComponents()), pageOrder);
+    setPageOrderState(pageOrder)
+    uploadJSON(pageOrder);
   };
 
   const changeJSON = (html) => {
@@ -57,12 +60,12 @@ export default function TopbarButtons({ className }) {
     return JSON.stringify(flattenedJSON);
   };
 
-  const uploadJSON = async (html, pagesData) => {
+  const uploadJSON = async (pageOrder) => {
     const pageManager = editor.Pages;
     const uiObject = prepareJSONBodyForWriteAPI(
       pageManager.getAll(),
       editor,
-      pagesData
+      pageOrder
     );
 
     if (!uiObject) {
@@ -78,6 +81,20 @@ export default function TopbarButtons({ className }) {
     } else {
       toast("Failed");
     }
+  };
+
+  const handleSettingsDropDownClick = () => {
+    if (!isSettingsDropdownOpen) {
+      const pageManager = editor.Pages;
+      const uiObject = prepareJSONBodyForWriteAPI(
+        pageManager.getAll(),
+        editor,
+        pageOrderState
+      );
+      setUiObjectState(uiObject);
+    }
+
+    setIsSettingsDropdownOpen(!isSettingsDropdownOpen);
   };
 
   const setDMode = (editor) => {
@@ -103,13 +120,12 @@ export default function TopbarButtons({ className }) {
   Commands.add("upload-json", {
     run() {
       // handlePageOrderFormOpen();
-      
     },
   });
-  
+
   Commands.add("open-settings", {
     run() {
-      setIsDropdownOpen(!isDropdownOpen);
+      handleSettingsDropDownClick()
     },
   });
 
@@ -207,7 +223,14 @@ export default function TopbarButtons({ className }) {
           )}
         </button>
       ))}
-      <SettingsDropdown isOpen = {isDropdownOpen} handlePageOrderFormSubmit = {handlePageOrderFormSubmit} pageOrderProp={pageOrder} headerText = {headerText}/>
+      <SettingsDropdown
+        isOpen={isSettingsDropdownOpen}
+        handlePageOrderFormSubmit={handlePageOrderFormSubmit}
+        // handlePageOrderFormSubmit={handlePageOrderFormSubmit}
+        pageOrderProp={pageOrder}
+        headerText={headerText}
+        uiObjectProp = {uiObjectState}
+      />
     </div>
   );
 }

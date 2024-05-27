@@ -1,25 +1,7 @@
 import axios from "axios";
 
-// Function to fetch data using Axios
-export const fetchData = async () => {
-  try {
-    const response = await axios.get("https://dummyjson.com/products");
-    console.log(response.data);
-  } catch (error) {
-    console.error("Error fetching data:", error);
-  }
-};
-
 export const postData = async (UIObject) => {
   try {
-    /* const response = await axios.post("https://dummyjson.com/products/add", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        title: "BMW Pencil",
-        //other products
-      }),
-    }); */
 
     const requestHeaders = {
       //   "x-forwarded-for": "12345",
@@ -54,14 +36,8 @@ export const postData = async (UIObject) => {
 };
 
 function body(UIObject) {
-  /* const finalUIObj = {
-    version: "1",
-    page1: UIObject,
-  }; */
 
   const finalUIObjStringified = JSON.stringify(UIObject);
-
-  
 
   return {
     AK: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4NDg1NiIsImZ1biI6IjAiLCJleHAiOjE3MTYwMTI2NDEsImlhdCI6MTcxNTkyNjI0MSwiaXNzIjoiRU1QTE9ZRUUifQ.AB8CBC8JpnCE6NLEvlTNpLJzqnsmoU5OqjbTPHkx42Q",
