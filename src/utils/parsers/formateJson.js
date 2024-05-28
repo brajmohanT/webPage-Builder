@@ -43,6 +43,13 @@ export function prepareJSONBodyForWriteAPI(
       );
       finalUIObj[`page${i + 1}`] = pageObj;
     }
+
+
+    if(!pageOrderObjArray[i].pageName){
+      break;
+    }
+
+    
   }
 
   if (Object.keys(finalUIObj).length === 1) {

@@ -1,8 +1,7 @@
 import axios from "axios";
 
-export const postData = async (UIObject) => {
+export const postData = async (apiParamsObj) => {
   try {
-
     const requestHeaders = {
       //   "x-forwarded-for": "12345",
       //   "access-allow-origin": "http://localhost:51"
@@ -14,9 +13,10 @@ export const postData = async (UIObject) => {
       method: "post",
       url: "/apps/sdui_write/",
       headers: requestHeaders,
-      data: body(UIObject),
+      data: body(apiParamsObj),
     };
-      const finalUIObjStringified = JSON.stringify(UIObject);
+
+    const finalUIObjStringified = JSON.stringify(apiParamsObj.uiJSON);
     // console.log("UI Obj before escaping::", finalUIObjStringified);
 
     const escapUI = JSON.stringify(JSON.parse(finalUIObjStringified)).replace(
@@ -24,7 +24,9 @@ export const postData = async (UIObject) => {
       (c) => "\\u" + ("0000" + c.charCodeAt(0).toString(16)).slice(-4)
     );
 
-    console.log("UI Obj After escaping::", escapUI);
+    // console.log("UI Obj After escaping::", escapUI);
+    // console.log("data default ui::", axiosConfig.data.default_ui);
+    console.log("AxiosConfig::", axiosConfig);
 
     const response = await axios(axiosConfig);
     console.log("Post request Response:", response.data);
@@ -35,20 +37,28 @@ export const postData = async (UIObject) => {
   }
 };
 
-function body(UIObject) {
+function body(apiParamsObj) {
+  /*  apiParamsObj= {  version: "1",
+    applicationId: "1",
+    appVersion: "12.3.3",
+    lowestSupportedVersion: "501",
+    highestSupportedVersion: "502",
+    screenId: "6",
+    uiJSON: JSON.stringify(uiObjectProp)//string
+} */
 
-  const finalUIObjStringified = JSON.stringify(UIObject);
+  const finalUIObjStringified = JSON.stringify(apiParamsObj.uiJSON.trim());
 
   return {
-    AK: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4NDg1NiIsImZ1biI6IjAiLCJleHAiOjE3MTYwMTI2NDEsImlhdCI6MTcxNTkyNjI0MSwiaXNzIjoiRU1QTE9ZRUUifQ.AB8CBC8JpnCE6NLEvlTNpLJzqnsmoU5OqjbTPHkx42Q",
+    AK: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4NDg1NiIsImZ1biI6IjAiLCJleHAiOjE3MTY5NjQwNzAsImlhdCI6MTcxNjg3NzY3MCwiaXNzIjoiRU1QTE9ZRUUifQ.4xFHrczLE5lYDxavpPUJ49LGlZuDLMYBEajx-yS99jE",
     emp_id: "84856",
     modid: "gladmin",
     flag: "template_addition",
-    application_id: "1",
-    screen_id: "6",
-    app_version: "12.3.3",
-    lwst_sup_vrsn: "501",
-    hgst_sup_vrsn: "502",
+    application_id: apiParamsObj.applicationId,
+    screen_id: apiParamsObj.screenId,
+    app_version: apiParamsObj.appVersion,
+    lwst_sup_vrsn: apiParamsObj.lowestSupportedVersion,
+    hgst_sup_vrsn: apiParamsObj.highestSupportedVersion,
     default_ui: JSON.stringify(JSON.parse(finalUIObjStringified)).replace(
       /[\u007F-\uFFFF]/g,
       (c) => "\\u" + ("0000" + c.charCodeAt(0).toString(16)).slice(-4)

@@ -49,8 +49,24 @@ export default function TopbarButtons({ className }) {
 
   const handlePageOrderFormSubmit = (pageOrder, headerText) => {
     setPageOrderState(pageOrder)
-    uploadJSON(pageOrder);
+
+   /*  const pageManager = editor.Pages;
+    const uiObject = prepareJSONBodyForWriteAPI(
+      pageManager.getAll(),
+      editor,
+      pageOrderState
+    );
+    setUiObjectState(uiObject); */
+    // uploadJSON(pageOrder);
   };
+
+
+//apiParams is an object of params
+  const handleAPIParamFormSubmit = (apiParams) => {
+    callWriteApi(apiParams)
+  };
+
+  
 
   const changeJSON = (html) => {
     const jsonData = JSON.parse(html);
@@ -82,6 +98,18 @@ export default function TopbarButtons({ className }) {
       toast("Failed");
     }
   };
+
+  const callWriteApi = async(apiParams) =>{
+
+    const ApiResponse = await postData(apiParams);
+
+    if (ApiResponse) {
+      console.log("ApiResponse", ApiResponse);
+      toast(ApiResponse.data.MESSAGE);
+    } else {
+      toast("Failed");
+    }
+  }
 
   const handleSettingsDropDownClick = () => {
     if (!isSettingsDropdownOpen) {
@@ -226,7 +254,7 @@ export default function TopbarButtons({ className }) {
       <SettingsDropdown
         isOpen={isSettingsDropdownOpen}
         handlePageOrderFormSubmit={handlePageOrderFormSubmit}
-        // handlePageOrderFormSubmit={handlePageOrderFormSubmit}
+        handleAPIParamFormSubmit={handleAPIParamFormSubmit}
         pageOrderProp={pageOrder}
         headerText={headerText}
         uiObjectProp = {uiObjectState}
