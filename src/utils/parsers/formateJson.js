@@ -21,6 +21,7 @@ import {
   BoxWithImage,
   IMCheckBox,
   IMSOIBox,
+  ImChips,
 } from "./templates";
 
 export function prepareJSONBodyForWriteAPI(
@@ -44,12 +45,9 @@ export function prepareJSONBodyForWriteAPI(
       finalUIObj[`page${i + 1}`] = pageObj;
     }
 
-
-    if(!pageOrderObjArray[i].pageName){
+    if (!pageOrderObjArray[i].pageName) {
       break;
     }
-
-    
   }
 
   if (Object.keys(finalUIObj).length === 1) {
@@ -61,7 +59,6 @@ export function prepareJSONBodyForWriteAPI(
   // console.log("Final UI Object with version num", finalUIObjStringified);
   return finalUIObj;
 }
-
 
 function preparePageObject(pageObject, editor, pageName) {
   /* 
@@ -76,8 +73,7 @@ function preparePageObject(pageObject, editor, pageName) {
       const comps = JSON.stringify(pageManager.getAll()[1].getMainComponent());
       console.log("componenst", JSON.parse(comps).components);
     }, */
-    // console.log("pageObject", JSON.stringify(pageObject));
-
+  // console.log("pageObject", JSON.stringify(pageObject));
 
   const mainComponent = JSON.stringify(pageObject.getMainComponent());
 
@@ -373,7 +369,6 @@ function objectFormate(parent, itemObjectsArray) {
               : {}),
           };
 
-
           // Remove undefined properties
           cleanMappedProps = Object.fromEntries(
             Object.entries(mappedProps).filter(([_, v]) => v !== undefined)
@@ -541,6 +536,34 @@ function objectFormate(parent, itemObjectsArray) {
           Object.entries(mappedProps).filter(([_, v]) => v !== undefined)
         );
         itemobj = new IMSOIBox(cleanMappedProps);
+        parent.push(itemobj);
+
+        break;
+
+      case "imchips":
+        mappedProps = {
+          type: item.type,
+          identifier: item.id,
+
+          text: "product 1",
+          targetID: item.targetID,
+          entryID: item.entryID,
+          font: 16,
+          color: "#000000",
+          fontGlyphs: 400,
+          actions: [
+            {
+              type: "onClick_interactionEvent",
+              event_name: item.interactionEvent1,
+            },
+          ],
+        };
+
+        // Remove undefined properties
+        cleanMappedProps = Object.fromEntries(
+          Object.entries(mappedProps).filter(([_, v]) => v !== undefined)
+        );
+        itemobj = new ImChips(cleanMappedProps);
         parent.push(itemobj);
 
         break;

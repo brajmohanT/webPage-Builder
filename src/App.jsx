@@ -31,6 +31,7 @@ import {
   SOIProgressBar,
   addBorderProp,
   addBoxWithImage,
+  addChips,
   addExtraTraitsForButtonComponent,
   addExtraTraitsForImageComponent,
   addExtraTraitsForInputComponent,
@@ -63,6 +64,7 @@ export default function App() {
     addIMCheckBox(editor);
     addIMSOIBox(editor);
     addIMHeader(editor);
+    addChips(editor);
 
     addExtraTraitsForImageComponent(editor);
     addExtraTraitsForButtonComponent(editor);

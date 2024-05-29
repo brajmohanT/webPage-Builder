@@ -151,7 +151,6 @@ export const addExtraTraitsForImageComponent = (editor) => {
 
 // Add the custom type
 
-
 export const addBorderProp = (editor) => {
   const sm = editor.StyleManager;
   //   console.log("styleManger sections", sm.getSectors());
@@ -842,6 +841,70 @@ export const addIMHeader = (editor) => {
   align-items: center;
   justify-content: center;
 }`,
+      },
+    },
+  });
+};
+
+export const addChips = (editor) => {
+  editor.Components.addType("imchips", {
+    isComponent: (el) => {
+      // Check if the element is a valid DOM element
+      // console.log("ed", el.classList);
+      if (el && el.classList) {
+        return el.classList.contains("imchips");
+      }
+      return false;
+    },
+    model: {
+      defaults: {
+        attributes: {
+          class: "imchips",
+          type: "imchips",
+        },
+        styles: `.imchips {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  padding : 0px 5px;
+}
+
+.box {
+  color: #0aa699;
+  padding: 3px 5px;
+  border-radius: 20px;
+  border: 1px #0aa699 solid;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  font-size: 12px;
+  flex: 0 0 25%
+}`,
+
+        traits: [
+          {
+            type: "text",
+            name: "id",
+            label: "ID",
+          },
+          {
+            type: "text",
+            name: "targetID",
+            label: "Target ID",
+            default: "10",
+          },
+          {
+            type: "text",
+            name: "entryID",
+            label: "Entry ID",
+            default: "1",
+          },
+          {
+            type: "text",
+            name: "interactionEvent1",
+            label: "Interaction Event Name",
+            default: "chipsSelected",
+          },
+        ],
       },
     },
   });

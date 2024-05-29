@@ -500,3 +500,34 @@ export class Page {
  const page3 = new Page("page3", "list", []);
 
 */
+
+
+
+export class ImChips {
+  constructor({
+    type = "imchips",
+    text = "product 1",
+    identifier = "primary_list_item_222",
+    targetID = "10",
+    entryID = "1",
+    font = 16,
+    color = "#000000",
+    fontGlyphs = 400,
+    actions = [
+      {
+        type: "onClick_interactionEvent",
+        event_name: "chipsSelected",
+      },
+    ],
+  }) {
+    this.type = type;
+    this.text = text;
+    this.identifier = identifier;
+    this.targetID = targetID;
+    this.entryID = entryID;
+    this.font = font;
+    this.color = color;
+    this.fontGlyphs = fontGlyphs;
+    this.actions = actions;
+  }
+}
