@@ -48,7 +48,7 @@ const PageOrderModal = ({
     maxHeight: "80vh", // Set maximum height to 80% of viewport height
     overflowY: "auto", // Add vertical scroll if content exceeds maxHeight
     boxShadow: 24,
-    p: 4,
+    padding: 4,
     display: "flex",
     flexDirection: "column",
   };
@@ -68,25 +68,13 @@ const PageOrderModal = ({
         sx={style}
         className={` w-full  border-2 rounded ${MAIN_BORDER_COLOR} ${MAIN_BG}`}
       >
-        <div className="mb-3 text-purple-400 self-center">Page Order</div>
+        <div className={`pb-6 ${MAIN_TXT_COLOR} self-center`}>Page Order</div>
         {pageDetails.map((page, index) => (
           <div
             key={index}
             // style={{ display: "flex", gap: "16px", marginBottom: "14px" }}
             className="flex flex-row gap-4 mb-4"
           >
-            <TextField
-              label="Index"
-              value={page.index}
-              onChange={(event) =>
-                handleInputChange(index, "index", event.target.value)
-              }
-              margin="none"
-              type="number"
-              required
-              size="small"
-              className={`${EDITOR_BG}`}
-            />
             <TextField
               label="Page Number"
               value={page.pageNumber}
@@ -110,6 +98,7 @@ const PageOrderModal = ({
               required
               size="small"
               className={`${EDITOR_BG}`}
+              placeholder= {page.pageName}
             />
           </div>
         ))}

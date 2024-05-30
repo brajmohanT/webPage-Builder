@@ -12,10 +12,14 @@ import {
   mdiAccountCard,
   mdiFaceAgent,
   mdiLogout,
+  mdiOrderAlphabeticalDescending,
+  mdiUploadCircle,
+  mdiFormTextbox
 } from "@mdi/js";
 import Icon from "@mdi/react";
 import APIParamModal from "./APIParamModal";
 import PageOrderModal from "../blockComponents/PageOrderModal";
+import ScreenNameForm from "./ScreenNameForm";
 
 const SettingsDropdown = ({
   isOpen,
@@ -25,24 +29,34 @@ const SettingsDropdown = ({
   paramsProp,
   headerText,
   uiObjectProp,
+  handleScreenNameFormSubmit,
 }) => {
   const [openPageOrderForm, setOpenPageOrderForm] = useState(false);
   const [openAPIParamForm, setOpenAPIParamForm] = useState(false);
+  const [openScreenNameForm, setOpenScreenNameForm] = useState(false);
 
   const handlePageOrderFormOpen = () => setOpenPageOrderForm(true);
   const handlePageOrderFormClose = () => setOpenPageOrderForm(false);
+
+  const handleAPIParamFormOpen = () => setOpenAPIParamForm(true);
+  const handleAPIParamFormClose = () => setOpenAPIParamForm(false);
+  
+  const handleScreenNameFormOpen = () => setOpenScreenNameForm(true);
+  const handleScreenNameFormClose = () => setOpenScreenNameForm(false);
 
   const pageOrderSubmitBtnClicked = (pageOrder, headerText) => {
     setOpenPageOrderForm(false);
     handlePageOrderFormSubmit(pageOrder, headerText);
   };
 
-  const handleAPIParamFormOpen = () => setOpenAPIParamForm(true);
-  const handleAPIParamFormClose = () => setOpenAPIParamForm(false);
-
   const APIParamFormSubmitBtnClicked = (apiParams) => {
     setOpenAPIParamForm(false);
     handleAPIParamFormSubmit(apiParams);
+  }; 
+  
+  const ScreenNameFormSubmitBtnClicked = (apiParams) => {
+    setOpenScreenNameForm(false);
+    handleScreenNameFormSubmit(apiParams);
   };
 
   if (!isOpen) return null;
@@ -61,7 +75,7 @@ const SettingsDropdown = ({
             className={`${MAIN_TXT_COLOR} border ${MAIN_BORDER_COLOR} block w-full text-left px-4 py-1.5 text-sm ${HOVER_BG_ZINC_800} flex items-center space-x-2`}
             role="menuitem"
           >
-            <Icon path={mdiAccountCard} size={0.7} />
+            <Icon path={mdiOrderAlphabeticalDescending } size={0.7} />
             <span>Page Order</span>
           </button>
           <button
@@ -70,9 +84,19 @@ const SettingsDropdown = ({
             className={`${MAIN_TXT_COLOR} border ${MAIN_BORDER_COLOR} block w-full text-left px-4 py-1.5 text-sm ${HOVER_BG_ZINC_800} flex items-center space-x-2`}
             role="menuitem"
           >
-            <Icon path={mdiFaceAgent} size={0.7} />
-            <span>API Params</span>
+            <Icon path={mdiUploadCircle} size={0.7} />
+            <span>UPload JSON</span>
           </button>
+          <button
+            onClick={handleScreenNameFormOpen}
+            href="#"
+            className={`${MAIN_TXT_COLOR} border ${MAIN_BORDER_COLOR} block w-full text-left px-4 py-1.5 text-sm ${HOVER_BG_ZINC_800} flex items-center space-x-2`}
+            role="menuitem"
+          >
+            <Icon path={mdiFormTextbox} size={0.7} />
+            <span>Set Screen Name</span>
+          </button>
+
           <form method="POST" action="#" role="none">
             <button
               type="submit"
@@ -98,6 +122,12 @@ const SettingsDropdown = ({
         handleSubmit={pageOrderSubmitBtnClicked}
         pagesProps={pageOrderProp}
         headerTextProp={headerText}
+      />
+
+      <ScreenNameForm
+        open={openScreenNameForm}
+        handleClose={handleScreenNameFormClose}
+        handleSubmit={ScreenNameFormSubmitBtnClicked}
       />
     </>
   );

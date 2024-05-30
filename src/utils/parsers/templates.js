@@ -133,6 +133,7 @@ export class IMSuggestionInput {
     bgColour = "#FFFFFF",
     // actions = [{}],
     itemNo = 0,
+    stateID = "1p"
   }) {
     this.type = type;
     this.identifier = identifier;
@@ -149,6 +150,7 @@ export class IMSuggestionInput {
     // this.bgColour = bgColour;
     // this.actions = actions;
     this.itemNo = itemNo;
+    this.stateID = stateID;
   }
 }
 

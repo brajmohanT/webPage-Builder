@@ -18,7 +18,7 @@ import {
   flattenAttributes,
   prepareJSONBodyForWriteAPI,
 } from "../utils/parsers/formateJson";
-import { postData } from "../utils/APIs";
+import { postData, saveScreenName } from "../utils/APIs";
 import { ToastContainer, toast } from "react-toastify";
 import PageOrderModal from "../blockComponents/PageOrderModal";
 import SettingsDropdown from "../uiComponents/SettingsDropdown";
@@ -37,10 +37,10 @@ export default function TopbarButtons({ className }) {
 
 
   const pageOrder = [
-    { index: 9, pageNumber: 1, pageName: "company" },
-    { index: 9, pageNumber: 2, pageName: "product" },
-    { index: 9, pageNumber: 3, pageName: "gst" },
-    { index: 9, pageNumber: 4, pageName: "address" },
+    { pageNumber: 1, pageName: "company" },
+    { pageNumber: 2, pageName: "product" },
+    { pageNumber: 3, pageName: "gst" },
+    { pageNumber: 4, pageName: "address" },
   ];
   const [pageOrderState, setPageOrderState] = useState(pageOrder)
 
@@ -65,6 +65,18 @@ export default function TopbarButtons({ className }) {
   const handleAPIParamFormSubmit = (apiParams) => {
     callWriteApi(apiParams)
   };
+
+  const handleScreenNameFormSubmit = async (apiParams)=>{
+
+    const ApiResponse = await saveScreenName(apiParams);
+
+    if (ApiResponse) {
+      console.log("ApiResponse", ApiResponse);
+      toast(ApiResponse.data.MESSAGE);
+    } else {
+      toast("Failed");
+    }
+  }
 
   
 
@@ -258,6 +270,7 @@ export default function TopbarButtons({ className }) {
         pageOrderProp={pageOrder}
         headerText={headerText}
         uiObjectProp = {uiObjectState}
+        handleScreenNameFormSubmit = {handleScreenNameFormSubmit}
       />
     </div>
   );

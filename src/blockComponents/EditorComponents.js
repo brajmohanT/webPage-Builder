@@ -410,7 +410,7 @@ export const addHorizontalList = (editor) => {
         attributes: { class: "hlist", type: "hlist" },
 
         styles: `.hlist {
-          width:80%;
+          width:100%;
           height:30px;
           display: flex;
           
@@ -532,6 +532,20 @@ export const addIMInput = (editor) => {
             name: "placeHolder",
             label: "PlaceHolder",
             placeholder: "Company Name",
+          },
+
+          {
+            type: "text",
+            name: "stateID",
+            label: "State ID",
+            default: "1p",
+          },
+          
+          {
+            type: "number",
+            name: "itemNo",
+            label: "Item Number",
+            default: 0,
           },
         ],
       },

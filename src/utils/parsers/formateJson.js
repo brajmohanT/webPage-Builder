@@ -31,24 +31,59 @@ export function prepareJSONBodyForWriteAPI(
 ) {
   const finalUIObj = { version: 1 };
 
-  for (let i = 0; i < pageOrderObjArray.length; i++) {
-    const pageIndex = parseInt(pageOrderObjArray[i].index);
-    const pageName = pageOrderObjArray[i].pageName || `page${i + 1}`;
+  let pageIndexAndNameMapObj = {};
 
-    //Include pages whose index filed are not empty and index is <Number of pages
-    if (!isNaN(pageIndex) && pageIndex >= 0 && pageIndex < pagesArray.length) {
+  for (let i = 0; i < pagesArray.length; i++) {
+    const pageName = pagesArray[i].attributes.name;
+    pageIndexAndNameMapObj[pageName] = i;
+  }
+  console.log("pageIndexAndNameMapObj  ", pageIndexAndNameMapObj);
+
+  for (let j = 0; j < pageOrderObjArray.length; j++) {
+    const pageNameFromOrderObject = pageOrderObjArray[j].pageName;
+
+    console.log("PageName from order object ", pageNameFromOrderObject);
+    console.log("pageIndexAndNameMapObj  ", pageIndexAndNameMapObj);
+    console.log("page Index ", pageIndexAndNameMapObj[pageNameFromOrderObject]);
+
+    const pageIndexInPageArray =
+      pageIndexAndNameMapObj[pageNameFromOrderObject];
+
+    if (
+      pageNameFromOrderObject &&
+      (pageIndexInPageArray || pageIndexInPageArray === 0)
+    ) {
       const pageObj = preparePageObject(
-        pagesArray[pageIndex],
+        pagesArray[pageIndexInPageArray],
         editor,
-        pageName
+        pageNameFromOrderObject
       );
-      finalUIObj[`page${i + 1}`] = pageObj;
-    }
-
-    if (!pageOrderObjArray[i].pageName) {
+      finalUIObj[`page${j + 1}`] = pageObj;
+    } else {
+      console.log("break ");
       break;
     }
   }
+
+  // for (let i = 0; i < pageOrderObjArray.length; i++) {
+  //   const pageIndex = parseInt(pageOrderObjArray[i].index);
+  //   const pageName = pageOrderObjArray[i].pageName || `page${i + 1}`;
+  //   console.log("Pages Array::", JSON.stringify(pagesArray));
+
+  //   //Include pages whose index filed are not empty and index is <Number of pages
+  //   if (!isNaN(pageIndex) && pageIndex >= 0 && pageIndex < pagesArray.length) {
+  //     const pageObj = preparePageObject(
+  //       pagesArray[pageIndex],
+  //       editor,
+  //       pageName
+  //     );
+  //     finalUIObj[`page${i + 1}`] = pageObj;
+  //   }
+
+  //   if (!pageOrderObjArray[i].pageName) {
+  //     break;
+  //   }
+  // }
 
   if (Object.keys(finalUIObj).length === 1) {
     // Only 'version' property exists, no pages were added
@@ -211,6 +246,7 @@ const flattenedJSON = flattenAttributes(htmlJSON);
 // Function to process producedJSON and populate page.contents
 export function createPageBasedOnName(producedJSON, pageName) {
   let page;
+  console.log("CreatePageBasedOnName ", producedJSON, pageName);
 
   switch (pageName) {
     case "company":
@@ -225,11 +261,16 @@ export function createPageBasedOnName(producedJSON, pageName) {
       page = new Page("primary_list_item_54", "list", [], "gst");
       break;
 
+    case "address":
+      page = new Page("primary_list_item_87", "list", [], "address");
+      break;
+
     default:
       break;
   }
 
-  objectFormate(page.data.contents, producedJSON);
+  if(page && page.data.contents)
+    objectFormate(page.data.contents, producedJSON);
 
   // console.log(`${pageName} JSON`, JSON.stringify(page));
   return { ...page };
@@ -337,9 +378,12 @@ function objectFormate(parent, itemObjectsArray) {
                 event_name: item.eventName,
               },
             ],
+            stateID: item.stateID || "1p",
 
             height: item.height,
             width: item.height,
+            itemNo: parseInt(item.itemNo),
+            
             /*  borderWidth: extractedCssProp
               ? extractedCssProp.borderWidth
               : undefined,
