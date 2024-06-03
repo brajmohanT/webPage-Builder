@@ -14,12 +14,14 @@ import {
   mdiLogout,
   mdiOrderAlphabeticalDescending,
   mdiUploadCircle,
-  mdiFormTextbox
+  mdiFormTextbox,
+  mdiCellphoneSettings
 } from "@mdi/js";
 import Icon from "@mdi/react";
 import APIParamModal from "./APIParamModal";
 import PageOrderModal from "../blockComponents/PageOrderModal";
 import ScreenNameForm from "./ScreenNameForm";
+import ScreenNameAndIdsModal from "./ScreenNameAndIdsModal";
 
 const SettingsDropdown = ({
   isOpen,
@@ -30,10 +32,12 @@ const SettingsDropdown = ({
   headerText,
   uiObjectProp,
   handleScreenNameFormSubmit,
+  screenNameswithIds
 }) => {
   const [openPageOrderForm, setOpenPageOrderForm] = useState(false);
   const [openAPIParamForm, setOpenAPIParamForm] = useState(false);
   const [openScreenNameForm, setOpenScreenNameForm] = useState(false);
+  const [OpenScreenNameAndIdsModal, setOpenScreenNameAndIdsModal] = useState(false);
 
   const handlePageOrderFormOpen = () => setOpenPageOrderForm(true);
   const handlePageOrderFormClose = () => setOpenPageOrderForm(false);
@@ -43,6 +47,9 @@ const SettingsDropdown = ({
   
   const handleScreenNameFormOpen = () => setOpenScreenNameForm(true);
   const handleScreenNameFormClose = () => setOpenScreenNameForm(false);
+  
+  const handleScreenNameAndIdsModalOpen = () => setOpenScreenNameAndIdsModal(true);
+  const handleScreenNameAndIdsModalClose = () => setOpenScreenNameAndIdsModal(false);
 
   const pageOrderSubmitBtnClicked = (pageOrder, headerText) => {
     setOpenPageOrderForm(false);
@@ -97,6 +104,15 @@ const SettingsDropdown = ({
             <span>Set Screen Name</span>
           </button>
 
+          <button
+            onClick={handleScreenNameAndIdsModalOpen}
+            className={`${MAIN_TXT_COLOR} border ${MAIN_BORDER_COLOR} block w-full text-left px-4 py-1.5 text-sm ${HOVER_BG_ZINC_800} flex items-center space-x-2`}
+            role="menuitem"
+          >
+            <Icon path={mdiCellphoneSettings} size={0.7} />
+            <span>Screen Name/Ids</span>
+          </button>
+
           <form method="POST" action="#" role="none">
             <button
               type="submit"
@@ -128,6 +144,11 @@ const SettingsDropdown = ({
         open={openScreenNameForm}
         handleClose={handleScreenNameFormClose}
         handleSubmit={ScreenNameFormSubmitBtnClicked}
+      />
+      <ScreenNameAndIdsModal
+        open={OpenScreenNameAndIdsModal}
+        handleClose={handleScreenNameAndIdsModalClose}
+        data = {screenNameswithIds}
       />
     </>
   );

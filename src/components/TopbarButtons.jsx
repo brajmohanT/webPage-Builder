@@ -18,7 +18,7 @@ import {
   flattenAttributes,
   prepareJSONBodyForWriteAPI,
 } from "../utils/parsers/formateJson";
-import { postData, saveScreenName } from "../utils/APIs";
+import { getScreenNamesWithIds, postData, saveScreenName } from "../utils/APIs";
 import { ToastContainer, toast } from "react-toastify";
 import PageOrderModal from "../blockComponents/PageOrderModal";
 import SettingsDropdown from "../uiComponents/SettingsDropdown";
@@ -34,7 +34,7 @@ export default function TopbarButtons({ className }) {
   );
 
   const [uiObjectState, setUiObjectState] = useState({});
-
+  const [screenNamesAndIds, setScreenNamesAndIds] = useState({});
 
   const pageOrder = [
     { pageNumber: 1, pageName: "company" },
@@ -42,15 +42,15 @@ export default function TopbarButtons({ className }) {
     { pageNumber: 3, pageName: "gst" },
     { pageNumber: 4, pageName: "address" },
   ];
-  const [pageOrderState, setPageOrderState] = useState(pageOrder)
-
+  const [pageOrderState, setPageOrderState] = useState(pageOrder);
 
   let headerText = "Sell on IndiaMart";
 
   const handlePageOrderFormSubmit = (pageOrder, headerText) => {
-    setPageOrderState(pageOrder)
+    setPageOrderState(pageOrder);
+    setIsSettingsDropdownOpen(false);
 
-   /*  const pageManager = editor.Pages;
+    /*  const pageManager = editor.Pages;
     const uiObject = prepareJSONBodyForWriteAPI(
       pageManager.getAll(),
       editor,
@@ -60,14 +60,12 @@ export default function TopbarButtons({ className }) {
     // uploadJSON(pageOrder);
   };
 
-
-//apiParams is an object of params
+  //apiParams is an object of params
   const handleAPIParamFormSubmit = (apiParams) => {
-    callWriteApi(apiParams)
+    callWriteApi(apiParams);
   };
 
-  const handleScreenNameFormSubmit = async (apiParams)=>{
-
+  const handleScreenNameFormSubmit = async (apiParams) => {
     const ApiResponse = await saveScreenName(apiParams);
 
     if (ApiResponse) {
@@ -76,9 +74,19 @@ export default function TopbarButtons({ className }) {
     } else {
       toast("Failed");
     }
-  }
+  };
 
-  
+  const getScreenNamesAndIdsFromAPI = async () => {
+    const ApiResponse = await getScreenNamesWithIds();
+
+    if (ApiResponse) {
+      console.log("ApiResponse", ApiResponse);
+      setScreenNamesAndIds(ApiResponse.data.RESPONSE.DATA);
+      toast(ApiResponse.data.MESSAGE);
+    } else {
+      toast("getScreen Name API Failed");
+    }
+  };
 
   const changeJSON = (html) => {
     const jsonData = JSON.parse(html);
@@ -111,8 +119,7 @@ export default function TopbarButtons({ className }) {
     }
   };
 
-  const callWriteApi = async(apiParams) =>{
-
+  const callWriteApi = async (apiParams) => {
     const ApiResponse = await postData(apiParams);
 
     if (ApiResponse) {
@@ -121,7 +128,7 @@ export default function TopbarButtons({ className }) {
     } else {
       toast("Failed");
     }
-  }
+  };
 
   const handleSettingsDropDownClick = () => {
     if (!isSettingsDropdownOpen) {
@@ -132,6 +139,7 @@ export default function TopbarButtons({ className }) {
         pageOrderState
       );
       setUiObjectState(uiObject);
+      getScreenNamesAndIdsFromAPI();
     }
 
     setIsSettingsDropdownOpen(!isSettingsDropdownOpen);
@@ -165,7 +173,7 @@ export default function TopbarButtons({ className }) {
 
   Commands.add("open-settings", {
     run() {
-      handleSettingsDropDownClick()
+      handleSettingsDropDownClick();
     },
   });
 
@@ -269,8 +277,9 @@ export default function TopbarButtons({ className }) {
         handleAPIParamFormSubmit={handleAPIParamFormSubmit}
         pageOrderProp={pageOrder}
         headerText={headerText}
-        uiObjectProp = {uiObjectState}
-        handleScreenNameFormSubmit = {handleScreenNameFormSubmit}
+        uiObjectProp={uiObjectState}
+        handleScreenNameFormSubmit={handleScreenNameFormSubmit}
+        screenNameswithIds={screenNamesAndIds}
       />
     </div>
   );

@@ -97,9 +97,46 @@ function bodyScreenNameApi(apiParamsObj) {
     AK: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4NDg1NiIsImZ1biI6IjAiLCJleHAiOjE3MTcxNTQwNTAsImlhdCI6MTcxNzA2NzY1MCwiaXNzIjoiRU1QTE9ZRUUifQ.E3H7nRsafDHYQCvCwbjM4_02sGlkdGjH5-I8BwI5DYw",
     emp_id: "84856",
     modid: "gladmin",
-    
+
     flag: "screen_addition",
     application_id: apiParamsObj.applicationId,
     screen_name: apiParamsObj.screenName,
   };
 }
+
+export const getScreenNamesWithIds = async () => {
+  try {
+   /*  const requestHeaders = {
+      "content-type": "application/json",
+    }; */
+
+      //HOST: "http://dev-users.imutils.com/wservce", 
+    
+
+    const  params ={
+        AK: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4NDg1NiIsImZ1biI6IjAiLCJleHAiOjE3MTc0NDA3MjQsImlhdCI6MTcxNzM1NDMyNCwiaXNzIjoiRU1QTE9ZRUUifQ.ILqC9inRwtRjsI0NJNvOF_FuPGLXiiilMH8uPI1X588",
+        emp_id: "84856",
+        modid: "gladmin",
+        application_id: "1",
+      }
+
+    const  url=`/apps/sdui_screen_read/?AK=${params.AK}&emp_id=${params.emp_id}&modid=${params.modid}&application_id=${params.application_id}`
+
+    // Axios request configuration
+    const axiosConfig = {
+      method: "get",
+      // headers: requestHeaders,
+     url :url
+    };
+
+    console.log("AxiosConfig::", axiosConfig);
+
+    const response = await axios(axiosConfig);
+    console.log("Screen Add request Response:", response.data);
+    return response;
+  } catch (error) {
+    console.error("Error creating post request:", error);
+    return false;
+  }
+};
+
